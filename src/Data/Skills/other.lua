@@ -1709,11 +1709,32 @@ skills["ArchonOfChayulaTornadoPlayer"] = {
 		[39] = { baseMultiplier = 5.55, levelRequirement = 0, cost = { Mana = 0, }, },
 		[40] = { baseMultiplier = 5.92, levelRequirement = 0, cost = { Mana = 0, }, },
 	},
+			preDamageFunc = function(activeSkill, output)
+				-- Archon of Chayula spawns a tornado on an interval while it's active; each tornado chases a target and hits it
+				-- on its own interval. On one target, every tornado up at once (Duration / spawn interval) hits it.
+				local spawnInterval
+				for _, stat in ipairs(data.skills.ArchonOfChayulaPlayer.statSets[1].constantStats) do
+					if stat[1] == "archon_of_chayula_spawn_chaos_tornado_interval_ms" then
+						spawnInterval = stat[2] / 1000
+					end
+				end
+				local hitInterval = activeSkill.skillData.chayulaTornadoHitInterval
+				if spawnInterval and hitInterval and output.Duration and output.Duration > 0 then
+					output.ChayulaTornadoes = output.Duration / spawnInterval
+					activeSkill.skillData.hitTimeOverride = hitInterval / output.ChayulaTornadoes
+				end
+			end,
 	statSets = {
 		[1] = {
 			label = "Chayula's Will",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "archon_of_chayula_tornado",
+			statMap = {
+				["archon_of_chayula_tornado_attack_interval_ms"] = {
+					skill("chayulaTornadoHitInterval", nil),
+					div = 1000,
+				},
+			},
 			baseFlags = {
 				attack = true,
 				duration = true,
