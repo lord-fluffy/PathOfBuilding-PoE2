@@ -1807,19 +1807,24 @@ function SkillsTabClass:UpdateGlobalGemCountAssignments()
 	local countSocketGroups = 0
 	for _, socketGroup in ipairs(self.socketGroupList) do
 		local countGroup = false
+		local decided = false
 		if socketGroup.enabled then
 			for _, gemInstance in ipairs(socketGroup.gemList) do
-				if gemInstance.enabled and not countGroup then
+				if gemInstance.enabled and not decided then
 					local grantedEffect = gemInstance.grantedEffect or gemInstance.gemData and gemInstance.gemData.grantedEffect
 					-- Support gems never occupy a skill slot by themselves, so they must not
 					-- decide whether this group is counted. Without this, adding any support
 					-- to a group whose active skill is provided by an item or the tree (the
 					-- default weapon attack, a skill granted by a unique) flips the group to
 					-- counted, because the loop re-evaluates on every gem.
+					-- The group's first active skill decides, once: skills socketed into a
+					-- granted meta skill (Spirit Vessel from Forgotten Warden, a passive's
+					-- Hollow Form) share its group and don't take a slot of their own.
 					if not (grantedEffect and grantedEffect.support) then
 						local provided = gemInstance.fromItem or gemInstance.fromTree or
 							grantedEffect and (grantedEffect.fromItem or grantedEffect.fromTree)
 						countGroup = not provided
+						decided = true
 					end
 				end
 				if gemInstance.gemData and gemInstance.enabled then
