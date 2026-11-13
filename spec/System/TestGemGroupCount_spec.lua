@@ -65,6 +65,27 @@ describe("TestGemGroupCount", function()
 		assert.are.equals(0, groupCount())
 	end)
 
+	-- A meta skill granted by an item or passive (Spirit Vessel on Forgotten Warden,
+	-- Hollow Form) takes other active skills in its group; they share its socket group
+	-- and don't take a skill slot of their own.
+	it("does not count active skills socketed into an item granted skill", function()
+		local group = addGroup(ICE_SHOT, RAPID_ATTACKS, ICE_SHOT)
+		group.gemList[1].fromItem = true
+		assert.are.equals(0, groupCount())
+	end)
+
+	it("does not count active skills socketed into a passive granted skill", function()
+		local group = addGroup(ICE_SHOT, ICE_SHOT)
+		group.gemList[1].fromTree = true
+		assert.are.equals(0, groupCount())
+	end)
+
+	it("still counts a normal group whose later skill is granted", function()
+		local group = addGroup(ICE_SHOT, ICE_SHOT)
+		group.gemList[2].fromItem = true
+		assert.are.equals(1, groupCount())
+	end)
+
 	it("ignores a disabled group", function()
 		local group = addGroup(ICE_SHOT)
 		group.enabled = false
