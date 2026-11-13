@@ -7427,6 +7427,38 @@ for k, v in pairs(jewelThresholdFuncs) do
 	jewelFuncList[k:lower()] = { func = v, type = "Threshold" }
 end
 
+-- Rite of Passage: "Possessed by Spirit Of The <Azmeri Spirit> for (10-20) seconds on use". What each possession grants
+-- the player is the game's own keyword text (KeywordPopups, SpiritOfThe<X>PossessedPlayer); the spirit animals it
+-- periodically summons are not modelled. The lines apply while the charm is in effect, like its other mods.
+local azmeriSpiritLines = {
+	owl = { "60% increased Energy Shield", "80% increased Damage", "Gain 20% of Damage as Extra Cold Damage" },
+	serpent = { "All Damage from Hits Contributes to Poison Magnitude", "100% chance to Poison on Hit", "80% increased Damage" },
+	primate = { "All Damage from Hits Contributes to Chill Magnitude", "60% increased Freeze Buildup", "80% increased Damage" },
+	bear = { "20% increased maximum Life", "60% increased Stun Threshold", "60% increased Stun Buildup", "20% reduced Damage taken" },
+	boar = { "Gain 20% of Damage as Extra Fire Damage", "100% chance to inflict Bleeding on Hit", "20% reduced Damage taken" },
+	ox = { "50% reduced Slowing Potency of Debuffs on You", "60% increased Elemental Ailment Threshold", "60% increased Armour", "20% reduced Damage taken" },
+	wolf = { "10% increased Skill Speed", "5% increased Movement Speed", "Break Armour equal to 10% of Hit Damage dealt" },
+	stag = { "+30% to all Elemental Resistances", "30% increased Skill Speed", "15% increased Movement Speed", "Gain 20% of Damage as Extra Lightning Damage" },
+	cat = { "60% increased Evasion Rating", "100% increased Critical Hit Chance", "30% increased Skill Speed", "15% increased Movement Speed" },
+}
+-- each line through PoB's own parser, so it lands on the mod PoB uses for that wording; returns the lines it couldn't read
+local function azmeriSpiritMods(spirit)
+	local out, unread = { }, { }
+	for _, line in ipairs(azmeriSpiritLines[spirit] or { }) do
+		local modList, extra = parseMod(line, 1)
+		if modList and extra then modList, extra = parseMod(line, 2) end
+		if modList and not extra then
+			for _, m in ipairs(modList) do t_insert(out, m) end
+		else
+			t_insert(unread, line)
+		end
+	end
+	return out, unread
+end
+specialModList["^possessed by spirit of the (%a+) for [%d%.]+ seconds on use$"] = function(_, spirit)
+	if azmeriSpiritLines[spirit] then return (azmeriSpiritMods(spirit)) end
+end
+
 local cache = { }
 local unsupported = { }
 local count = 0

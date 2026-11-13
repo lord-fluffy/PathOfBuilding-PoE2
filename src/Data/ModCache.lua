@@ -8940,32 +8940,24 @@ c["Poison Cursed Enemies on hit"]={{[1]={[1]={actor="enemy",type="ActorCondition
 c["Poison you inflict is Reflected to you"]={nil,"Poison you inflict is Reflected to you "}
 c["Poison you inflict with Travel Skills is Reflected to you if you have fewer than 5 Poisons on you"]={nil,"Poison you inflict with Travel Skills is Reflected to you if you have fewer than 5 Poisons on you "}
 c["Poisonous Hit"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},flags=0,keywordFlags=0,name="PoisonChance",type="BASE",value=100}},nil}
-c["Possessed by Spirit Of The Bear for 15 seconds on use"]={nil,"Possessed by Spirit Of The Bear for 15 seconds on use "}
-c["Possessed by Spirit Of The Bear for 20 seconds on use"]={nil,"Possessed by Spirit Of The Bear for 20 seconds on use "}
-c["Possessed by Spirit Of The Bear for 20 seconds on use Possessed by Spirit Of The Boar for 20 seconds on use"]={nil,"Possessed by Spirit Of The Bear for 20 seconds on use Possessed by Spirit Of The Boar for 20 seconds on use "}
-c["Possessed by Spirit Of The Boar for 15 seconds on use"]={nil,"Possessed by Spirit Of The Boar for 15 seconds on use "}
-c["Possessed by Spirit Of The Boar for 20 seconds on use"]={nil,"Possessed by Spirit Of The Boar for 20 seconds on use "}
-c["Possessed by Spirit Of The Boar for 20 seconds on use Possessed by Spirit Of The Cat for 20 seconds on use"]={nil,"Possessed by Spirit Of The Boar for 20 seconds on use Possessed by Spirit Of The Cat for 20 seconds on use "}
-c["Possessed by Spirit Of The Cat for 15 seconds on use"]={nil,"Possessed by Spirit Of The Cat for 15 seconds on use "}
-c["Possessed by Spirit Of The Cat for 20 seconds on use"]={nil,"Possessed by Spirit Of The Cat for 20 seconds on use "}
-c["Possessed by Spirit Of The Cat for 20 seconds on use Possessed by Spirit Of The Owl for 20 seconds on use"]={nil,"Possessed by Spirit Of The Cat for 20 seconds on use Possessed by Spirit Of The Owl for 20 seconds on use "}
-c["Possessed by Spirit Of The Owl for 15 seconds on use"]={nil,"Possessed by Spirit Of The Owl for 15 seconds on use "}
-c["Possessed by Spirit Of The Owl for 20 seconds on use"]={nil,"Possessed by Spirit Of The Owl for 20 seconds on use "}
-c["Possessed by Spirit Of The Owl for 20 seconds on use Possessed by Spirit Of The Ox for 20 seconds on use"]={nil,"Possessed by Spirit Of The Owl for 20 seconds on use Possessed by Spirit Of The Ox for 20 seconds on use "}
-c["Possessed by Spirit Of The Ox for 15 seconds on use"]={nil,"Possessed by Spirit Of The Ox for 15 seconds on use "}
-c["Possessed by Spirit Of The Ox for 20 seconds on use"]={nil,"Possessed by Spirit Of The Ox for 20 seconds on use "}
-c["Possessed by Spirit Of The Ox for 20 seconds on use Possessed by Spirit Of The Primate for 20 seconds on use"]={nil,"Possessed by Spirit Of The Ox for 20 seconds on use Possessed by Spirit Of The Primate for 20 seconds on use "}
-c["Possessed by Spirit Of The Primate for 15 seconds on use"]={nil,"Possessed by Spirit Of The Primate for 15 seconds on use "}
-c["Possessed by Spirit Of The Primate for 20 seconds on use"]={nil,"Possessed by Spirit Of The Primate for 20 seconds on use "}
-c["Possessed by Spirit Of The Primate for 20 seconds on use Possessed by Spirit Of The Serpent for 20 seconds on use"]={nil,"Possessed by Spirit Of The Primate for 20 seconds on use Possessed by Spirit Of The Serpent for 20 seconds on use "}
-c["Possessed by Spirit Of The Serpent for 15 seconds on use"]={nil,"Possessed by Spirit Of The Serpent for 15 seconds on use "}
-c["Possessed by Spirit Of The Serpent for 20 seconds on use"]={nil,"Possessed by Spirit Of The Serpent for 20 seconds on use "}
-c["Possessed by Spirit Of The Serpent for 20 seconds on use Possessed by Spirit Of The Stag for 20 seconds on use"]={nil,"Possessed by Spirit Of The Serpent for 20 seconds on use Possessed by Spirit Of The Stag for 20 seconds on use "}
-c["Possessed by Spirit Of The Stag for 15 seconds on use"]={nil,"Possessed by Spirit Of The Stag for 15 seconds on use "}
-c["Possessed by Spirit Of The Stag for 20 seconds on use"]={nil,"Possessed by Spirit Of The Stag for 20 seconds on use "}
-c["Possessed by Spirit Of The Stag for 20 seconds on use Possessed by Spirit Of The Wolf for 20 seconds on use"]={nil,"Possessed by Spirit Of The Stag for 20 seconds on use Possessed by Spirit Of The Wolf for 20 seconds on use "}
-c["Possessed by Spirit Of The Wolf for 15 seconds on use"]={nil,"Possessed by Spirit Of The Wolf for 15 seconds on use "}
-c["Possessed by Spirit Of The Wolf for 20 seconds on use"]={nil,"Possessed by Spirit Of The Wolf for 20 seconds on use "}
+c["Possessed by Spirit Of The Bear for 15 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="Life",type="INC",value=20},[2]={flags=0,keywordFlags=0,name="StunThreshold",type="INC",value=60},[3]={flags=0,keywordFlags=0,name="EnemyHeavyStunBuildup",type="INC",value=60},[4]={flags=0,keywordFlags=0,name="DamageTaken",type="INC",value=-20}},nil}
+c["Possessed by Spirit Of The Bear for 20 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="Life",type="INC",value=20},[2]={flags=0,keywordFlags=0,name="StunThreshold",type="INC",value=60},[3]={flags=0,keywordFlags=0,name="EnemyHeavyStunBuildup",type="INC",value=60},[4]={flags=0,keywordFlags=0,name="DamageTaken",type="INC",value=-20}},nil}
+c["Possessed by Spirit Of The Boar for 15 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="DamageGainAsFire",type="BASE",value=20},[2]={flags=0,keywordFlags=0,name="BleedChance",type="BASE",value=100},[3]={flags=0,keywordFlags=0,name="DamageTaken",type="INC",value=-20}},nil}
+c["Possessed by Spirit Of The Boar for 20 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="DamageGainAsFire",type="BASE",value=20},[2]={flags=0,keywordFlags=0,name="BleedChance",type="BASE",value=100},[3]={flags=0,keywordFlags=0,name="DamageTaken",type="INC",value=-20}},nil}
+c["Possessed by Spirit Of The Cat for 15 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="Evasion",type="INC",value=60},[2]={flags=0,keywordFlags=0,name="CritChance",type="INC",value=100},[3]={flags=0,keywordFlags=0,name="Speed",type="INC",value=30},[4]={flags=0,keywordFlags=0,name="WarcrySpeed",type="INC",value=30},[5]={flags=0,keywordFlags=0,name="TotemPlacementSpeed",type="INC",value=30},[6]={flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=15}},nil}
+c["Possessed by Spirit Of The Cat for 20 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="Evasion",type="INC",value=60},[2]={flags=0,keywordFlags=0,name="CritChance",type="INC",value=100},[3]={flags=0,keywordFlags=0,name="Speed",type="INC",value=30},[4]={flags=0,keywordFlags=0,name="WarcrySpeed",type="INC",value=30},[5]={flags=0,keywordFlags=0,name="TotemPlacementSpeed",type="INC",value=30},[6]={flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=15}},nil}
+c["Possessed by Spirit Of The Owl for 15 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="EnergyShield",type="INC",value=60},[2]={flags=0,keywordFlags=0,name="Damage",type="INC",value=80},[3]={flags=0,keywordFlags=0,name="DamageGainAsCold",type="BASE",value=20}},nil}
+c["Possessed by Spirit Of The Owl for 20 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="EnergyShield",type="INC",value=60},[2]={flags=0,keywordFlags=0,name="Damage",type="INC",value=80},[3]={flags=0,keywordFlags=0,name="DamageGainAsCold",type="BASE",value=20}},nil}
+c["Possessed by Spirit Of The Ox for 15 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="AilmentThreshold",type="INC",value=60},[2]={flags=0,keywordFlags=0,name="Armour",type="INC",value=60},[3]={flags=0,keywordFlags=0,name="DamageTaken",type="INC",value=-20}},nil}
+c["Possessed by Spirit Of The Ox for 20 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="AilmentThreshold",type="INC",value=60},[2]={flags=0,keywordFlags=0,name="Armour",type="INC",value=60},[3]={flags=0,keywordFlags=0,name="DamageTaken",type="INC",value=-20}},nil}
+c["Possessed by Spirit Of The Primate for 15 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="CanChill",type="FLAG",value=true},[2]={flags=0,keywordFlags=0,name="EnemyFreezeBuildup",type="INC",value=60},[3]={flags=0,keywordFlags=0,name="Damage",type="INC",value=80}},nil}
+c["Possessed by Spirit Of The Primate for 20 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="CanChill",type="FLAG",value=true},[2]={flags=0,keywordFlags=0,name="EnemyFreezeBuildup",type="INC",value=60},[3]={flags=0,keywordFlags=0,name="Damage",type="INC",value=80}},nil}
+c["Possessed by Spirit Of The Serpent for 15 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="CanPoison",type="FLAG",value=true},[2]={flags=0,keywordFlags=0,name="PoisonChance",type="BASE",value=100},[3]={flags=0,keywordFlags=0,name="Damage",type="INC",value=80}},nil}
+c["Possessed by Spirit Of The Serpent for 20 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="CanPoison",type="FLAG",value=true},[2]={flags=0,keywordFlags=0,name="PoisonChance",type="BASE",value=100},[3]={flags=0,keywordFlags=0,name="Damage",type="INC",value=80}},nil}
+c["Possessed by Spirit Of The Stag for 15 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="ElementalResist",type="BASE",value=30},[2]={flags=0,keywordFlags=0,name="Speed",type="INC",value=30},[3]={flags=0,keywordFlags=0,name="WarcrySpeed",type="INC",value=30},[4]={flags=0,keywordFlags=0,name="TotemPlacementSpeed",type="INC",value=30},[5]={flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=15},[6]={flags=0,keywordFlags=0,name="DamageGainAsLightning",type="BASE",value=20}},nil}
+c["Possessed by Spirit Of The Stag for 20 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="ElementalResist",type="BASE",value=30},[2]={flags=0,keywordFlags=0,name="Speed",type="INC",value=30},[3]={flags=0,keywordFlags=0,name="WarcrySpeed",type="INC",value=30},[4]={flags=0,keywordFlags=0,name="TotemPlacementSpeed",type="INC",value=30},[5]={flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=15},[6]={flags=0,keywordFlags=0,name="DamageGainAsLightning",type="BASE",value=20}},nil}
+c["Possessed by Spirit Of The Wolf for 15 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="Speed",type="INC",value=10},[2]={flags=0,keywordFlags=0,name="WarcrySpeed",type="INC",value=10},[3]={flags=0,keywordFlags=0,name="TotemPlacementSpeed",type="INC",value=10},[4]={flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=5},[5]={[1]={effectName="ArmourBreak",effectType="Buff",type="GlobalEffect"},flags=0,keywordFlags=0,name="Condition:CanArmourBreak",type="FLAG",value=true}},nil}
+c["Possessed by Spirit Of The Wolf for 20 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="Speed",type="INC",value=10},[2]={flags=0,keywordFlags=0,name="WarcrySpeed",type="INC",value=10},[3]={flags=0,keywordFlags=0,name="TotemPlacementSpeed",type="INC",value=10},[4]={flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=5},[5]={[1]={effectName="ArmourBreak",effectType="Buff",type="GlobalEffect"},flags=0,keywordFlags=0,name="Condition:CanArmourBreak",type="FLAG",value=true}},nil}
 c["Possessed by a random Spirit for 20 seconds on use"]={nil,"Possessed by a random Spirit for 20 seconds on use "}
 c["Precision has 100% increased Mana Reservation Efficiency"]={nil,"Precision has 100% increased Mana Reservation Efficiency "}
 c["Presence Radius is doubled"]={{[1]={[1]={globalLimit=100,globalLimitKey="PresenceRadiusDoubledLimit",type="Multiplier",var="PresenceRadiusDoubled"},flags=0,keywordFlags=0,name="PresenceRadius",type="MORE",value=100},[2]={flags=0,keywordFlags=0,name="Multiplier:PresenceRadiusDoubled",type="OVERRIDE",value=1}},nil}
@@ -10003,7 +9995,6 @@ c["Your speed is Unaffected by Slows while Sprinting"]={nil,"Your speed is Unaff
 c["Your speed is Unaffected by Slows while Sprinting 10% less Movement and Skill Speed per Dodge Roll in the past 20 seconds"]={nil,"Your speed is Unaffected by Slows while Sprinting 10% less Movement and Skill Speed per Dodge Roll in the past 20 seconds "}
 c["Your speed is unaffected by Slows"]={{[1]={flags=0,keywordFlags=0,name="UnaffectedBySlows",type="FLAG",value=true}},nil}
 c["Your spells have 100% chance to Shock against Frozen Enemies"]={nil,"Your spells have 100% chance to Shock against Frozen Enemies "}
-end)();(function()
 c["Zealot's Oath"]={{[1]={flags=0,keywordFlags=0,name="Keystone",type="LIST",value="Zealot's Oath"},[2]={flags=0,keywordFlags=0,name="Condition:HaveZealot'sOath",type="FLAG",value=true}},nil}
 c["Zealot's Oath during Effect"]={{[1]={[1]={type="Condition",var="UsingFlask"},flags=0,keywordFlags=0,name="ZealotsOath",type="FLAG",value=true}},nil}
 c["additional Elemental Infusion of the same type"]={nil,"additional Elemental Infusion of the same type "}
@@ -10012,6 +10003,7 @@ c["as being boosted by Chilled Ground"]={nil,"as being boosted by Chilled Ground
 c["as being boosted by Ignited Ground"]={nil,"as being boosted by Ignited Ground "}
 c["as being boosted by Ignited, Shocked, and Chilled Ground"]={nil,"as being boosted by Ignited, Shocked, and Chilled Ground "}
 c["as being boosted by Shocked Ground"]={nil,"as being boosted by Shocked Ground "}
+end)();(function()
 c["being Shapeshifted for at least 8 seconds"]={nil,"being Shapeshifted for at least 8 seconds "}
 c["for 4 seconds, every 0.25 seconds while raised"]={nil,"for 4 seconds, every 0.25 seconds while raised "}
 c["gain 6 Cold Surges or 6 Fire Surges"]={{}," Cold Surges or 6 Fire Surges "}
