@@ -309,9 +309,15 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 	local initialWeaponSet = fullEnv.weaponSet
 	local initialActiveSkillList = fullEnv.player.activeSkillList
 
+	-- Plague Bearer's nova goes off when the buff's storage is full, so how often depends on the Poison the other skills
+	-- deal: it's measured after them (below)
+	local plagueBearerNovas = { }
 	for activeSkillIndex, sourceSkill in ipairs(initialActiveSkillList) do
 		local activeSkill = sourceSkill
-		if activeSkill.socketGroup and activeSkill.socketGroup.includeInFullDPS then
+		if activeSkill.socketGroup and activeSkill.socketGroup.includeInFullDPS
+			and activeSkill.activeEffect.grantedEffect.id == "PlagueBearerNovaPlayer" then
+			t_insert(plagueBearerNovas, sourceSkill)
+		elseif activeSkill.socketGroup and activeSkill.socketGroup.includeInFullDPS then
 			local skillEnv = fullEnv
 			local groupSet = activeSkill.socketGroup.usingSkillSet
 			local crossSetSkill = groupSet ~= initialWeaponSet
@@ -432,6 +438,27 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 						fullEnv, _, _, _ = calcs.initEnv(build, mode, override, { cachedPlayerDB = cachedPlayerDB, cachedEnemyDB = cachedEnemyDB, cachedMinionDB = cachedMinionDB, env = fullEnv, accelerate = accelerationTbl })
 					end
 				end
+			end
+		end
+	end
+
+	-- Plague Bearer's nova: the buff stores its % of the Poison damage dealt (the best Poison the other skills keep up, as
+	-- Full DPS counts it; the nova's own Poison isn't stored), and the nova is released each time storage is full
+	-- (the buff's store % is read in the nova's own calculation, once buffs are applied: preDamageFunc)
+	local storingPoison = fullDPS.poisonDPS
+	if storingPoison > 0 then
+		for _, sourceSkill in ipairs(plagueBearerNovas) do
+			local novaEnv = calcs.initEnv(build, mode, getSocketGroupOverride(build, override, sourceSkill.socketGroup))
+			local nova = findActiveSkillInEnv(novaEnv, sourceSkill)
+			if nova then
+				nova.plagueBearerStoringPoison = storingPoison
+				novaEnv.player.mainSkill = nova
+				calcs.perform(novaEnv, true)
+				local skillName = calcs.getActiveSkillDisplayName(nova)
+				mergeFullDPSPass(fullDPS, sources, { actors = { {
+					out = captureFields(novaEnv.player.output), name = skillName, count = 1, trigger = nova.infoTrigger,
+					skillPart = nova.skillPartName, sourceName = skillName, dotScale = 1,
+				} } })
 			end
 		end
 	end
