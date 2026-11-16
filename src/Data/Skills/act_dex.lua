@@ -5535,6 +5535,9 @@ skills["PlagueBearerPlayer"] = {
 				["poison_effect_+%_vs_non_poisoned_enemies"] = {
 					mod("AilmentMagnitude", "INC", nil, 0, KeywordFlag.Poison, { type = "GlobalEffect", effectType = "Buff", effectName = "Plague Bearer" }, { type = "MultiplierThreshold", actor = "enemy", var = "PoisonStacks", threshold = 1, upper = true }),
 				},
+				["plague_bearer_gains_%_of_damage_from_inflicted_poisons"] = {
+					mod("PlagueBearerStorePercent", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Plague Bearer" }),
+				},
 			},
 			baseFlags = {
 			},
@@ -5642,12 +5645,49 @@ skills["PlagueBearerNovaPlayer"] = {
 		[39] = { levelRequirement = 0, cost = { Mana = 0, }, },
 		[40] = { levelRequirement = 0, cost = { Mana = 0, }, },
 	},
+			preDamageFunc = function(activeSkill, output)
+				-- The nova deals Physical damage equal to the stored Poison. Counted when it's released at full storage: the cap
+				-- (the buff's level value) as its base damage, and the full Area bonus. How often it goes off: the cap over how
+				-- fast the buff stores (its % of the Poison damage the build's other skills deal), which Full DPS sets
+				-- (calcs.calcFullDPS, plagueBearerStoringPoison). Alone, with no storing rate known, it shows damage per use.
+				local cap = activeSkill.skillModList:Sum("BASE", nil, "PlagueBearerMaxDamage")
+				if cap <= 0 then
+					return
+				end
+				output.PlagueBearerStored = cap
+				if not activeSkill.skillModList.plagueBearerBase then   -- once per mod list: a reused list would add it again
+
+					activeSkill.skillModList.plagueBearerBase = true
+
+					activeSkill.skillModList:NewMod("PhysicalMin", "BASE", cap, "Plague Bearer stored Poison")
+
+					activeSkill.skillModList:NewMod("PhysicalMax", "BASE", cap, "Plague Bearer stored Poison")
+
+				end
+				local rate = (activeSkill.plagueBearerStoringPoison or 0) * activeSkill.skillModList:Sum("BASE", nil, "PlagueBearerStorePercent") / 100
+				if rate and rate > 0 then
+					output.PlagueBearerFillTime = cap / rate
+
+					-- never more often than the skill can be used (its cast time)
+
+					activeSkill.skillData.hitTimeOverride = math.max(cap / rate, activeSkill.activeEffect.grantedEffect.castTime or 1)
+				else
+					activeSkill.skillData.showAverage = true
+					activeSkill.activeEffect.statSet.skillFlags.showAverage = true
+				end
+			end,
 	statSets = {
 		[1] = {
 			label = "Plague Bearer",
 			baseEffectiveness = 40,
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "plague_bearer_nova",
+			statMap = {
+				["plague_bearer_nova_area_+%_final_per_incubation_%"] = {
+					mod("AreaOfEffect", "MORE", nil),
+					mult = 100,
+				},
+			},
 			baseFlags = {
 				area = true,
 			},
