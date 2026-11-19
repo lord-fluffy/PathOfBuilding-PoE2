@@ -800,6 +800,7 @@ statMap = {
 #flags spell area
 #baseMod skill("explodeCorpse", true)
 #baseMod skill("corpseExplosionDamageType", "Fire")
+#baseMod mod("Damage", "MORE", -100, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited", neg = true })
 #mods
 #skillEnd
 
