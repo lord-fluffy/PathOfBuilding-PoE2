@@ -180,7 +180,15 @@ local function mergeFullDPSPass(fullDPS, sources, pass)
 		for _, stat in ipairs(mergeStatsSpec) do
 			local value = out[stat.key]
 			if value then
-				if stat.mode == "max" then
+				if stat.key == "PoisonDPS" and actor.poisonCanStack then
+					-- Poisons that can stack (any number can affect the target: Splinter of Lorrata) all apply, so every
+					-- such skill's Poison adds, beside the best one that can't stack
+					if value > 0 then
+						fullDPS.stackingPoisonDPS = fullDPS.stackingPoisonDPS + value * (actor.count or 1)
+						sources.stackingPoison = sources.stackingPoison or { }
+						t_insert(sources.stackingPoison, actor.sourceName)
+					end
+				elseif stat.mode == "max" then
 					if value > fullDPS[stat.target] then
 						fullDPS[stat.target] = value
 						sources[stat.target] = actor.sourceName
@@ -293,6 +301,7 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 		TotalDotDPS = 0,
 		skills = { },
 		poisonDPS = 0,
+		stackingPoisonDPS = 0,
 		causticGroundDPS = 0,
 		impaleDPS = 0,
 		igniteDPS = 0,
@@ -407,6 +416,8 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 					skillPart = minionContributed and activeSkill.infoMessage2 or activeSkill.skillPartName,
 					sourceName = skillName,
 					dotScale = dotCanStack and activeSkillCount or 1,
+					-- CalcOffence sets it on the mode's stat set (statSetCalcs in the Calcs tab)
+					poisonCanStack = ((mode == "CALCS" and activeSkill.activeEffect.statSetCalcs or activeSkill.activeEffect.statSet) or { skillFlags = { } }).skillFlags.poisonCanStack,
 				})
 				mergeFullDPSPass(fullDPS, sources, pass)
 				if cacheStore and fullDPSCache.capture and ownRef then
@@ -445,6 +456,8 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 	-- Plague Bearer's nova: the buff stores its % of the Poison damage dealt (the best Poison the other skills keep up, as
 	-- Full DPS counts it; the nova's own Poison isn't stored), and the nova is released each time storage is full
 	-- (the buff's store % is read in the nova's own calculation, once buffs are applied: preDamageFunc)
+	local bestPoisonDPS = fullDPS.poisonDPS
+	fullDPS.poisonDPS = fullDPS.poisonDPS + fullDPS.stackingPoisonDPS
 	local storingPoison = fullDPS.poisonDPS
 	if storingPoison > 0 then
 		for _, sourceSkill in ipairs(plagueBearerNovas) do
@@ -481,7 +494,14 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 		t_insert(fullDPS.skills, { name = "Best Burning Ground DPS", dps = fullDPS.burningGroundDPS, count = 1, source = sources.burningGroundDPS or "" })
 		fullDPS.TotalDotDPS = fullDPS.TotalDotDPS + fullDPS.burningGroundDPS
 	end
-	if fullDPS.poisonDPS > 0 then
+	if fullDPS.stackingPoisonDPS > 0 then
+		-- stacking Poisons, each skill's, plus the best one that can't stack
+		local from = { }
+		for _, name in ipairs(sources.stackingPoison or { }) do t_insert(from, name) end
+		if bestPoisonDPS > 0 and sources.poisonDPS then t_insert(from, sources.poisonDPS) end
+		t_insert(fullDPS.skills, { name = "Stacking Poison DPS", dps = fullDPS.poisonDPS, count = 1, source = table.concat(from, ", ") })
+		fullDPS.TotalDotDPS = fullDPS.TotalDotDPS + fullDPS.poisonDPS
+	elseif fullDPS.poisonDPS > 0 then
 		t_insert(fullDPS.skills, { name = "Best Poison DPS", dps = fullDPS.poisonDPS, count = 1, source = sources.poisonDPS or "" })
 		fullDPS.TotalDotDPS = fullDPS.TotalDotDPS + fullDPS.poisonDPS
 	end
