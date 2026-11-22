@@ -994,6 +994,36 @@ statMap = {
 #skillEnd
 
 #skill CurseOfRepulsionShockwavePlayer
+preDamageFunc = function(activeSkill, output)
+	-- Hitting an enemy cursed by Repulsion removes the curse and triggers the wave. The curse can't be applied to that
+	-- enemy again for a while after it's detonated, then takes its Curse delay to land, so on one target the wave goes
+	-- off once per (that window + the curse's delay), and never faster than its own cooldown. Assumes something hits
+	-- the target as soon as the curse is back.
+	local curse
+	for _, skill in ipairs(activeSkill.actor and activeSkill.actor.activeSkillList or {}) do
+		if skill.activeEffect.grantedEffect.id == "CurseOfRepulsionPlayer" and skill.socketGroup == activeSkill.socketGroup then
+			curse = skill
+			break
+		end
+	end
+	if not curse then
+		return
+	end
+	local blocked = 0
+	for _, stat in ipairs(data.skills.CurseOfRepulsionPlayer.statSets[1].constantStats) do
+		if stat[1] == "repulsion_curse_when_detonated_prevent_curse_for_X_ms" then
+			blocked = stat[2] / 1000
+		end
+	end
+	-- the curse's delay as CalcOffence works it out for the curse itself, rounded up to a server tick
+	local delayBase = (curse.skillData.curseDelay or 0) + curse.skillModList:Sum("BASE", curse.skillCfg, "CurseDelayBase")
+	local delay = delayBase / calcLib.mod(curse.skillModList, curse.skillCfg, "CurseActivation") * calcLib.mod(curse.skillModList, curse.skillCfg, "CurseDelay")
+	delay = math.ceil(delay * data.misc.ServerTickRate) / data.misc.ServerTickRate
+	output.RepulsionCurseCycle = blocked + delay
+	if output.RepulsionCurseCycle > 0 then
+		activeSkill.skillData.hitTimeOverride = math.max(output.RepulsionCurseCycle, output.Cooldown or 0)
+	end
+end,
 #set CurseOfRepulsionShockwavePlayer
 #flags nonWeaponAttack area
 #mods
