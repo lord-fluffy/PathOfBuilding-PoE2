@@ -38,4 +38,21 @@ describe("TestConversionOrder", function()
 		assert.is_true(near(physical.Lightning, 0.25), "Physical -> Lightning " .. physical.Lightning)
 		assert.is_true(near(physical.mult, 0.24), "Physical left " .. physical.mult)
 	end)
+
+	it("rounds a conversion that comes to exactly a half percent the same way every time", function()
+		-- Forge Hammer converts 30% of its Physical to Fire; 75% of all Damage converted to Fire then takes 75% of the
+		-- other 70% and converts 75% of the skill's Fire to Fire again: 7.5% + 52.5% + 22.5% = 82.5%, which read 82% or 83%
+		newBuild()
+		build.itemsTab:CreateDisplayItemFromRaw("Rarity: NORMAL\nWarpick")
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Forge Hammer 20/0  1")
+		build.configTab.input.customMods = "75% of Damage Converted to Fire Damage"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		local skill = build.calcsTab.mainEnv.player.mainSkill
+		assert.are.equals("Forge Hammer", skill.activeEffect.grantedEffect.name)
+		local physical = skill.conversionTable.Physical
+		assert.is_true(near(physical.Fire, 0.83), "Physical -> Fire " .. physical.Fire)
+		assert.is_true(near(physical.mult, 0.17), "Physical left " .. physical.mult)
+	end)
 end)
