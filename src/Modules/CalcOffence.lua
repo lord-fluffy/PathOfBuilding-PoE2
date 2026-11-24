@@ -2501,26 +2501,35 @@ function calcs.offence(env, actor, activeSkill)
 
 		-- Apply all conversions simultaneously: what's left of each skill-converted type first, then everything
 		-- the global conversions add. In one pass, pairs() order decided whether an addition to a type was later
-		-- overwritten by that type's remainder, so one build gave two results in different processes.
-		for fromType, data in pairs(tempConversions) do
-			if fromType == damageType then
-				activeSkill.conversionTable[damageType].mult = data.mult
-			else
-				activeSkill.conversionTable[damageType][fromType] = data.base
+		-- overwritten by that type's remainder, so one build gave two results in different processes. The additions go
+		-- in damage type order too: summed in another order, 7.5% + 52.5% + 22.5% came out either side of 82.5%.
+		for _, fromType in ipairs(dmgTypeList) do
+			local data = tempConversions[fromType]
+			if data then
+				if fromType == damageType then
+					activeSkill.conversionTable[damageType].mult = data.mult
+				else
+					activeSkill.conversionTable[damageType][fromType] = data.base
+				end
 			end
 		end
-		for _, data in pairs(tempConversions) do
-			for toType, amount in pairs(data.conv) do
-				activeSkill.conversionTable[damageType][toType] =
-					(activeSkill.conversionTable[damageType][toType] or 0) + amount
+		for _, fromType in ipairs(dmgTypeList) do
+			local data = tempConversions[fromType]
+			for _, toType in ipairs(dmgTypeList) do
+				local amount = data and data.conv[toType]
+				if amount then
+					activeSkill.conversionTable[damageType][toType] =
+						(activeSkill.conversionTable[damageType][toType] or 0) + amount
+				end
 			end
 		end
 
-		-- The game stores each final conversion destination as a whole percent.
+		-- The game stores each final conversion destination as a whole percent. A sum that is exactly a half percent
+		-- carries floating-point error either way, so it's rounded from the nearest millionth of a percent.
 		local convertedTotal = 0
 		for toType, amount in pairs(activeSkill.conversionTable[damageType]) do
 			if toType ~= "mult" then
-				local conversion = round(amount * 100)
+				local conversion = round(round(amount * 100, 6))
 				activeSkill.conversionTable[damageType][toType] = conversion / 100
 				convertedTotal = convertedTotal + conversion
 			end
