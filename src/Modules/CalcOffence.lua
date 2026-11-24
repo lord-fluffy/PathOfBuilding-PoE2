@@ -2499,13 +2499,17 @@ function calcs.offence(env, actor, activeSkill)
 			end
 		end
 
-		-- Apply all conversions simultaneously
+		-- Apply all conversions simultaneously: what's left of each skill-converted type first, then everything
+		-- the global conversions add. In one pass, pairs() order decided whether an addition to a type was later
+		-- overwritten by that type's remainder, so one build gave two results in different processes.
 		for fromType, data in pairs(tempConversions) do
 			if fromType == damageType then
 				activeSkill.conversionTable[damageType].mult = data.mult
 			else
 				activeSkill.conversionTable[damageType][fromType] = data.base
 			end
+		end
+		for _, data in pairs(tempConversions) do
 			for toType, amount in pairs(data.conv) do
 				activeSkill.conversionTable[damageType][toType] =
 					(activeSkill.conversionTable[damageType][toType] or 0) + amount
