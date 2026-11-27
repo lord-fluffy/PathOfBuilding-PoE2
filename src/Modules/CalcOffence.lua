@@ -158,16 +158,25 @@ end
 local function calcGainedDamage(activeSkill, output, cfg, damageType)
 	local gainTable = activeSkill.gainTable
 
+	-- Gains happen at the same time as global conversion, both from each type's damage after the skill's own
+	-- conversion: Original Sin converting all Lightning to Chaos leaves Esh's Radiance's 40% of Lightning as extra
+	-- Chaos still counted on that Lightning. Reading the table after global conversion counted no gain at all.
+	local skillConv = activeSkill.skillConversionTable
 	local gainedMin, gainedMax = 0, 0
 	for _, otherType in ipairs(dmgTypeList) do
-		local baseMin = output[otherType.."MinBase"] * activeSkill.conversionTable[otherType].mult
-		local baseMax = output[otherType.."MaxBase"] * activeSkill.conversionTable[otherType].mult
 		local gainMult = gainTable[otherType][damageType]
 		if gainMult and gainMult > 0 then
-			-- Damage is being converted/gained from the other damage type
-			local convertedMin, convertedMax = calcConvertedDamage(activeSkill, output, cfg, otherType)
-			gainedMin = gainedMin + (baseMin + convertedMin) * gainMult
-			gainedMax = gainedMax + (baseMax + convertedMax) * gainMult
+			local fromMin = output[otherType.."MinBase"] * skillConv[otherType].mult
+			local fromMax = output[otherType.."MaxBase"] * skillConv[otherType].mult
+			for _, srcType in ipairs(dmgTypeList) do
+				local amount = skillConv[srcType][otherType]
+				if amount and amount > 0 then
+					fromMin = fromMin + (output[srcType.."MinBase"] or 0) * amount
+					fromMax = fromMax + (output[srcType.."MaxBase"] or 0) * amount
+				end
+			end
+			gainedMin = gainedMin + fromMin * gainMult
+			gainedMax = gainedMax + fromMax * gainMult
 		end
 	end
 
@@ -2463,6 +2472,8 @@ function calcs.offence(env, actor, activeSkill)
 		end
 		activeSkill.conversionTable[damageType].mult = 1 - m_min(skillTotal / 100, 1)
 	end
+	-- what gains read (calcGainedDamage): the damage after the skill's own conversion, before global conversion
+	activeSkill.skillConversionTable = copyTable(activeSkill.conversionTable)
 
 	-- Second step: Process global conversion and gains
 	for _, damageType in ipairs(dmgTypeList) do
