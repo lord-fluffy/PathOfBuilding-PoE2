@@ -456,9 +456,7 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 	-- Plague Bearer's nova: the buff stores its % of the Poison damage dealt (the best Poison the other skills keep up, as
 	-- Full DPS counts it; the nova's own Poison isn't stored), and the nova is released each time storage is full
 	-- (the buff's store % is read in the nova's own calculation, once buffs are applied: preDamageFunc)
-	local bestPoisonDPS = fullDPS.poisonDPS
-	fullDPS.poisonDPS = fullDPS.poisonDPS + fullDPS.stackingPoisonDPS
-	local storingPoison = fullDPS.poisonDPS
+	local storingPoison = fullDPS.poisonDPS + fullDPS.stackingPoisonDPS
 	if storingPoison > 0 then
 		for _, sourceSkill in ipairs(plagueBearerNovas) do
 			local novaEnv = calcs.initEnv(build, mode, getSocketGroupOverride(build, override, sourceSkill.socketGroup))
@@ -475,6 +473,13 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 			end
 		end
 	end
+
+	-- The stacking Poisons add to the best one that can't stack, once the nova's own Poison has been weighed against that
+	-- best one: the nova isn't the weapon, so its Poison takes the one ordinary slot when it's the strongest. Added before
+	-- the nova, the nova's Poison was compared with the sum and always lost (Nov 27: Deadly Poison II on Plague Bearer read
+	-- -8.4% Full DPS on a Chayula build; with its Poison counted, about -1%)
+	local bestPoisonDPS = fullDPS.poisonDPS
+	fullDPS.poisonDPS = fullDPS.poisonDPS + fullDPS.stackingPoisonDPS
 
 	-- Re-Add ailment DPS components
 	fullDPS.TotalDotDPS = 0
