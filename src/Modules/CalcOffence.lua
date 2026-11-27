@@ -158,16 +158,39 @@ end
 local function calcGainedDamage(activeSkill, output, cfg, damageType)
 	local gainTable = activeSkill.gainTable
 
+	-- Gains happen at the same time as global conversion, both from each type's damage after the skill's own
+	-- conversion: Original Sin converting all Lightning to Chaos leaves Esh's Radiance's 40% of Lightning as extra
+	-- Chaos still counted on that Lightning. Reading the table after global conversion counted no gain at all.
+	-- A skill's own gains (Twister's, Eye of Winter's) belong to the first step, beside its own conversion: they read the
+	-- original damage, and what they gain counts for the second step's gains and is converted by its conversion.
+	local skillConv, skillGain = activeSkill.skillConversionTable, activeSkill.skillGainTable
+	local split = activeSkill.globalConversionSplit
 	local gainedMin, gainedMax = 0, 0
 	for _, otherType in ipairs(dmgTypeList) do
-		local baseMin = output[otherType.."MinBase"] * activeSkill.conversionTable[otherType].mult
-		local baseMax = output[otherType.."MaxBase"] * activeSkill.conversionTable[otherType].mult
 		local gainMult = gainTable[otherType][damageType]
 		if gainMult and gainMult > 0 then
-			-- Damage is being converted/gained from the other damage type
-			local convertedMin, convertedMax = calcConvertedDamage(activeSkill, output, cfg, otherType)
-			gainedMin = gainedMin + (baseMin + convertedMin) * gainMult
-			gainedMax = gainedMax + (baseMax + convertedMax) * gainMult
+			local fromMin = output[otherType.."MinBase"] * skillConv[otherType].mult
+			local fromMax = output[otherType.."MaxBase"] * skillConv[otherType].mult
+			for _, srcType in ipairs(dmgTypeList) do
+				local amount = (skillConv[srcType][otherType] or 0) + (skillGain[srcType][otherType] or 0)
+				if amount > 0 then
+					fromMin = fromMin + (output[srcType.."MinBase"] or 0) * amount
+					fromMax = fromMax + (output[srcType.."MaxBase"] or 0) * amount
+				end
+			end
+			gainedMin = gainedMin + fromMin * gainMult
+			gainedMax = gainedMax + fromMax * gainMult
+		end
+	end
+	for _, srcType in ipairs(dmgTypeList) do
+		for _, midType in ipairs(dmgTypeList) do
+			local amount = skillGain[srcType][midType]
+			if amount and amount > 0 then
+				-- of what the skill gained as midType, the share the second step's conversion leaves as (or turns into) damageType
+				local share = (split[midType].conv[damageType] or 0) + (midType == damageType and (1 - split[midType].total) or 0)
+				gainedMin = gainedMin + (output[srcType.."MinBase"] or 0) * amount * share
+				gainedMax = gainedMax + (output[srcType.."MaxBase"] or 0) * amount * share
+			end
 		end
 	end
 
@@ -2463,6 +2486,8 @@ function calcs.offence(env, actor, activeSkill)
 		end
 		activeSkill.conversionTable[damageType].mult = 1 - m_min(skillTotal / 100, 1)
 	end
+	-- what gains read (calcGainedDamage): the damage after the skill's own conversion, before global conversion
+	activeSkill.skillConversionTable = copyTable(activeSkill.conversionTable)
 
 	-- Second step: Process global conversion and gains
 	for _, damageType in ipairs(dmgTypeList) do
@@ -4134,8 +4159,18 @@ function calcs.offence(env, actor, activeSkill)
 		--Calculate reservation DPS
 		globalOutput.ReservationDpsMultiplier = 100 / (100 - enemyDB:Sum("BASE", nil, "LifeReservationPercent"))
 
+		-- Gains follow conversion's two steps (the game's hover text): the skill's own gains (skillGainTable) with its own
+		-- conversion, from the original damage, and what they gain is then converted by every other source
+		-- (globalConversionSplit); every other gain (gainTable) at the same time as that conversion.
+		activeSkill.skillGainTable = wipeTable(activeSkill.skillGainTable)
+		activeSkill.globalConversionSplit = wipeTable(activeSkill.globalConversionSplit)
+		for _, damageType in ipairs(dmgTypeList) do
+			local conv, total = processDamageConversion(skillModList, skillCfg, damageType)
+			activeSkill.globalConversionSplit[damageType] = { conv = copyTable(conv), total = total / 100 }
+		end
 		for _, damageType in ipairs(dmgTypeList) do
 			activeSkill.gainTable[damageType] = {}
+			activeSkill.skillGainTable[damageType] = {}
 			for _, toType in ipairs(dmgTypeList) do
 				local globalGain = m_max(skillModList:Sum("BASE", skillCfg,
 					"DamageAs"..toType,
@@ -4151,11 +4186,9 @@ function calcs.offence(env, actor, activeSkill)
 					"Skill"..damageType.."DamageGainAs"..toType,
 					isElemental[damageType] and "SkillElementalDamageGainAs"..toType or nil,
 					damageType ~= "Chaos" and "SkillNonChaosDamageGainAs"..toType or nil), 0)
-				if skillModList:Flag(skillCfg, "DamageGainIsOnlyCold") and toType ~= "Cold" then
-					activeSkill.gainTable[damageType]["Cold"] = (activeSkill.gainTable[damageType]["Cold"] or 0) + (globalGain + skillGain) / 100
-				else
-					activeSkill.gainTable[damageType][toType] = (activeSkill.gainTable[damageType][toType] or 0) + (globalGain + skillGain) / 100
-				end
+				local to = (skillModList:Flag(skillCfg, "DamageGainIsOnlyCold") and toType ~= "Cold") and "Cold" or toType
+				activeSkill.gainTable[damageType][to] = (activeSkill.gainTable[damageType][to] or 0) + globalGain / 100
+				activeSkill.skillGainTable[damageType][to] = (activeSkill.skillGainTable[damageType][to] or 0) + skillGain / 100
 			end
 		end
 
