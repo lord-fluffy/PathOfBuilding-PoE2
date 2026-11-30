@@ -15649,6 +15649,7 @@ skills["OrbOfStormsPlayer"] = {
 				local orbs = (skillData.orbOfStormsOrbs or 1) + activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "AdditionalCooldownUses") -- base_limit_+ (Overabundance)
 				local perSecond = (timerBolts / duration + nearby) * orbs
 				output.OrbOfStormsOrbs = orbs
+				output.OrbOfStormsTimerBoltsPerSecond = timerBolts / duration * orbs   -- the timer's share, for "if cast near it"
 				output.OrbOfStormsBoltsPerSecond = perSecond
 				skillData.hitTimeOverride = perSecond > 0 and 1 / perSecond or 1e9
 			end,

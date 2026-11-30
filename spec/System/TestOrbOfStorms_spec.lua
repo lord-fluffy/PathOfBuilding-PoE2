@@ -30,6 +30,7 @@ describe("TestOrbOfStorms", function()
 	it("fires again for each Spell cast near it", function()
 		local out = orb(nil, nil, 2)
 		assert.is_true(near(out.OrbOfStormsBoltsPerSecond, 3 / out.Duration + 2))
+		assert.is_true(near(out.OrbOfStormsTimerBoltsPerSecond, 3 / out.Duration))
 	end)
 
 	it("counts every Orb its Limit allows", function()
