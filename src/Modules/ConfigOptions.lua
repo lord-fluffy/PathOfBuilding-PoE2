@@ -510,6 +510,10 @@ local configSettings = {
 	{ var = "parryActive", type = "check", label = "Enemy has Parry Debuff", ifFlag = "CanParry", tooltip = "The Parry debuff grants:\n\tEnemies take 50% more Attack Damage", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:ParryActive", "FLAG", true, "Config")
 	end },
+	{ label = "Orb of Storms:", ifSkill = "Orb of Storms" },
+	{ var = "orbOfStormsNearbySpells", type = "float", label = "Spells cast near the Orb per second:", ifSkill = "Orb of Storms", tooltip = "Each Orb fires a bolt on its timer and another when you cast a Spell near it.\nSpells you cast near your Orbs each second, including Orb of Storms itself.", apply = function(val, modList, enemyModList)
+		modList:NewMod("OrbOfStormsNearbySpellsPerSecond", "BASE", m_max(val, 0), "Config")
+	end },
 	{ label = "Plague Bearer:", ifSkill = "Plague Bearer"},
 	{ var = "plagueBearerState", type = "list", label = "State:", ifSkill = "Plague Bearer", list = {{val="INC",label="Incubating"},{val="INF",label="Infecting"}}, apply = function(val, modList, enemyModList)
 		if val == "INC" then

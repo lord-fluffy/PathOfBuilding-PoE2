@@ -15634,6 +15634,24 @@ skills["OrbOfStormsPlayer"] = {
 		[39] = { critChance = 10, levelRequirement = 90, cost = { Mana = 716, }, },
 		[40] = { critChance = 10, levelRequirement = 90, cost = { Mana = 779, }, },
 	},
+			preDamageFunc = function(activeSkill, output)
+				-- An Orb fires on its own once placed: "a bolt every 4 seconds, and when you cast a Spell near the Orb"
+				-- (the game's text), and expires after its maximum bolts or its duration; the Limit is how many are up.
+				-- Per Orb: the timer's bolts that fit in its duration over that duration, plus Spells cast near it a second
+				-- (Configuration, 0 unless set), times the Orbs up. Assumes each Orb is recast as soon as it expires.
+				local skillData = activeSkill.skillData
+				local frequency, duration = skillData.orbOfStormsBoltFrequency, output.Duration
+				if not frequency or frequency <= 0 or not duration or duration <= 0 then
+					return
+				end
+				local timerBolts = math.min(skillData.orbOfStormsMaxBolts or math.huge, math.floor(duration / frequency + 1e-6))
+				local nearby = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "OrbOfStormsNearbySpellsPerSecond")
+				local orbs = (skillData.orbOfStormsOrbs or 1) + activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "AdditionalCooldownUses") -- base_limit_+ (Overabundance)
+				local perSecond = (timerBolts / duration + nearby) * orbs
+				output.OrbOfStormsOrbs = orbs
+				output.OrbOfStormsBoltsPerSecond = perSecond
+				skillData.hitTimeOverride = perSecond > 0 and 1 / perSecond or 1e9
+			end,
 	statSets = {
 		[1] = {
 			label = "Orb of Storms",
@@ -15641,6 +15659,18 @@ skills["OrbOfStormsPlayer"] = {
 			incrementalEffectiveness = 0.12999999523163,
 			damageIncrementalEffectiveness = 0.008899999782443,
 			statDescriptionScope = "orb_of_storms",
+			statMap = {
+				["orb_of_storms_base_bolt_frequency_ms"] = {
+					skill("orbOfStormsBoltFrequency", nil),
+					div = 1000,
+				},
+				["orb_of_storms_maximum_number_of_hits"] = {
+					skill("orbOfStormsMaxBolts", nil),
+				},
+				["orb_of_storms_base_maximum_number_of_orbs"] = {
+					skill("orbOfStormsOrbs", nil),
+				},
+			},
 			baseFlags = {
 				spell = true,
 				chaining = true,
