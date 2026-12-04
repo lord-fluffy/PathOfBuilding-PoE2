@@ -522,6 +522,9 @@ local configSettings = {
 			modList:NewMod("Condition:PlagueBearerInfecting", "FLAG", true, "Config")
 		end
 	end },
+	{ var = "plagueBearerReleaseEvery", type = "float", label = "Nova released every # seconds:", ifSkill = "Plague Bearer", tooltip = "How often you release Plague Bearer's nova.\nEmpty or 0: each time its storage is full, at most once per use.\nA slower release still deals the full stored amount; its Poisons overlap less.", apply = function(val, modList, enemyModList)
+		modList:NewMod("PlagueBearerReleaseInterval", "BASE", m_max(val, 0), "Config")
+	end },
 	{ label = "Perforate:", ifSkill = "Perforate", includeTransfigured = true },
 	{ var = "perforateSpikeOverlap", type = "count", label = "# of Overlapping Spikes:", tooltip = "Affects the DPS of Perforate in Blood Stance.\nMaximum is limited by the number of Spikes of Perforate.", ifSkill = "Perforate", includeTransfigured = true, apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:PerforateSpikeOverlap", "BASE", val, "Config", { type = "SkillName", skillName = "Perforate", includeTransfigured = true })

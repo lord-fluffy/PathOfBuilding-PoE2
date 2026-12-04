@@ -1,7 +1,7 @@
 describe("TestPlagueBearer", function()
 	-- Plague Bearer's buff stores 4% of the Poison damage you deal, up to its cap; using the skill releases it as a nova
 	-- dealing Physical damage equal to what's stored. Counted when released at full storage.
-	local function setup(withSpark, inFullDPS)
+	local function setup(withSpark, inFullDPS, releaseEvery, extraMods)
 		newBuild()
 		build.itemsTab:CreateDisplayItemFromRaw("New Item\nHunting Spear")
 		build.itemsTab:AddDisplayItem()
@@ -9,7 +9,8 @@ describe("TestPlagueBearer", function()
 		if withSpark then
 			build.skillsTab:PasteSocketGroup("Spark 20/0  1")
 		end
-		build.configTab.input.customMods = "+200 to Spirit\n100% chance to Poison on Hit\nAll Damage from Hits Contributes to Poison Magnitude"
+		build.configTab.input.customMods = "+200 to Spirit\n100% chance to Poison on Hit\nAll Damage from Hits Contributes to Poison Magnitude" .. (extraMods or "")
+		build.configTab.input.plagueBearerReleaseEvery = releaseEvery
 		build.configTab:BuildModList()
 		local nova = build.skillsTab.socketGroupList[1]
 		nova.mainActiveSkill = 2
@@ -92,5 +93,25 @@ describe("TestPlagueBearer", function()
 		local added = stackingAfter.dps - stackingBefore.dps
 		assert.is_true(math.abs(added - counted) < 0.02 * counted, added .. " added vs " .. counted .. " (fill " .. fill .. " s)")
 		assert.is_true(math.abs(with.FullDPS - without.FullDPS - nova.dps - added) < 0.001 * with.FullDPS)
+	end)
+
+	it("goes off no more often than the player releases it (Configuration)", function()
+		-- Full DPS took the nova as released each time its storage is full; a player who releases it every 5 s gets a
+		-- fifth as many, each the full stored amount (Dec 4: +1 Poison limit passives read +17% on that assumption)
+		-- enough Poison that storage fills in under 5 s (the nova isn't a Spell: its own hit doesn't change)
+		local boost = "\nAdds 300000 to 500000 Lightning Damage to Spells"
+		local perUse = setup(false, false, nil, boost).AverageDamage
+		local fast = setup(true, true, nil, boost)
+		local slow = setup(true, true, 5, boost)
+		local fastNova, slowNova = entry(fast, "Plague Bearer"), entry(slow, "Plague Bearer")
+		assert.is_not_nil(slowNova)
+		local poison = entry(slow, "Best Poison DPS")
+		local fill = 15257 / (poison.dps * 0.04)
+		assert.is_true(fill < 5, "fill " .. fill)
+		assert.is_true(math.abs(slowNova.dps - perUse / 5) < 0.01 * slowNova.dps, slowNova.dps .. " vs " .. perUse / 5)
+		assert.is_true(fastNova.dps > slowNova.dps)
+		-- a release every 0 s is the same as not set: each time it's full
+		local zero = setup(true, true, 0, boost)
+		assert.is_true(math.abs(entry(zero, "Plague Bearer").dps - fastNova.dps) < 0.001 * fastNova.dps)
 	end)
 end)

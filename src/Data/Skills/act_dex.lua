@@ -5668,9 +5668,11 @@ skills["PlagueBearerNovaPlayer"] = {
 				if rate and rate > 0 then
 					output.PlagueBearerFillTime = cap / rate
 
-					-- never more often than the skill can be used (its cast time)
+					-- never more often than the skill can be used (its cast time), nor than the player releases it (Configuration)
 
-					activeSkill.skillData.hitTimeOverride = math.max(cap / rate, activeSkill.activeEffect.grantedEffect.castTime or 1)
+					local every = activeSkill.skillModList:Sum("BASE", nil, "PlagueBearerReleaseInterval")
+					output.PlagueBearerReleaseInterval = every > 0 and every or nil
+					activeSkill.skillData.hitTimeOverride = math.max(cap / rate, activeSkill.activeEffect.grantedEffect.castTime or 1, every)
 				else
 					activeSkill.skillData.showAverage = true
 					activeSkill.activeEffect.statSet.skillFlags.showAverage = true
