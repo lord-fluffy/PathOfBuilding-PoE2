@@ -36,18 +36,52 @@ describe("TestPlagueBearer", function()
 		assert.is_nil(out.PlagueBearerFillTime)
 	end)
 
+	-- Spark's own Poison figures, read with it as the main skill
+	local function sparkPoison(extraMods)
+		setup(true, true, nil, extraMods)
+		build.mainSocketGroup = 2
+		build.buildFlag = true
+		runCallback("OnFrame")
+		local out = build.calcsTab.mainOutput
+		return out.PoisonDPS, out.PoisonStackPotential, out.PoisonStacksMax
+	end
+
 	it("goes off in Full DPS each time the other skills' Poison fills its storage", function()
 		local alone = setup(false, false)
 		local perUse = alone.AverageDamage
 		local without = setup(true, false)
 		local with = setup(true, true)
-		local poison = entry(with, "Best Poison DPS")
-		assert.is_not_nil(poison)
 		local nova = entry(with, "Plague Bearer")
 		assert.is_not_nil(nova)
-		local fill = math.max(15257 / (poison.dps * 0.04), 1)
+		local dps, potential = sparkPoison()
+		local fill = math.max(15257 / (dps * math.max(1, potential) * 0.04), 1)
 		assert.is_true(math.abs(nova.dps - perUse / fill) < 0.01 * nova.dps, nova.dps .. " vs " .. perUse / fill)
 		assert.is_true(with.FullDPS > without.FullDPS)
+	end)
+
+	it("stores from every Poison inflicted, also those past the Poison limit", function()
+		-- "Stores 4% of Expected Poison damage" (plague_bearer_gains_%_of_damage_from_inflicted_poisons): each Poison's
+		-- whole expected damage when it's inflicted. With a limit of 1 and more Poisons inflicted than that, only one
+		-- deals damage at a time, but every one fills the store (Dec 6: counting the damage dealt read a build hitting
+		-- 9 times a second into a limit of 1 as filling in 12.9 s, not 0.65 s)
+		local faster = "\n200% increased Cast Speed"
+		local dps, potential, limit = sparkPoison(faster)
+		assert.are.equals(1, limit)
+		assert.is_true(potential > 1.5, "stack potential " .. potential)
+		local perUse = setup(false, false, nil, faster).AverageDamage
+		local nova = entry(setup(true, true, nil, faster), "Plague Bearer")
+		local inflicted = math.max(15257 / (dps * potential * 0.04), 1)
+		local dealt = math.max(15257 / (dps * 0.04), 1)
+		assert.is_true(dealt > inflicted * 1.4, "fill dealt " .. dealt .. " vs inflicted " .. inflicted)
+		assert.is_true(math.abs(nova.dps - perUse / inflicted) < 0.01 * nova.dps, nova.dps .. " vs " .. perUse / inflicted)
+	end)
+
+	it("has no Incubating / Infecting state in Configuration (the game has none: nothing read it)", function()
+		newBuild()
+		build.skillsTab:PasteSocketGroup("Plague Bearer 20/0  1")
+		runCallback("OnFrame")
+		assert.is_nil(build.configTab.varControls.plagueBearerState)
+		assert.is_not_nil(build.configTab.varControls.plagueBearerReleaseEvery)
 	end)
 
 	it("counts its own Poison beside Poisons that stack", function()

@@ -515,13 +515,6 @@ local configSettings = {
 		modList:NewMod("OrbOfStormsNearbySpellsPerSecond", "BASE", m_max(val, 0), "Config")
 	end },
 	{ label = "Plague Bearer:", ifSkill = "Plague Bearer"},
-	{ var = "plagueBearerState", type = "list", label = "State:", ifSkill = "Plague Bearer", list = {{val="INC",label="Incubating"},{val="INF",label="Infecting"}}, apply = function(val, modList, enemyModList)
-		if val == "INC" then
-			modList:NewMod("Condition:PlagueBearerIncubating", "FLAG", true, "Config")
-		elseif val == "INF" then
-			modList:NewMod("Condition:PlagueBearerInfecting", "FLAG", true, "Config")
-		end
-	end },
 	{ var = "plagueBearerReleaseEvery", type = "float", label = "Plague Bearer nova released every # seconds:", ifSkill = "Plague Bearer", tooltip = "How often you release Plague Bearer's nova.\nEmpty or 0: each time its storage is full, at most once per use.\nA slower release still deals the full stored amount; its Poisons overlap less.", apply = function(val, modList, enemyModList)
 		modList:NewMod("PlagueBearerReleaseInterval", "BASE", m_max(val, 0), "Config")
 	end },
