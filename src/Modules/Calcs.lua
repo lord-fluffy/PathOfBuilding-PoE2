@@ -148,7 +148,7 @@ end
 
 -- Output fields harvested from each Full DPS calc pass; captured into plain snapshot
 -- tables so that cached passes can be merged identically to freshly computed ones
-local harvestFields = { "TotalDPS", "BleedDPS", "CorruptingBloodDPS", "IgniteDPS", "BurningGroundDPS", "PoisonDPS", "CausticGroundDPS", "ImpaleDPS", "DecayDPS", "TotalDot", "CullMultiplier" }
+local harvestFields = { "TotalDPS", "BleedDPS", "CorruptingBloodDPS", "IgniteDPS", "BurningGroundDPS", "PoisonDPS", "CausticGroundDPS", "ImpaleDPS", "DecayDPS", "TotalDot", "CullMultiplier", "PoisonStackPotential" }
 local function captureFields(output)
 	local captured = { }
 	for _, field in ipairs(harvestFields) do
@@ -176,6 +176,14 @@ local function mergeFullDPSPass(fullDPS, sources, pass)
 		if out.TotalDPS and out.TotalDPS > 0 then
 			t_insert(fullDPS.skills, { name = actor.name, dps = out.TotalDPS, count = actor.count, trigger = actor.trigger, skillPart = actor.skillPart })
 			fullDPS.combinedDPS = fullDPS.combinedDPS + out.TotalDPS * actor.count
+		end
+		-- Plague Bearer stores a % of the "Expected Poison damage" of every Poison inflicted (the game's stat:
+		-- plague_bearer_gains_%_of_damage_from_inflicted_poisons), counted whether or not the Poison limit lets it deal
+		-- damage. PoisonDPS is the damage of the Poisons the limit lets act at once, so past the limit it scales by
+		-- StackPotential (Poisons inflicted over a duration / the limit).
+		if out.PoisonDPS and out.PoisonDPS > 0 then
+			fullDPS.inflictedPoisonDPS = fullDPS.inflictedPoisonDPS
+				+ out.PoisonDPS * math.max(1, out.PoisonStackPotential or 0) * (actor.count or 1)
 		end
 		for _, stat in ipairs(mergeStatsSpec) do
 			local value = out[stat.key]
@@ -302,6 +310,7 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 		skills = { },
 		poisonDPS = 0,
 		stackingPoisonDPS = 0,
+		inflictedPoisonDPS = 0,
 		causticGroundDPS = 0,
 		impaleDPS = 0,
 		igniteDPS = 0,
@@ -453,10 +462,12 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 		end
 	end
 
-	-- Plague Bearer's nova: the buff stores its % of the Poison damage dealt (the best Poison the other skills keep up, as
-	-- Full DPS counts it; the nova's own Poison isn't stored), and the nova is released each time storage is full
-	-- (the buff's store % is read in the nova's own calculation, once buffs are applied: preDamageFunc)
-	local storingPoison = fullDPS.poisonDPS + fullDPS.stackingPoisonDPS
+	-- Plague Bearer's nova: the buff stores its % of the Poison the other skills inflict (every Poison's expected damage,
+	-- also those the limit keeps from acting: mergeFullDPSPass; the nova's own Poison isn't stored), and the nova is
+	-- released each time storage is full (the buff's store % is read in the nova's own calculation, once buffs are
+	-- applied: preDamageFunc). Dec 6: was the Poison damage dealt (the best one plus those that stack), which read a
+	-- build hitting 9 times a second into a Poison limit of 1 as filling in 12.9 s; inflicted, 0.65 s.
+	local storingPoison = fullDPS.inflictedPoisonDPS
 	if storingPoison > 0 then
 		for _, sourceSkill in ipairs(plagueBearerNovas) do
 			local novaEnv = calcs.initEnv(build, mode, getSocketGroupOverride(build, override, sourceSkill.socketGroup))
