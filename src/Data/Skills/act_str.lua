@@ -2702,6 +2702,13 @@ skills["ClusterGrenadePlayer"] = {
 			label = "Primary Grenade",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "cluster_grenade",
+			statMap = {
+				["active_skill_all_damage_%_as_fire_if_heat_is_consumed"] = {
+					-- "Consumes 15 Heat if possible to Gain 50% of damage as Fire damage": Heat comes from Rapid Shot, so
+					-- whether there is Heat to spend is the player's (Configuration)
+					mod("SkillDamageGainAsFire", "BASE", nil, 0, 0, { type = "Condition", var = "HeatConsumed" }),
+				},
+			},
 			baseFlags = {
 				attack = true,
 				area = true,
@@ -2782,6 +2789,13 @@ skills["ClusterGrenadePlayer"] = {
 			label = "Mini Grenades",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "cluster_grenade",
+			statMap = {
+				["active_skill_all_damage_%_as_fire_if_heat_is_consumed"] = {
+					-- "Consumes 15 Heat if possible to Gain 50% of damage as Fire damage": Heat comes from Rapid Shot, so
+					-- whether there is Heat to spend is the player's (Configuration)
+					mod("SkillDamageGainAsFire", "BASE", nil, 0, 0, { type = "Condition", var = "HeatConsumed" }),
+				},
+			},
 			baseFlags = {
 				attack = true,
 				area = true,
@@ -4994,6 +5008,11 @@ skills["ExplosiveGrenadePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "explosive_grenade",
 			statMap = {
+				["active_skill_all_damage_%_as_fire_if_heat_is_consumed"] = {
+					-- "Consumes 15 Heat if possible to Gain 50% of damage as Fire damage": Heat comes from Rapid Shot, so
+					-- whether there is Heat to spend is the player's (Configuration)
+					mod("SkillDamageGainAsFire", "BASE", nil, 0, 0, { type = "Condition", var = "HeatConsumed" }),
+				},
 				["base_skill_show_average_damage_instead_of_dps"] = {
 				},
 			},
@@ -7190,6 +7209,12 @@ skills["HammerOfTheGodsPlayer"] = {
 			label = "Hammer of the Gods",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "hammer_of_the_gods",
+			statMap = {
+				["active_skill_requires_X_glory"] = {
+					-- its one use spends the Glory it needs, and it can't gain Glory while its hammer is falling
+					skill("gloryLockedWhileActive", nil),
+				},
+			},
 			baseFlags = {
 				attack = true,
 				area = true,
@@ -11101,6 +11126,12 @@ skills["IncendiaryShotPlayer"] = {
 			label = "Projectile",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "incendiary_shot",
+			statMap = {
+				["ignite_effect_+%_final_if_heat_is_consumed"] = {
+					-- Consumes 15 Heat if possible for more Ignite Magnitude (Heat from Rapid Shot: Configuration)
+					mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Ignite, { type = "Condition", var = "HeatConsumed" }),
+				},
+			},
 			baseFlags = {
 				attack = true,
 				projectile = true,
@@ -18685,6 +18716,11 @@ skills["SunderPlayer"] = {
 			label = "Wave",
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "new_sunder_statset_0",
+			statMap = {
+				["sunder_armor_break_extra_magnitude"] = {
+					mod("SunderedArmourMagnitude", "BASE", nil),
+				},
+			},
 			baseFlags = {
 				attack = true,
 				area = true,
@@ -18757,6 +18793,11 @@ skills["SunderPlayer"] = {
 			label = "Shockwave",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "new_sunder_statset_1",
+			statMap = {
+				["sunder_armor_break_extra_magnitude"] = {
+					mod("SunderedArmourMagnitude", "BASE", nil),
+				},
+			},
 			baseFlags = {
 				attack = true,
 				area = true,
@@ -19121,6 +19162,12 @@ skills["ThrashingVinesPlayer"] = {
 			incrementalEffectiveness = 0.12999999523163,
 			damageIncrementalEffectiveness = 0.0074000000022352,
 			statDescriptionScope = "thrashing_vines",
+			statMap = {
+				["plant_skill_damage_+%_final_when_wet"] = {
+					-- "Overgrown vines deal 50% more damage": another skill or effect Overgrows them (Configuration)
+					mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "VinesOvergrown" }),
+				},
+			},
 			baseFlags = {
 				spell = true,
 				area = true,

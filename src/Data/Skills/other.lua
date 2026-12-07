@@ -4308,6 +4308,12 @@ skills["CrushingFearPlayer"] = {
 			label = "Shockwave",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "crushing_fear_statset_1",
+			statMap = {
+				["crushing_fear_damage_+%_final_per_power_of_culled_enemy"] = {
+					-- "10% more Damage per Power of killed target" (the Power of what it Culls: Configuration)
+					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "CrushingFearCulledPower" }),
+				},
+			},
 			baseFlags = {
 				attack = true,
 				area = true,

@@ -554,7 +554,12 @@ preDamageFunc = function(activeSkill, output)
 		activeSkill.skillData.hitTimeMultiplier = math.huge
 		activeSkill.skillModList:NewMod("DealNoDamage", "FLAG", true, "Doedre's Undoing")
 	else
-		activeSkill.skillData.hitTimeMultiplier = interval / 1000
+		-- A Witchtoad spawns every 0.25 s in each Cursed Ground (doedre_cursed_ground_toad_spawn_interval_ms; up to
+		-- maximum_curse_zones_allowed = 2 areas, 4 toads each) and explodes when its leap hits: on one enemy, as many
+		-- explosions as toads spawn in the areas on it (Configuration, 1 unless set). Cast speed doesn't spawn toads.
+		local areas = math.max(1, math.min(2, activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "DoedreCursedGroundAreas")))
+		activeSkill.skillData.hitTimeOverride = interval / 1000 / areas
+		output.WitchtoadExplosionsPerSecond = areas * 1000 / interval
 	end
 end,
 #set ChaosFrogExplosionPlayer
