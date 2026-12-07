@@ -973,8 +973,10 @@ function calcs.offence(env, actor, activeSkill)
 			skillModList:NewMod("ProjectileSpeed", mod.type, mod.value * multiplier, mod.source, band(mod.flags, bnot(ModFlag.Cast)), mod.keywordFlags, unpack(modifiers))
 		end
 	end
-	if skillModList:Flag(nil, "ProjectileSpeedAppliesToBowDamage") then
-		-- Bow mastery projectile speed to damage with bows conversion
+	if skillModList:Flag(nil, "ProjectileSpeedAppliesToBowDamage") and not skillModList:Flag(nil, "ProjectileSpeedAppliesToProjectileDamage") then
+		-- Bow mastery projectile speed to damage with bows conversion. "Increases and Reductions to Projectile Speed
+		-- also apply to Damage" says which modifiers count, so a second source (Projectile Acceleration, below) doesn't
+		-- apply the same increase again: a bow Projectile with both had each Projectile Speed increase twice as Damage.
 		for i, value in ipairs(skillModList:Tabulate("INC", { flags = ModFlag.Bow }, "ProjectileSpeed")) do
 			local mod = value.mod
 			skillModList:NewMod("Damage", mod.type, mod.value, mod.source, bor(ModFlag.Bow, ModFlag.Hit), mod.keywordFlags, unpack(mod))
@@ -3059,6 +3061,14 @@ function calcs.offence(env, actor, activeSkill)
 				if not skillModList:Flag(skillCfg, "CooldownDoesNotLimitSkillSpeed") then
 					output.Speed = m_min(output.Speed, 1 / output.Cooldown * output.Repeats)
 				end
+			end
+			local gloryLockout = skillData.gloryLockedWhileActive and (output.Duration or globalOutput.Duration)
+			if gloryLockout and gloryLockout > 0 then
+				-- Glory: "You cannot gain Glory for a Skill while any instance of that Skill is active" (the game's keyword
+				-- text). A skill whose one use spends all the Glory it needs (Hammer of the Gods: 20, while a Unique
+				-- monster gives 20 a Heavy Stun) can't be used again before its instance ends: at most once per Duration.
+				output.GloryLockout = gloryLockout
+				output.Speed = m_min(output.Speed, 1 / gloryLockout * output.Repeats)
 			end
 			if output.Cooldown and skillFlags.selfCast or skillData.maxHitRatePerEnemy or skillData.hitTimeOverride then
 				skillFlags.notAverage = true

@@ -159,4 +159,29 @@ describe("TestSkillBlindSpots", function()
 		assert.is_true(near(infused.TotalDPS / plain.TotalDPS, 2 * 0.2 / 0.15, 0.01))
 	end)
 
+	it("Projectile Speed applies to a bow Projectile's Damage once, with Feathered Fletching and Projectile Acceleration III", function()
+		-- both say "Increases and Reductions to Projectile Speed also apply to Damage": which modifiers count, not a copy each
+		local function gain(fletching)
+			local mods = "+100000 to Accuracy Rating" .. (fletching and (string.char(10) .. "Increases and Reductions to Projectile Speed also apply to Damage with Bows") or "")
+			withWeapon("Crude Bow")
+			local base = run({ "Ice Shot 20/0  1" .. string.char(10) .. "Projectile Acceleration III 20/0  1" }, mods)
+			withWeapon("Crude Bow")
+			local faster = run({ "Ice Shot 20/0  1" .. string.char(10) .. "Projectile Acceleration III 20/0  1" }, mods .. string.char(10) .. "40% increased Projectile Speed")
+			return faster.TotalDPS / base.TotalDPS
+		end
+		assert.is_true(gain(false) > 1.01)
+		assert.is_true(near(gain(true), gain(false)))
+	end)
+
+	it("Hammer of the Gods: used at most once per Duration (no Glory while its hammer falls)", function()
+		withWeapon("Marauding Mace")
+		local out = run({ "Hammer of the Gods 20/0  1" }, "500% increased Attack Speed")
+		local lock = (out.MainHand or out).GloryLockout
+		assert.is_true(lock and lock > 0)
+		assert.is_true(near(out.Speed, 1 / lock))
+		withWeapon("Marauding Mace")
+		local longer = run({ "Hammer of the Gods 20/0  1" }, "500% increased Attack Speed" .. string.char(10) .. "100% increased Skill Effect Duration")
+		assert.is_true(near(longer.TotalDPS * (longer.MainHand or longer).GloryLockout, out.TotalDPS * lock, 0.01))
+	end)
+
 end)

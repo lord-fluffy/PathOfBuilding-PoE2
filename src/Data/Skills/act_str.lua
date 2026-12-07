@@ -7209,6 +7209,12 @@ skills["HammerOfTheGodsPlayer"] = {
 			label = "Hammer of the Gods",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "hammer_of_the_gods",
+			statMap = {
+				["active_skill_requires_X_glory"] = {
+					-- its one use spends the Glory it needs, and it can't gain Glory while its hammer is falling
+					skill("gloryLockedWhileActive", nil),
+				},
+			},
 			baseFlags = {
 				attack = true,
 				area = true,

@@ -479,6 +479,12 @@ statMap = {
 #skill HammerOfTheGodsPlayer
 #set HammerOfTheGodsPlayer
 #flags attack area melee duration
+statMap = {
+	["active_skill_requires_X_glory"] = {
+		-- its one use spends the Glory it needs, and it can't gain Glory while its hammer is falling
+		skill("gloryLockedWhileActive", nil),
+	},
+},
 #mods
 #skillEnd
 
