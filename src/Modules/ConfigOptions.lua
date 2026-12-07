@@ -363,6 +363,10 @@ local configSettings = {
 	{ var = "demonFormStacks", type = "count", label = "Demonflame Stacks", ifSkill = "Demon Form", defaultPlaceholderState = 10, apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:DemonFlameStacks", "BASE", val, "Config", { type = "Condition", var = "DemonForm" } )
 	end },
+	{ label = "Doedre's Undoing:", ifSkill = "Dark Consequences" },
+	{ var = "doedreCursedGroundAreas", type = "count", label = "Doedre's Undoing: Cursed Grounds on the enemy (1-2):", ifSkill = "Dark Consequences", tooltip = "A Witchtoad spawns every 0.25 seconds in each Cursed Ground (up to 2 areas, 4 toads each) and explodes when its leap hits.", apply = function(val, modList, enemyModList)
+		modList:NewMod("DoedreCursedGroundAreas", "BASE", val, "Config")
+	end },
 	{ label = "Doom Blast:", ifSkill = "Doom Blast" },
 	{ var = "doomBlastSource", type = "list", label = "Doom Blast Trigger Source:", ifSkill = "Doom Blast", list = {{val="expiration",label="Curse Expiration"},{val="replacement",label="Curse Replacement"},{val="vixen",label="Vixen's Curse"},{val="hexblast",label="Hexblast Replacement"}}, defaultIndex = 3},
 	{ var = "curseOverlaps", type = "count", label = "Curse overlaps:", ifSkill = "Doom Blast", ifFlag = "UsesCurseOverlaps", apply = function(val, modList, enemyModList)

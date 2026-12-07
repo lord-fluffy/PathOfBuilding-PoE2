@@ -184,4 +184,24 @@ describe("TestSkillBlindSpots", function()
 		assert.is_true(near(longer.TotalDPS * (longer.MainHand or longer).GloryLockout, out.TotalDPS * lock, 0.01))
 	end)
 
+	it("Dark Consequences: one explosion per Witchtoad, 4 a second in each Cursed Ground, not faster with Cast Speed", function()
+		newBuild()
+		local one = run({ "Despair 20/0  1" .. string.char(10) .. "Doedre's Undoing 1/0  1" })
+		-- the explosion is the group's second skill
+		build.skillsTab.socketGroupList[1].mainActiveSkill = 2
+		build.buildFlag = true
+		runCallback("OnFrame")
+		one = build.calcsTab.mainOutput
+		assert.are.equals(4, one.WitchtoadExplosionsPerSecond)
+		assert.is_true(near(one.HitTime, 0.25))
+		newBuild()
+		run({ "Despair 20/0  1" .. string.char(10) .. "Doedre's Undoing 1/0  1" }, "100% increased Cast Speed", { doedreCursedGroundAreas = 2 })
+		build.skillsTab.socketGroupList[1].mainActiveSkill = 2
+		build.buildFlag = true
+		runCallback("OnFrame")
+		local two = build.calcsTab.mainOutput
+		assert.are.equals(8, two.WitchtoadExplosionsPerSecond)
+		assert.is_true(near(two.TotalDPS, one.TotalDPS * 2, 0.01))
+	end)
+
 end)
