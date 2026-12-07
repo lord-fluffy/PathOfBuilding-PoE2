@@ -6087,19 +6087,6 @@ skills["EmberFusilladePlayer"] = {
 	description = "Conjure a blazing Ember that hovers above you. After a short duration, the Ember launches at an enemy, dealing Fire damage in an area on impact and prioritising the last enemy targeted. Recasting this spell resets the duration for all active Embers. Multiple Embers fired in the same Fusillade will attempt to target different enemies. Consumes a Lightning Infusion if possible to cause the entire Fusillade to create beams that Chain to enemies.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Damage] = true, [SkillType.Fire] = true, [SkillType.Projectile] = true, [SkillType.Duration] = true, [SkillType.Unleashable] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Area] = true, [SkillType.AreaSpell] = true, [SkillType.Triggerable] = true, [SkillType.Totemable] = true, },
 	castTime = 0.4,
-	preDamageFunc = function(activeSkill, output)
-		-- "+5% more Damage for each previous Ember fired in sequence", up to its limit ("Can accumulate up to 10 Embers.
-		-- Modifiers to number of Projectiles instead apply to number of Embers accumulated"; the game's text). Released
-		-- as full Fusillades (Configuration: how the player casts it, off unless ticked), the Embers of one average
-		-- (limit - 1) / 2 steps of the bonus. The Multiplier counts tenths of a step (PoB's Multipliers are whole).
-		local limit = activeSkill.skillData.emberFusilladeLimit
-		if not limit then
-			return
-		end
-		local embers = limit + (output.ProjectileCount or 1) - 1
-		output.EmberFusilladeEmbers = embers
-		activeSkill.skillModList:NewMod("Multiplier:EmberFusilladeTenthsOfSteps", "BASE", math.max(0, embers - 1) * 5, "Ember Fusillade")
-	end,
 	qualityStats = {
 		{ "ember_fusillade_damage_+%_final_per_ember_fired", 0.1, { 1, 2 } },
 	},
@@ -6149,6 +6136,19 @@ skills["EmberFusilladePlayer"] = {
 		[39] = { critChance = 7, levelRequirement = 90, cost = { Mana = 206, }, },
 		[40] = { critChance = 7, levelRequirement = 90, cost = { Mana = 225, }, },
 	},
+			preDamageFunc = function(activeSkill, output)
+				-- "+5% more Damage for each previous Ember fired in sequence", up to its limit ("Can accumulate up to 10 Embers.
+				-- Modifiers to number of Projectiles instead apply to number of Embers accumulated"; the game's text). Released
+				-- as full Fusillades (Configuration: how the player casts it, off unless ticked), the Embers of one average
+				-- (limit - 1) / 2 steps of the bonus. The Multiplier counts tenths of a step (PoB's Multipliers are whole).
+				local limit = activeSkill.skillData.emberFusilladeLimit
+				if not limit then
+					return
+				end
+				local embers = limit + (output.ProjectileCount or 1) - 1
+				output.EmberFusilladeEmbers = embers
+				activeSkill.skillModList:NewMod("Multiplier:EmberFusilladeTenthsOfSteps", "BASE", math.max(0, embers - 1) * 5, "Ember Fusillade")
+			end,
 	statSets = {
 		[1] = {
 			label = "Projectile",
@@ -7928,14 +7928,6 @@ skills["FirestormPlayer"] = {
 	description = "Rain a storm of flaming bolts over the targeted area. Can Consume all three types of Elemental Infusion, creating a much larger storm when Fire-Infused, causing lightning bolts when Lightning-Infused, and raining ice bolts when Cold-Infused.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Damage] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.Trappable] = true, [SkillType.Totemable] = true, [SkillType.Mineable] = true, [SkillType.Multicastable] = true, [SkillType.Triggerable] = true, [SkillType.Fire] = true, [SkillType.Cascadable] = true, [SkillType.Unleashable] = true, [SkillType.AreaSpell] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Limit] = true, [SkillType.Sustained] = true, [SkillType.Storm] = true, },
 	castTime = 1.4,
-	preDamageFunc = function(activeSkill, output)
-		-- a Fire Infusion's "100% increased bolt frequency": bolts come that much more often (Configuration)
-		local skillData = activeSkill.skillData
-		if skillData.firestormFireInfusionFrequency and skillData.hitTimeOverride and not skillData.firestormFrequencyApplied then
-			skillData.hitTimeOverride = skillData.hitTimeOverride / (1 + skillData.firestormFireInfusionFrequency / 100)
-			skillData.firestormFrequencyApplied = true
-		end
-	end,
 	qualityStats = {
 		{ "active_skill_base_area_of_effect_radius", 0.1, {  } },
 	},
@@ -7984,6 +7976,14 @@ skills["FirestormPlayer"] = {
 		[39] = { critChance = 7, levelRequirement = 90, cost = { Mana = 819, }, },
 		[40] = { critChance = 7, levelRequirement = 90, cost = { Mana = 891, }, },
 	},
+			preDamageFunc = function(activeSkill, output)
+				-- a Fire Infusion's "100% increased bolt frequency": bolts come that much more often (Configuration)
+				local skillData = activeSkill.skillData
+				if skillData.firestormFireInfusionFrequency and skillData.hitTimeOverride and not skillData.firestormFrequencyApplied then
+					skillData.hitTimeOverride = skillData.hitTimeOverride / (1 + skillData.firestormFireInfusionFrequency / 100)
+					skillData.firestormFrequencyApplied = true
+				end
+			end,
 	statSets = {
 		[1] = {
 			label = "Firestorm",
@@ -12282,19 +12282,6 @@ skills["ScatteringCalamityPlayer"] = {
 	description = "Conjure a crackling Wellsprite that hovers above you. After a short duration, the Wellsprite launches at an enemy, dealing Lightning damage in an area on impact and prioritising the last enemy targeted. Recasting this spell resets the duration for all active Wellsprites.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Damage] = true, [SkillType.Lightning] = true, [SkillType.Projectile] = true, [SkillType.Duration] = true, [SkillType.Unleashable] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Area] = true, [SkillType.AreaSpell] = true, [SkillType.Triggerable] = true, },
 	castTime = 0.4,
-	preDamageFunc = function(activeSkill, output)
-		-- "+5% more Damage for each previous Ember fired in sequence", up to its limit ("Can accumulate up to 10 Embers.
-		-- Modifiers to number of Projectiles instead apply to number of Embers accumulated"; the game's text). Released
-		-- as full Fusillades (Configuration: how the player casts it, off unless ticked), the Embers of one average
-		-- (limit - 1) / 2 steps of the bonus. The Multiplier counts tenths of a step (PoB's Multipliers are whole).
-		local limit = activeSkill.skillData.emberFusilladeLimit
-		if not limit then
-			return
-		end
-		local embers = limit + (output.ProjectileCount or 1) - 1
-		output.EmberFusilladeEmbers = embers
-		activeSkill.skillModList:NewMod("Multiplier:EmberFusilladeTenthsOfSteps", "BASE", math.max(0, embers - 1) * 5, "Ember Fusillade")
-	end,
 	qualityStats = {
 		{ "ember_fusillade_damage_+%_final_per_ember_fired", 0.1, {  } },
 	},
@@ -12342,6 +12329,19 @@ skills["ScatteringCalamityPlayer"] = {
 		[39] = { critChance = 11, levelRequirement = 90, cost = { Mana = 0, }, },
 		[40] = { critChance = 11, levelRequirement = 90, cost = { Mana = 0, }, },
 	},
+			preDamageFunc = function(activeSkill, output)
+				-- "+5% more Damage for each previous Ember fired in sequence", up to its limit ("Can accumulate up to 10 Embers.
+				-- Modifiers to number of Projectiles instead apply to number of Embers accumulated"; the game's text). Released
+				-- as full Fusillades (Configuration: how the player casts it, off unless ticked), the Embers of one average
+				-- (limit - 1) / 2 steps of the bonus. The Multiplier counts tenths of a step (PoB's Multipliers are whole).
+				local limit = activeSkill.skillData.emberFusilladeLimit
+				if not limit then
+					return
+				end
+				local embers = limit + (output.ProjectileCount or 1) - 1
+				output.EmberFusilladeEmbers = embers
+				activeSkill.skillModList:NewMod("Multiplier:EmberFusilladeTenthsOfSteps", "BASE", math.max(0, embers - 1) * 5, "Ember Fusillade")
+			end,
 	statSets = {
 		[1] = {
 			label = "Projectile",
