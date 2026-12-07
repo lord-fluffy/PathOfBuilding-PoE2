@@ -1873,6 +1873,9 @@ skills["BonestormPlayer"] = {
 			damageIncrementalEffectiveness = 0.0068999999202788,
 			statDescriptionScope = "bonestorm_statset_0",
 			statMap = {
+				["active_skill_impale_magnitude_+%_final"] = {
+					mod("ImpaleEffect", "MORE", nil),
+				},
 				["base_number_of_allowed_bone_storm_projectiles"] = {
 					mod("Multiplier:BonestormMaxStages", "BASE", nil),
 				},
@@ -1959,6 +1962,9 @@ skills["BonestormPlayer"] = {
 			damageIncrementalEffectiveness = 0.0068999999202788,
 			statDescriptionScope = "bonestorm_statset_1",
 			statMap = {
+				["active_skill_impale_magnitude_+%_final"] = {
+					mod("ImpaleEffect", "MORE", nil),
+				},
 				["bone_spear_power_charged_aoe_+%_final_per_additional_power_charge"] = {
 					mod("AreaOfEffect", "MORE", nil, 0, 0, { type = "Multiplier", var = "RemovablePowerCharge" }),
 				},
@@ -6081,6 +6087,19 @@ skills["EmberFusilladePlayer"] = {
 	description = "Conjure a blazing Ember that hovers above you. After a short duration, the Ember launches at an enemy, dealing Fire damage in an area on impact and prioritising the last enemy targeted. Recasting this spell resets the duration for all active Embers. Multiple Embers fired in the same Fusillade will attempt to target different enemies. Consumes a Lightning Infusion if possible to cause the entire Fusillade to create beams that Chain to enemies.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Damage] = true, [SkillType.Fire] = true, [SkillType.Projectile] = true, [SkillType.Duration] = true, [SkillType.Unleashable] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Area] = true, [SkillType.AreaSpell] = true, [SkillType.Triggerable] = true, [SkillType.Totemable] = true, },
 	castTime = 0.4,
+	preDamageFunc = function(activeSkill, output)
+		-- "+5% more Damage for each previous Ember fired in sequence", up to its limit ("Can accumulate up to 10 Embers.
+		-- Modifiers to number of Projectiles instead apply to number of Embers accumulated"; the game's text). Released
+		-- as full Fusillades (Configuration: how the player casts it, off unless ticked), the Embers of one average
+		-- (limit - 1) / 2 steps of the bonus. The Multiplier counts tenths of a step (PoB's Multipliers are whole).
+		local limit = activeSkill.skillData.emberFusilladeLimit
+		if not limit then
+			return
+		end
+		local embers = limit + (output.ProjectileCount or 1) - 1
+		output.EmberFusilladeEmbers = embers
+		activeSkill.skillModList:NewMod("Multiplier:EmberFusilladeTenthsOfSteps", "BASE", math.max(0, embers - 1) * 5, "Ember Fusillade")
+	end,
 	qualityStats = {
 		{ "ember_fusillade_damage_+%_final_per_ember_fired", 0.1, { 1, 2 } },
 	},
@@ -6137,6 +6156,15 @@ skills["EmberFusilladePlayer"] = {
 			incrementalEffectiveness = 0.12999999523163,
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "ember_fusillade_statset_0",
+			statMap = {
+				["ember_fusillade_damage_+%_final_per_ember_fired"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "FullFusillade" }, { type = "Multiplier", var = "EmberFusilladeTenthsOfSteps" }),
+					div = 10,
+				},
+				["blazing_cluster_maximum_number_of_projectiles_allowed"] = {
+					skill("emberFusilladeLimit", nil),
+				},
+			},
 			baseFlags = {
 				spell = true,
 				duration = true,
@@ -6215,6 +6243,15 @@ skills["EmberFusilladePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "ember_fusillade_statset_1",
+			statMap = {
+				["ember_fusillade_damage_+%_final_per_ember_fired"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "FullFusillade" }, { type = "Multiplier", var = "EmberFusilladeTenthsOfSteps" }),
+					div = 10,
+				},
+				["blazing_cluster_maximum_number_of_projectiles_allowed"] = {
+					skill("emberFusilladeLimit", nil),
+				},
+			},
 			baseFlags = {
 				spell = true,
 				area = true,
@@ -6294,6 +6331,15 @@ skills["EmberFusilladePlayer"] = {
 			incrementalEffectiveness = 0.12999999523163,
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "ember_fusillade_statset_2",
+			statMap = {
+				["ember_fusillade_damage_+%_final_per_ember_fired"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "FullFusillade" }, { type = "Multiplier", var = "EmberFusilladeTenthsOfSteps" }),
+					div = 10,
+				},
+				["blazing_cluster_maximum_number_of_projectiles_allowed"] = {
+					skill("emberFusilladeLimit", nil),
+				},
+			},
 			baseFlags = {
 				spell = true,
 				projectile = true,
@@ -6435,7 +6481,7 @@ skills["EnfeeblePlayer"] = {
 			statDescriptionScope = "enfeeble",
 			statMap = {
 				["base_skill_buff_damage_+%_final_to_apply"] = {
-					mod("Damage", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }, { type = "Condition", var = "Unique", neg = true }),
+					mod("Damage", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }),
 				},
 				["base_skill_buff_damage_+%_final_vs_unique_to_apply"] = {
 					mod("Damage", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }, { type = "Condition", var = "Unique" }),
@@ -7882,6 +7928,14 @@ skills["FirestormPlayer"] = {
 	description = "Rain a storm of flaming bolts over the targeted area. Can Consume all three types of Elemental Infusion, creating a much larger storm when Fire-Infused, causing lightning bolts when Lightning-Infused, and raining ice bolts when Cold-Infused.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Damage] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.Trappable] = true, [SkillType.Totemable] = true, [SkillType.Mineable] = true, [SkillType.Multicastable] = true, [SkillType.Triggerable] = true, [SkillType.Fire] = true, [SkillType.Cascadable] = true, [SkillType.Unleashable] = true, [SkillType.AreaSpell] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Limit] = true, [SkillType.Sustained] = true, [SkillType.Storm] = true, },
 	castTime = 1.4,
+	preDamageFunc = function(activeSkill, output)
+		-- a Fire Infusion's "100% increased bolt frequency": bolts come that much more often (Configuration)
+		local skillData = activeSkill.skillData
+		if skillData.firestormFireInfusionFrequency and skillData.hitTimeOverride and not skillData.firestormFrequencyApplied then
+			skillData.hitTimeOverride = skillData.hitTimeOverride / (1 + skillData.firestormFireInfusionFrequency / 100)
+			skillData.firestormFrequencyApplied = true
+		end
+	end,
 	qualityStats = {
 		{ "active_skill_base_area_of_effect_radius", 0.1, {  } },
 	},
@@ -7938,6 +7992,14 @@ skills["FirestormPlayer"] = {
 			damageIncrementalEffectiveness = 0.008899999782443,
 			statDescriptionScope = "firestorm_statset_0",
 			statMap = {
+				["firestorm_damage_+%_if_consumed_fire_infusion"] = {
+					-- "Fire Infusion grants 100% increased Damage" (whether one is consumed: Configuration)
+					mod("Damage", "INC", nil, 0, 0, { type = "Condition", var = "FirestormFireInfused" }),
+				},
+				["firestorm_bolt_frequency_+%_if_consumed_fire_infusion"] = {
+					-- "Fire Infusion grants 100% increased bolt frequency": the delay between bolts divided by it
+					skill("firestormFireInfusionFrequency", nil, { type = "Condition", var = "FirestormFireInfused" }),
+				},
 				["fire_storm_fireball_delay_ms"] = {
 					skill("hitTimeOverride", nil),
 					div = 1000,
@@ -8032,6 +8094,14 @@ skills["FirestormPlayer"] = {
 			damageIncrementalEffectiveness = 0.008899999782443,
 			statDescriptionScope = "firestorm_statset_1",
 			statMap = {
+				["firestorm_damage_+%_if_consumed_fire_infusion"] = {
+					-- "Fire Infusion grants 100% increased Damage" (whether one is consumed: Configuration)
+					mod("Damage", "INC", nil, 0, 0, { type = "Condition", var = "FirestormFireInfused" }),
+				},
+				["firestorm_bolt_frequency_+%_if_consumed_fire_infusion"] = {
+					-- "Fire Infusion grants 100% increased bolt frequency": the delay between bolts divided by it
+					skill("firestormFireInfusionFrequency", nil, { type = "Condition", var = "FirestormFireInfused" }),
+				},
 				["fire_storm_fireball_delay_ms"] = {
 					skill("hitTimeOverride", nil),
 					div = 1000,
@@ -8131,6 +8201,14 @@ skills["FirestormPlayer"] = {
 			damageIncrementalEffectiveness = 0.008899999782443,
 			statDescriptionScope = "firestorm_statset_2",
 			statMap = {
+				["firestorm_damage_+%_if_consumed_fire_infusion"] = {
+					-- "Fire Infusion grants 100% increased Damage" (whether one is consumed: Configuration)
+					mod("Damage", "INC", nil, 0, 0, { type = "Condition", var = "FirestormFireInfused" }),
+				},
+				["firestorm_bolt_frequency_+%_if_consumed_fire_infusion"] = {
+					-- "Fire Infusion grants 100% increased bolt frequency": the delay between bolts divided by it
+					skill("firestormFireInfusionFrequency", nil, { type = "Condition", var = "FirestormFireInfused" }),
+				},
 				["fire_storm_fireball_delay_ms"] = {
 					skill("hitTimeOverride", nil),
 					div = 1000,
@@ -12204,6 +12282,19 @@ skills["ScatteringCalamityPlayer"] = {
 	description = "Conjure a crackling Wellsprite that hovers above you. After a short duration, the Wellsprite launches at an enemy, dealing Lightning damage in an area on impact and prioritising the last enemy targeted. Recasting this spell resets the duration for all active Wellsprites.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Damage] = true, [SkillType.Lightning] = true, [SkillType.Projectile] = true, [SkillType.Duration] = true, [SkillType.Unleashable] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Area] = true, [SkillType.AreaSpell] = true, [SkillType.Triggerable] = true, },
 	castTime = 0.4,
+	preDamageFunc = function(activeSkill, output)
+		-- "+5% more Damage for each previous Ember fired in sequence", up to its limit ("Can accumulate up to 10 Embers.
+		-- Modifiers to number of Projectiles instead apply to number of Embers accumulated"; the game's text). Released
+		-- as full Fusillades (Configuration: how the player casts it, off unless ticked), the Embers of one average
+		-- (limit - 1) / 2 steps of the bonus. The Multiplier counts tenths of a step (PoB's Multipliers are whole).
+		local limit = activeSkill.skillData.emberFusilladeLimit
+		if not limit then
+			return
+		end
+		local embers = limit + (output.ProjectileCount or 1) - 1
+		output.EmberFusilladeEmbers = embers
+		activeSkill.skillModList:NewMod("Multiplier:EmberFusilladeTenthsOfSteps", "BASE", math.max(0, embers - 1) * 5, "Ember Fusillade")
+	end,
 	qualityStats = {
 		{ "ember_fusillade_damage_+%_final_per_ember_fired", 0.1, {  } },
 	},
@@ -12258,6 +12349,15 @@ skills["ScatteringCalamityPlayer"] = {
 			incrementalEffectiveness = 0.12999999523163,
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "scattering_calamity_statset_0",
+			statMap = {
+				["ember_fusillade_damage_+%_final_per_ember_fired"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "FullFusillade" }, { type = "Multiplier", var = "EmberFusilladeTenthsOfSteps" }),
+					div = 10,
+				},
+				["blazing_cluster_maximum_number_of_projectiles_allowed"] = {
+					skill("emberFusilladeLimit", nil),
+				},
+			},
 			baseFlags = {
 				spell = true,
 				projectile = true,
@@ -12334,6 +12434,15 @@ skills["ScatteringCalamityPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "scattering_calamity_statset_1",
+			statMap = {
+				["ember_fusillade_damage_+%_final_per_ember_fired"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "FullFusillade" }, { type = "Multiplier", var = "EmberFusilladeTenthsOfSteps" }),
+					div = 10,
+				},
+				["blazing_cluster_maximum_number_of_projectiles_allowed"] = {
+					skill("emberFusilladeLimit", nil),
+				},
+			},
 			baseFlags = {
 				spell = true,
 				area = true,

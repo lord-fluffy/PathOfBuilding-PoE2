@@ -340,6 +340,10 @@ local configSettings = {
 		-- set limit in skill multiplier for max stages
 		modList:NewMod("Multiplier:CorruptingCryStageAfterFirst", "BASE", val-1, "Config", { type = "Condition", var = "Effective" })
 	end },
+	{ label = "Crushing Fear:", ifSkill = "Crushing Fear" },
+	{ var = "crushingFearCulledPower", type = "count", label = "Crushing Fear: Power of the killed target:", ifSkill = "Crushing Fear", tooltip = "Its Shockwave deals 10% more Damage per Power of the target it killed.\nMonster Power: about 1 for a Normal monster, times 2 for Magic and 5 for Rare; Unique monsters always have 20.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:CrushingFearCulledPower", "BASE", val, "Config")
+	end },
 	{ label = "Cruelty:", ifSkill = "Cruelty" },
 	{ var = "overrideCruelty", type = "count", label = "Damage % (if not maximum):", ifSkill = "Cruelty", tooltip = "Cruelty is a buff provided by Cruelty Support which grants\nup to 40% more damage over time to the skills it supports.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Cruelty", "OVERRIDE", m_min(val, 40), "Config", { type = "Condition", var = "Combat" })
@@ -364,6 +368,10 @@ local configSettings = {
 	{ var = "curseOverlaps", type = "count", label = "Curse overlaps:", ifSkill = "Doom Blast", ifFlag = "UsesCurseOverlaps", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:CurseOverlaps", "BASE", val, "Config", { type = "Condition", var = "Effective" })
 	end },
+	{ label = "Ember Fusillade:", ifSkill = { "Ember Fusillade", "His Scattering Calamity" } },
+	{ var = "fullFusillade", type = "check", label = "Ember Fusillade: release full Fusillades?", ifSkill = { "Ember Fusillade", "His Scattering Calamity" }, ifCond = "FullFusillade", tooltip = "Each Ember (Wellsprite) deals more damage for each one fired before it in the same Fusillade.\nTick this if you accumulate the most it allows before they launch: the Embers then average half the steps of that bonus.\nUnticked, each Ember is counted as if fired alone.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:FullFusillade", "FLAG", true, "Config")
+	end },
 	{ label = "Embrace Madness:", ifSkill = "Embrace Madness" },
 	{ var = "embraceMadnessActive", type = "check", label = "Is Embrace Madness active?", ifSkill = "Embrace Madness", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:AffectedByGloriousMadness", "FLAG", true, "Config")
@@ -386,6 +394,10 @@ local configSettings = {
 		modList:NewMod("FlaskEffect", "INC", -val * 9, val.." Diluting Touch Stacks", { type = "GlobalEffect", effectType = "Debuff" }, { type = "Condition", var = "AffectedByGloriousMadness" })
 		modList:NewMod("LifeRecoveryRate", "INC", -val * 9, val.." Wasting Touch Stacks", { type = "GlobalEffect", effectType = "Debuff" }, { type = "Condition", var = "AffectedByGloriousMadness" })
 		modList:NewMod("EnergyShieldRecoveryRate", "INC", -val * 9, val.." Wasting Touch Stacks", { type = "GlobalEffect", effectType = "Debuff" }, { type = "Condition", var = "AffectedByGloriousMadness" })
+	end },
+	{ label = "Firestorm:", ifSkill = "Firestorm" },
+	{ var = "firestormFireInfused", type = "check", label = "Firestorm: consumed a Fire Infusion?", ifSkill = "Firestorm", ifCond = "FirestormFireInfused", tooltip = "A Fire Infusion grants Firestorm 100% increased Damage and 100% increased bolt frequency.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:FirestormFireInfused", "FLAG", true, "Config")
 	end },
 	{ label = "Flame Wall:", ifSkill = "Flame Wall" },
 	{ var = "flameWallAddedDamage", type = "check", label = "Projectile Travelled through?", ifSkill = "Flame Wall", apply = function(val, modList, enemyModList)
@@ -437,6 +449,10 @@ local configSettings = {
 	{ label = "Hex:", ifSkillFlag = "hex", ifMult = "MaxDoom" },
 	{ var = "multiplierHexDoom", type = "count", label = "Doom on Hex:", ifSkillFlag = "hex", ifMult = "MaxDoom", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:HexDoomStack", "BASE", val, "Config")
+	end },
+	{ label = "Heat:", ifSkill = { "Explosive Grenade", "Cluster Grenade", "Incendiary Shot" } },
+	{ var = "heatToConsume", type = "check", label = "Do you have Heat to Consume?", ifSkill = { "Explosive Grenade", "Cluster Grenade", "Incendiary Shot" }, ifCond = "HeatConsumed", tooltip = "Heat is gained from using specific Crossbow Skills (Rapid Shot).\nExplosive and Cluster Grenade Consume 15 Heat if possible to Gain 50% of damage as extra Fire;\nIncendiary Shot Consumes 15 Heat for more Ignite Magnitude.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:HeatConsumed", "FLAG", true, "Config")
 	end },
 	{ label = "Herald of Agony:", ifSkill = "Herald of Agony" },
 	{ var = "heraldOfAgonyVirulenceStack", type = "count", label = "# of Virulence Stacks:", ifSkill = "Herald of Agony", apply = function(val, modList, enemyModList)
@@ -591,6 +607,10 @@ local configSettings = {
 	{ var = "scavengedPlatingStacks", type = "count", label = "# of Scavenged Plating Stacks:", ifSkill = "Scavenged Plating", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:ScavengedPlatingStacks", "BASE", val, "Config")
 	end },
+	{ label = "Shattering Spite:", ifSkill = "Shattering Spite" },
+	{ var = "bloodstoneLances", type = "count", label = "# of Bloodstone Lances on the enemy:", ifSkill = "Shattering Spite", tooltip = "Shattering Spite destroys every Bloodstone Lance on an enemy; its explosion deals 20% more Damage per Lance.", apply = function(val, modList, enemyModList)
+		enemyModList:NewMod("Multiplier:BloodstoneLance", "BASE", val, "Config")
+	end },
 	{ label = "Shrapnel Ballista:", ifSkill = "Shrapnel Ballista", includeTransfigured = true },
 	{ var = "ShrapnelBallistaProjectileOverlap", type = "count", label = "# of Shotgunning Projectiles:", tooltip = "Maximum is limited by the number of Projectiles., default of 1, if Arrow nova then default of maximum projectiles", ifSkill = "Shrapnel Ballista", includeTransfigured = true, apply = function(val, modList, enemyModList)
 		modList:NewMod("SkillData", "LIST", { key = "ShrapnelBallistaProjectileOverlap", value = val }, "Config", { type = "SkillName", skillName = "Shrapnel Ballista", includeTransfigured = true })
@@ -684,6 +704,10 @@ local configSettings = {
 	{ label = "Trauma:", ifFlag = "HasTrauma" },
 	{ var = "traumaStacks", type = "count", label = "# of Trauma Stacks:", ifFlag = "HasTrauma", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:TraumaStacks", "BASE", val, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ label = "Thrashing Vines:", ifSkill = "Thrashing Vines" },
+	{ var = "vinesOvergrown", type = "check", label = "Thrashing Vines: are the vines Overgrown?", ifSkill = "Thrashing Vines", ifCond = "VinesOvergrown", tooltip = "Plants can be Overgrown by a different Skill or effect that specifically causes them to Overgrow.\nOvergrown vines deal 50% more damage and are 50% larger.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:VinesOvergrown", "FLAG", true, "Config")
 	end },
 	{ label = "Trinity:", ifSkill = "Trinity" },
 	{ var = "configResonanceCount", type = "count", label = "Total Resonance Count:", ifSkill = "Trinity", tooltip = "Sets the total Resonance Count.", apply = function(val, modList, enemyModList)

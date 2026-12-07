@@ -302,6 +302,12 @@ statMap = {
 #mods
 #set CrushingFearNovaPlayer
 #flags attack area melee
+statMap = {
+	["crushing_fear_damage_+%_final_per_power_of_culled_enemy"] = {
+		-- "10% more Damage per Power of killed target" (the Power of what it Culls: Configuration)
+		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "CrushingFearCulledPower" }),
+	},
+},
 #mods
 #skillEnd
 

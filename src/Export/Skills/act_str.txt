@@ -203,9 +203,23 @@ statMap = {
 #skill ClusterGrenadePlayer
 #set ClusterGrenadePlayer
 #flags attack area projectile duration
+statMap = {
+	["active_skill_all_damage_%_as_fire_if_heat_is_consumed"] = {
+		-- "Consumes 15 Heat if possible to Gain 50% of damage as Fire damage": Heat comes from Rapid Shot, so
+		-- whether there is Heat to spend is the player's (Configuration)
+		mod("SkillDamageGainAsFire", "BASE", nil, 0, 0, { type = "Condition", var = "HeatConsumed" }),
+	},
+},
 #mods
 #set ClusterGrenadeMiniPlayer
 #flags attack area projectile
+statMap = {
+	["active_skill_all_damage_%_as_fire_if_heat_is_consumed"] = {
+		-- "Consumes 15 Heat if possible to Gain 50% of damage as Fire damage": Heat comes from Rapid Shot, so
+		-- whether there is Heat to spend is the player's (Configuration)
+		mod("SkillDamageGainAsFire", "BASE", nil, 0, 0, { type = "Condition", var = "HeatConsumed" }),
+	},
+},
 #mods
 #skillEnd
 
@@ -359,6 +373,11 @@ statMap = {
 #set ExplosiveGrenadePlayer
 #flags attack area projectile
 statMap = {
+	["active_skill_all_damage_%_as_fire_if_heat_is_consumed"] = {
+		-- "Consumes 15 Heat if possible to Gain 50% of damage as Fire damage": Heat comes from Rapid Shot, so
+		-- whether there is Heat to spend is the player's (Configuration)
+		mod("SkillDamageGainAsFire", "BASE", nil, 0, 0, { type = "Condition", var = "HeatConsumed" }),
+	},
 	["base_skill_show_average_damage_instead_of_dps"] = {
 	},
 },
@@ -666,6 +685,12 @@ statMap = {
 #skill IncendiaryShotPlayer
 #set IncendiaryShotPlayer
 #flags attack projectile
+statMap = {
+	["ignite_effect_+%_final_if_heat_is_consumed"] = {
+		-- Consumes 15 Heat if possible for more Ignite Magnitude (Heat from Rapid Shot: Configuration)
+		mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Ignite, { type = "Condition", var = "HeatConsumed" }),
+	},
+},
 #mods
 #skillEnd
 
@@ -1110,9 +1135,19 @@ statMap = {
 #skill SunderPlayer
 #set SunderPlayer
 #flags attack area melee
+statMap = {
+	["sunder_armor_break_extra_magnitude"] = {
+		mod("SunderedArmourMagnitude", "BASE", nil),
+	},
+},
 #mods
 #set SunderShockwavePlayer
 #flags attack area
+statMap = {
+	["sunder_armor_break_extra_magnitude"] = {
+		mod("SunderedArmourMagnitude", "BASE", nil),
+	},
+},
 #mods
 #skillEnd
 
@@ -1157,6 +1192,12 @@ statMap = {
 #skill ThrashingVinesPlayer
 #set ThrashingVinesPlayer
 #flags spell area duration
+statMap = {
+	["plant_skill_damage_+%_final_when_wet"] = {
+		-- "Overgrown vines deal 50% more damage": another skill or effect Overgrows them (Configuration)
+		mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "VinesOvergrown" }),
+	},
+},
 #mods
 #skillEnd
 
