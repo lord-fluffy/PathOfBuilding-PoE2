@@ -65,6 +65,9 @@ describe("Build display stats", function()
 	end)
 
 	it("uses aggregate breakdowns for dual-wield attacks", function()
+		-- an enemy that can evade: the confirmation roll shows only below 100% chance to hit (the default boss has little Evasion)
+		build.configTab.input.enemyEvasion = 5000
+		build.configTab:BuildModList()
 		build.skillsTab:PasteSocketGroup("skillId:MeleeMaceMacePlayer Mace Strike 20/0  1")
 		build.itemsTab:CreateDisplayItemFromRaw("New Item\nMarauding Mace\nQuality: 0\n20% increased Attack Speed")
 		build.itemsTab:AddDisplayItem()

@@ -2114,11 +2114,11 @@ Huge sets the radius to 11.
 			modList:NewMod("WarcryPower", "BASE", 20, "Boss")
 			modList:NewMod("Multiplier:EnemyPower", "BASE", 20, "Boss")
 
-			local defaultEleResist = 50
-			build.configTab.varControls['enemyLightningResist']:SetPlaceholder(defaultEleResist, true)
-			build.configTab.varControls['enemyColdResist']:SetPlaceholder(defaultEleResist, true)
-			build.configTab.varControls['enemyFireResist']:SetPlaceholder(defaultEleResist, true)
-			build.configTab.varControls['enemyChaosResist']:SetPlaceholder(0, true)
+			-- the PoE2 pinnacle bosses' own resistances, averaged (Data/Bosses.lua), not PoE1's +50%
+			local res = data.bossStats.PinnacleResist
+			for _, damageType in ipairs({ "Lightning", "Cold", "Fire", "Chaos" }) do
+				build.configTab.varControls['enemy' .. damageType .. 'Resist']:SetPlaceholder(round(res[damageType]), true)
+			end
 
 			local defaultLevel = 82
 			build.configTab.varControls['enemyLevel']:SetPlaceholder(defaultLevel, true)
@@ -2155,11 +2155,11 @@ Huge sets the radius to 11.
 			modList:NewMod("WarcryPower", "BASE", 20, "Boss")
 			modList:NewMod("Multiplier:EnemyPower", "BASE", 20, "Boss")
 
-			local defaultEleResist = 50
-			build.configTab.varControls['enemyLightningResist']:SetPlaceholder(defaultEleResist, true)
-			build.configTab.varControls['enemyColdResist']:SetPlaceholder(defaultEleResist, true)
-			build.configTab.varControls['enemyFireResist']:SetPlaceholder(defaultEleResist, true)
-			build.configTab.varControls['enemyChaosResist']:SetPlaceholder(0, true)
+			-- the PoE2 pinnacle bosses' own resistances, averaged (Data/Bosses.lua), not PoE1's +50%
+			local res = data.bossStats.UberResist
+			for _, damageType in ipairs({ "Lightning", "Cold", "Fire", "Chaos" }) do
+				build.configTab.varControls['enemy' .. damageType .. 'Resist']:SetPlaceholder(round(res[damageType]), true)
+			end
 
 			local defaultLevel = 82
 			build.configTab.varControls['enemyLevel']:SetPlaceholder(defaultLevel, true)

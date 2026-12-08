@@ -108,10 +108,11 @@ describe("TestSkillBlindSpots", function()
 	end)
 
 	it("Shattering Spite: 20% more per Bloodstone Lance on the enemy, 50% less Magnitude of damaging Ailments", function()
+		-- no enemy Armour: a Physical hit 3 times as big loses less to Armour, and the test is about the multiplier
 		withWeapon("Hardwood Spear")
-		local none = run({ "Shattering Spite 20/0  1" })
+		local none = run({ "Shattering Spite 20/0  1" }, nil, { enemyArmour = 0 })
 		withWeapon("Hardwood Spear")
-		local ten = run({ "Shattering Spite 20/0  1" }, nil, { bloodstoneLances = 10 })
+		local ten = run({ "Shattering Spite 20/0  1" }, nil, { bloodstoneLances = 10, enemyArmour = 0 })
 		assert.is_true(none.TotalDPS > 0)
 		assert.is_true(near(ten.TotalDPS / none.TotalDPS, 3, 0.01))
 		local mods = build.calcsTab.mainEnv.player.mainSkill.skillModList

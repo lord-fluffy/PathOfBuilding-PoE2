@@ -2011,7 +2011,8 @@ describe("TestSkills", function()
 
 		assert.are.equals(30000, build.calcsTab.mainEnv.player.output.Armour)
 		assert.are.equals(60, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "FireExposure"))
-		assert.are.equals(20, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "FireResist"))
+		-- 60 Exposure at half effect on a boss, from the default enemy's Fire Resistance (Data/Bosses.lua)
+		assert.are.equals(round(data.bossStats.PinnacleResist.Fire) - 30, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "FireResist"))
 		assert.True(build.calcsTab.mainEnv.enemyDB:Flag(nil, "Condition:HasExposure"))
 	end)
 

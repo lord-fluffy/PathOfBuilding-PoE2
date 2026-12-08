@@ -4,121 +4,68 @@
 -- Boss Data
 -- Boss data (c) Grinding Gear Games
 --
+-- Path of Exile 2's pinnacle bosses (Export/Scripts/bosses.lua): armourMult and evasionMult are the percentage of
+-- the level's monster armour and evasion they have, resistances theirs at level 82.
 local bosses = {}
 
-bosses["Venarius"] = {
-	armourMult = 50,
+bosses["Olroth, Origin of the Fall"] = {
+	armourMult = 80,
 	evasionMult = 0,
-	isUber = true,
+	energyShieldMult = 0,
+	fireResist = 0,
+	coldResist = 45,
+	lightningResist = 0,
+	chaosResist = 0,
+	isUber = false,
 }
-bosses["EaterOfWorlds"] = {
+bosses["The Arbiter of Ash"] = {
+	armourMult = 20,
+	evasionMult = 0,
+	energyShieldMult = 0,
+	fireResist = 45,
+	coldResist = -15,
+	lightningResist = 0,
+	chaosResist = 0,
+	isUber = false,
+}
+bosses["The Arbiter of Divinity"] = {
+	armourMult = 40,
+	evasionMult = 0,
+	energyShieldMult = 10,
+	fireResist = -15,
+	coldResist = 0,
+	lightningResist = 45,
+	chaosResist = 0,
+	isUber = false,
+}
+bosses["The King in the Mists"] = {
+	armourMult = 42.5,
+	evasionMult = 20,
+	energyShieldMult = 10,
+	fireResist = 0,
+	coldResist = 0,
+	lightningResist = 0,
+	chaosResist = 0,
+	isUber = false,
+}
+bosses["The Raven Trickster"] = {
+	armourMult = 15,
+	evasionMult = 0,
+	energyShieldMult = 10,
+	fireResist = 0,
+	coldResist = 0,
+	lightningResist = 0,
+	chaosResist = 0,
+	isUber = false,
+}
+bosses["Xesht, We That Are One"] = {
 	armourMult = 0,
 	evasionMult = 0,
-	isUber = true,
-}
-bosses["SearingExarch"] = {
-	armourMult = 0,
-	evasionMult = 50,
-	isUber = true,
-}
-bosses["Maven"] = {
-	armourMult = 25,
-	evasionMult = 0,
-	isUber = true,
-}
-bosses["Sirus"] = {
-	armourMult = 100,
-	evasionMult = 0,
-	isUber = true,
-}
-bosses["Shaper"] = {
-	armourMult = 0,
-	evasionMult = 33,
-	isUber = true,
-}
-bosses["Elder"] = {
-	armourMult = 0,
-	evasionMult = 33,
-	isUber = true,
-}
-
-bosses["BlackStar"] = {
-	armourMult = 0,
-	evasionMult = 50,
-	isUber = false,
-}
-bosses["InfiniteHunger"] = {
-	armourMult = 0,
-	evasionMult = 0,
-	isUber = false,
-}
-
-bosses["Atziri"] = {
-	armourMult = 25,
-	evasionMult = 50,
-	isUber = false,
-}
-
-bosses["Phoenix"] = {
-	armourMult = 50,
-	evasionMult = 50,
-	isUber = false,
-}
-bosses["Hydra"] = {
-	armourMult = 50,
-	evasionMult = 100,
-	isUber = false,
-}
-bosses["Minotaur"] = {
-	armourMult = 100,
-	evasionMult = 0,
-	isUber = false,
-}
-bosses["Chimera"] = {
-	armourMult = 50,
-	evasionMult = 50,
-	isUber = false,
-}
-
-bosses["Enslaver"] = {
-	armourMult = 75,
-	evasionMult = 33,
-	isUber = false,
-}
-bosses["Eradicator"] = {
-	armourMult = 0,
-	evasionMult = 33,
-	isUber = false,
-}
-bosses["Constrictor"] = {
-	armourMult = 100,
-	evasionMult = 33,
-	isUber = false,
-}
-bosses["Purifier"] = {
-	armourMult = 75,
-	evasionMult = 33,
-	isUber = false,
-}
-
-bosses["Baran"] = {
-	armourMult = 100,
-	evasionMult = 0,
-	isUber = false,
-}
-bosses["Veritania"] = {
-	armourMult = 100,
-	evasionMult = 0,
-	isUber = false,
-}
-bosses["AlHezmin"] = {
-	armourMult = 100,
-	evasionMult = 0,
-	isUber = false,
-}
-bosses["Drox"] = {
-	armourMult = 100,
-	evasionMult = 0,
+	energyShieldMult = 5,
+	fireResist = 15,
+	coldResist = 15,
+	lightningResist = 15,
+	chaosResist = 0,
 	isUber = false,
 }
 
