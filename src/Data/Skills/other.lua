@@ -19621,6 +19621,13 @@ skills["SupportUhtredsConstellation"] = {
 			label = "Uhtred's Constellation",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_uhtred_damage_+%_final_per_different_cooldown_skill_in_last_8_seconds"] = {
+					-- "X% more Damage for each different Skill with a Cooldown you have used in the last 8 seconds": how many is
+					-- the player's (Configuration)
+					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "UhtredsCooldownSkillsUsed" }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {

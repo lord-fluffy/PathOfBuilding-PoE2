@@ -96,4 +96,60 @@ describe("TestSupportBlindSpots", function()
 		local skill = build.calcsTab.mainEnv.player.mainSkill
 		assert.is_true(near(skill.skillModList:More(skill.skillCfg, "Damage"), 0.6))
 	end)
+
+	it("Long Fuse: Detonations deal more Damage", function()
+		withWeapon("Makeshift Crossbow")
+		local fuse = run({ "Explosive Grenade 20/0  1\nLong Fuse II 20/0  1" })
+		withWeapon("Makeshift Crossbow")
+		local plain = run({ "Explosive Grenade 20/0  1" }, "35% more Damage")
+		assert.is_true(fuse.AverageDamage > 0)
+		assert.is_true(near(fuse.AverageDamage, plain.AverageDamage), "fuse " .. fuse.AverageDamage .. " plain " .. plain.AverageDamage)
+	end)
+
+	it("Uhtred's Constellation: more Damage per different Skill with a Cooldown used recently", function()
+		newBuild()
+		local none = run({ "Frost Bomb 20/0  1\nUhtred's Constellation 1/0  1" })
+		assert.is_true(none.TotalDPS > 0)
+		newBuild()
+		local three = run({ "Frost Bomb 20/0  1\nUhtred's Constellation 1/0  1" }, nil, { uhtredsCooldownSkillsUsed = 3 })
+		-- a Cold spell: no Armour to bend the ratio. 1 + 3 x 8%
+		assert.is_true(near(three.TotalDPS / none.TotalDPS, 1.24, 0.01), "ratio " .. three.TotalDPS / none.TotalDPS)
+	end)
+
+	it("Profanity: more Chaos Damage for Corpses consumed on use", function()
+		newBuild()
+		local alone = run({ "Chaos Bolt 20/0  1" })
+		newBuild()
+		local none = run({ "Chaos Bolt 20/0  1\nProfanity II 20/0  1" })
+		assert.is_true(alone.TotalDPS > 0)
+		assert.is_true(near(none.TotalDPS, alone.TotalDPS))
+		newBuild()
+		local four = run({ "Chaos Bolt 20/0  1\nProfanity II 20/0  1" }, nil, { profanityCorpsesConsumed = 4 })
+		newBuild()
+		local plain = run({ "Chaos Bolt 20/0  1" }, "20% more Chaos Damage")
+		assert.is_true(near(four.TotalDPS, plain.TotalDPS), "four " .. four.TotalDPS .. " plain " .. plain.TotalDPS)
+		-- at most 10 Corpses a use
+		newBuild()
+		local many = run({ "Chaos Bolt 20/0  1\nProfanity II 20/0  1" }, nil, { profanityCorpsesConsumed = 30 })
+		newBuild()
+		local ten = run({ "Chaos Bolt 20/0  1" }, "50% more Chaos Damage")
+		assert.is_true(near(many.TotalDPS, ten.TotalDPS))
+		-- Profanity I: one Corpse is enough
+		newBuild()
+		local one = run({ "Chaos Bolt 20/0  1\nProfanity I 20/0  1" }, nil, { profanityCorpsesConsumed = 1 })
+		newBuild()
+		local thirty = run({ "Chaos Bolt 20/0  1" }, "30% more Chaos Damage")
+		assert.is_true(near(one.TotalDPS, thirty.TotalDPS))
+	end)
+
+	it("Battershout: its explosion deals 50% more Damage against Unique enemies", function()
+		newBuild()
+		run({ "Infernal Cry 20/0  1\nBattershout 20/0  1" }, nil, { enemyIsBoss = "Pinnacle" })
+		local explosion
+		for _, s in ipairs(build.calcsTab.mainEnv.player.activeSkillList) do
+			if s.activeEffect.grantedEffect.id == "TriggeredBattershoutExplosionPlayer" then explosion = s end
+		end
+		assert.is_not_nil(explosion)
+		assert.is_true(near(explosion.skillModList:More(explosion.skillCfg, "Damage"), 1.5))
+	end)
 end)

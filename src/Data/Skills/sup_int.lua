@@ -7516,6 +7516,12 @@ skills["SupportProfanityPlayer"] = {
 			label = "Profanity I",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_chaos_damage_+%_final_if_corpse_consumed_on_use"] = {
+					-- "X% more Chaos Damage if consuming a Corpse": whether there are Corpses to consume is Configuration
+					mod("ChaosDamage", "MORE", nil, 0, 0, { type = "MultiplierThreshold", var = "ProfanityCorpsesConsumed", threshold = 1 }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -7549,6 +7555,12 @@ skills["SupportProfanityPlayerTwo"] = {
 			label = "Profanity II",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_chaos_damage_+%_final_per_corpse_consumed_on_use"] = {
+					-- "X% more Chaos Damage for each Corpse consumed this way", up to 10 Corpses a use: how many is Configuration
+					mod("ChaosDamage", "MORE", nil, 0, 0, { type = "Multiplier", var = "ProfanityCorpsesConsumed", limit = 10 }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
