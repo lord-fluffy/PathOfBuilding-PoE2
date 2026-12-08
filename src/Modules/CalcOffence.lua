@@ -579,6 +579,16 @@ function calcs.offence(env, actor, activeSkill)
 	-- Calculate armour break
 	output.ArmourBreakPerHit = calcLib.val(skillModList, "ArmourBreakPerHit", skillCfg)
 
+	-- Elemental Ailments on the enemy, for "more Damage for each Elemental Ailment on Enemies they Hit" (Elemental
+	-- Armament III). The game's keyword text: Elemental Ailments are Ignite, Chill, Freeze, Shock and Electrocute.
+	do
+		local count = 0
+		for _, ailment in ipairs({ "Ignited", "Chilled", "Frozen", "Shocked", "Electrocuted" }) do
+			if enemyDB:Flag(nil, "Condition:" .. ailment) then count = count + 1 end
+		end
+		skillModList:ReplaceMod("Multiplier:ElementalAilmentOnEnemy", "BASE", count, "Elemental Ailments on the enemy")
+	end
+
 	local function getSkillNameFromFlag(skillModList, flag)
 		local sourceMod = skillModList:Tabulate("FLAG", nil, flag)
 		local sourceName = sourceMod[1] and sourceMod[1].mod and sourceMod[1].mod.source -- e.g. Skill:SupportExpandPlayer
@@ -4130,7 +4140,8 @@ function calcs.offence(env, actor, activeSkill)
 			local aftershockChance = m_min(skillModList:Sum("BASE", skillCfg, "AftershockChance"), 100)
 			if aftershockChance > 0 then
 				output.AftershockChance = aftershockChance
-				output.DpsMultiplier = output.DpsMultiplier * (1 + aftershockChance / 100)
+				-- an Aftershock deals the Slam's hit, less where a support says so (Tectonic Slams: 45% less)
+				output.DpsMultiplier = output.DpsMultiplier * (1 + aftershockChance / 100 * skillModList:More(skillCfg, "AftershockDamage"))
 			end
 		end
 

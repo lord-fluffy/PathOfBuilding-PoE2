@@ -267,6 +267,10 @@ local configSettings = {
 	{ var = "Unbound", type = "check", label = "Are you Unbound?", ifSkill = "Unbound Avatar", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:Unbound", "FLAG", true, "Config")
 	end },
+	{ label = "Bhatair's Vengeance:", ifSkill = "Bhatair's Vengeance" },
+	{ var = "shatterFangActive", type = "check", label = "Bhatair's Vengeance: Froze a target in the last 15 seconds?", ifSkill = "Bhatair's Vengeance", ifCond = "ShatterFang", tooltip = "Freezing a target with a Supported Skill grants you and Allies in your Presence 1% of Damage as Cold Damage\nfor each 2 Rage you have, for 15 seconds.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:ShatterFang", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
 	{ label = "Bladestorm:", ifSkill = "Bladestorm", includeTransfigured = true },
 	{ var = "bladestormInBloodstorm", type = "check", label = "Are you in a Bloodstorm?", ifSkill = "Bladestorm", includeTransfigured = true, apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:BladestormInBloodstorm", "FLAG", true, "Config", { type = "SkillName", skillName = "Bladestorm", includeTransfigured = true })
@@ -546,6 +550,10 @@ local configSettings = {
 	{ var = "physicalAegisDepleted", type = "check", label = "Is Physical Aegis depleted?", ifSkill = "Physical Aegis", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:PhysicalAegisDepleted", "FLAG", true, "Config")
 	end },
+	{ label = "Practical Magic:", ifSkill = { "Practical Magic I", "Practical Magic II" } },
+	{ var = "practicalMagicActive", type = "check", label = "Practical Magic: Heavy Stunned an enemy in the last 8 seconds?", ifSkill = { "Practical Magic I", "Practical Magic II" }, ifCond = "PracticalMagic", tooltip = "Heavy Stunning an enemy with a Supported Skill grants increased Spell damage for 8 seconds.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:PracticalMagic", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
 	{ label = "Predator:", ifSkill = "Predator" },
 	{ var = "deathmarkDeathmarkActive", type = "check", label = "Is the enemy marked with Signal Prey?", ifSkill = "Predator", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:EnemyHasDeathmark", "FLAG", true, "Config")
@@ -697,6 +705,10 @@ local configSettings = {
 	{ var = "nearbyBleedingEnemies", type = "count", label = "# of Nearby Bleeding Enemies:", ifSkill = "Thirst for Blood", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:NearbyBleedingEnemies", "BASE", val, "Config" )
 	end },
+	{ label = "Thrill of the Kill:", ifSkill = { "Thrill of the Kill", "Thrill of the Kill II" } },
+	{ var = "thrillOfTheKillActive", type = "check", label = "Thrill of the Kill: Culled a Shocked enemy in the last 8 seconds?", ifSkill = { "Thrill of the Kill", "Thrill of the Kill II" }, ifCond = "ThrillOfTheKill", tooltip = "Culling a Shocked enemy with a Supported Skill infuses all of your Attacks with Lightning damage for 8 seconds.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:ThrillOfTheKill", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
 	{ label = "Tornado Shot:", ifSkill = "Tornado Shot" },
 	{ var = "tornadoShotSecondaryHitChance", type = "count", label = "% chance for second proj to hit:", tooltip = "Override to the percent chance for the secondary projectiles to hit, default of 60% or 80% with helm enchant. (20% per secondary projectile)", ifSkill = "Tornado Shot", apply = function(val, modList, enemyModList)
 		modList:NewMod("SkillData", "LIST", { key = "tornadoShotSecondaryHitChance", value = val }, "Config", { type = "SkillName", skillName = "Tornado Shot" })
@@ -726,6 +738,10 @@ local configSettings = {
 	end },
 	{ var = "twisterLightning", type = "check", label = "Twister gained ^xADAA47Lightning^7 Element:", ifSkill = "Twister", tooltip = "Twister has passed over ^xADAA47Lightning^7 Ground or consumed a ^xADAA47Lightning^7 Whirlwind.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:TwisterLightning", "FLAG", true, "Config")
+	end },
+	{ label = "Uruk's Smelting:", ifSkill = "Uruk's Smelting" },
+	{ var = "uruksSmeltingFullBreaks", type = "count", label = "Uruk's Smelting: times you have Fully Broken the enemy's Armour:", ifSkill = "Uruk's Smelting", tooltip = "Each time a Supported Skill Fully Breaks a target's Armour, it permanently takes 5% increased Physical Damage, up to 20%.", apply = function(val, modList, enemyModList)
+		modList:NewMod("UruksSmeltingFullBreaks", "BASE", m_max(val, 0), "Config")
 	end },
 	{ label = "Unhinge:", ifSkill = "Unhinge" },
 	{ var = "conditionInsane", type = "check", label = "Are you Insane?", ifCond = "Insane", apply = function(val, modList, enemyModList)

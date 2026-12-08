@@ -750,6 +750,14 @@ skills["SupportBhatairsVengeancePlayer"] = {
 			label = "Bhatair's Vengeance",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["supported_skill_grants_shatter_fang_to_you_and_allies_in_presence_for_base_X_ms_on_freeze"] = {
+					-- "When you Freeze a target with Supported Skills, for each 2 Rage you have, you and Allies in your Presence
+					-- gain 1% of Damage as Cold Damage" for the stat's duration: whether it is up is Configuration
+					mod("DamageGainAsCold", "BASE", nil, 0, 0, { type = "Multiplier", var = "Rage", div = 2 }, { type = "Condition", var = "ShatterFang" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Shatter Fang" }),
+					value = 1,
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -7433,6 +7441,12 @@ skills["SupportPracticalMagicPlayer"] = {
 			label = "Practical Magic I",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_stunning_magic_grant_spell_damage_+%_buff_on_heavy_stunning"] = {
+					-- "Gain X% increased Spell damage for 8 seconds on Heavy Stunning an enemy": whether it is up is Configuration
+					mod("Damage", "INC", nil, ModFlag.Spell, 0, { type = "Condition", var = "PracticalMagic" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Practical Magic I" }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -7464,6 +7478,12 @@ skills["SupportPracticalMagicPlayerTwo"] = {
 			label = "Practical Magic II",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_stunning_magic_grant_spell_damage_+%_buff_on_heavy_stunning"] = {
+					-- "Gain X% increased Spell damage for 8 seconds on Heavy Stunning an enemy": whether it is up is Configuration
+					mod("Damage", "INC", nil, ModFlag.Spell, 0, { type = "Condition", var = "PracticalMagic" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Practical Magic II" }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -8371,6 +8391,13 @@ skills["SupportThrillOfTheKillPlayer"] = {
 			label = "Thrill of the Kill",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_thrill_of_the_kill_buff_grant_%_added_lightning_attack_damage"] = {
+					-- Culling a Shocked enemy grants the buff: "Attacks Gain X% of Damage as Lightning Damage" for its duration.
+					-- Whether it is up is the player's (Configuration)
+					mod("DamageGainAsLightning", "BASE", nil, ModFlag.Attack, 0, { type = "Condition", var = "ThrillOfTheKill" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Thrill of the Kill" }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -8403,6 +8430,16 @@ skills["SupportThrillOfTheKillPlayerTwo"] = {
 			label = "Thrill of the Kill II",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_thrill_of_the_kill_buff_grant_%_added_lightning_attack_damage"] = {
+					-- Culling a Shocked enemy grants the buff: "Attacks Gain X% of Damage as Lightning Damage" for its duration.
+					-- Whether it is up is the player's (Configuration)
+					mod("DamageGainAsLightning", "BASE", nil, ModFlag.Attack, 0, { type = "Condition", var = "ThrillOfTheKill" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Thrill of the Kill II" }),
+				},
+				["support_thrill_of_the_kill_buff_shock_chance_+%"] = {
+					mod("EnemyShockChance", "INC", nil, 0, 0, { type = "Condition", var = "ThrillOfTheKill" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Thrill of the Kill II" }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {

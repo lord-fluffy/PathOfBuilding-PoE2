@@ -2693,6 +2693,11 @@ skills["SupportEchoingCryPlayer"] = {
 			label = "Echoing Cry",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_echoing_cry_damage_+%_final"] = {
+					mod("Damage", "MORE", nil),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -2905,6 +2910,13 @@ skills["SupportElementalArmamentPlayerThree"] = {
 			label = "Elemental Armament III",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_elemental_armament_attack_damage_+%_final_per_elemental_ailment_on_target"] = {
+					-- "X% more Attack Damage for each Elemental Ailment on Enemies they Hit": Ignite, Chill, Freeze, Shock and
+					-- Electrocute (the game's keyword text), counted in CalcOffence from the enemy's conditions
+					mod("Damage", "MORE", nil, ModFlag.Attack, 0, { type = "Multiplier", var = "ElementalAilmentOnEnemy" }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -7421,6 +7433,16 @@ skills["SupportSlamAftershocksPlayer"] = {
 			label = "Tectonic Slams",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_dual_cascade_aftershocks_attack_speed_+%_final"] = {
+					mod("Speed", "MORE", nil, ModFlag.Attack),
+				},
+				["aftershock_damage_+%_final_from_support_dual_cascade_aftershocks"] = {
+					-- read where Aftershocks are counted (CalcOffence). The extra Aftershocks land ahead and to each side of the
+					-- Slam's area, off a target standing in it, so on one target they add no hits
+					mod("AftershockDamage", "MORE", nil),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -7872,6 +7894,16 @@ skills["SupportUruksSmeltingPlayer"] = {
 			label = "Uruk's Smelting",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_increased_armour_break_armour_break_amount_+%_final"] = {
+					mod("ArmourBreakEffect", "MORE", nil),
+				},
+				["support_demolisher_physical_damage_taken_+%_on_fully_armour_breaking_up_to_20%"] = {
+					-- each Full Break makes the target take this much increased Physical Damage, permanently, up to 20%: how many
+					-- times the player has Fully Broken it is Configuration (CalcPerform)
+					mod("UruksSmeltingPhysicalDamageTakenPerBreak", "BASE", nil),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {

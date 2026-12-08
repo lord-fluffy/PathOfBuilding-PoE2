@@ -724,6 +724,20 @@ local function doActorMisc(env, actor)
 			local effect = 5 * (100 + modDB:Sum("INC", nil, "WitherEffectOnSelf")) / 100 * modDB:More(nil, "WitherEffectOnSelf")
 			modDB:NewMod("ChaosDamageTaken", "INC", effect, "Withered", { type = "Multiplier", var = "WitheredStack", limit = 10 } )
 		end
+		if actor == env.player then
+			-- Uruk's Smelting: "Fully Breaking Armour with Supported Skills causes affected targets to permanently take 5%
+			-- increased Physical Damage, up to 20%". How many times the player has Fully Broken the target is Configuration.
+			local breaks = modDB:Sum("BASE", nil, "UruksSmeltingFullBreaks")
+			local perBreak = 0
+			if breaks > 0 then
+				for _, activeSkill in ipairs(env.player.activeSkillList) do
+					perBreak = m_max(perBreak, activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "UruksSmeltingPhysicalDamageTakenPerBreak"))
+				end
+			end
+			if perBreak > 0 then
+				enemyDB:NewMod("PhysicalDamageTaken", "INC", m_min(perBreak * breaks, 20), "Uruk's Smelting")
+			end
+		end
 		if enemyDB:Flag(nil, "Condition:ArmourFullyBroken") then
 			-- Sundered Armour (Sunder): "increases the Physical damage they take from Hits by an additional 20%. This
 			-- effect stacks with the target's normal Fully Broken Armour. Unless otherwise specified, modifiers to Fully
