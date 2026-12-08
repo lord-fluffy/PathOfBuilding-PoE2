@@ -230,6 +230,10 @@ local configSettings = {
 	{ var = "eldritchEmpowermentSacrifice", type = "check", label = "Are you Sacrificing?", tooltip = "Sacrifice 5% ^x88FFFFEnergy Shield^7 when you cast a Spell to give that Spell 30% more Damage.", ifFlag = "EldritchEmpowerment", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:EldritchEmpowermentSacrifice", "FLAG", true, "Config")
 	end },
+	{ label = "Way of the Mountain:", ifFlag = "CanGainMountainsTeachings" },
+	{ var = "conditionMountainsTeachings", type = "check", label = "Do you have Mountain's Teachings?", tooltip = "While you have any amount of Mountain's Teachings:\n\tAttacks you use yourself deal 15% more damage\n\t50% more Stun Threshold\nYou gain them by Immobilising enemies, and lose one when Hit or when an Attack benefits from them.", ifFlag = "CanGainMountainsTeachings", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:MountainsTeachings", "FLAG", true, "Config")
+	end },
 	{ label = "Unwilling Offering:", ifFlag = "UnwillingOffering" },
 	{ var = "unwillingOfferingPower", type = "count", label = "Power of Culled Enemy?", tooltip = "Offerings created by culling enemies gain 1% increased effect per Power.\nUnique enemies always have 20 Power.", ifFlag = "UnwillingOffering", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:UnwillingOfferingPower", "BASE", val, "Config")
