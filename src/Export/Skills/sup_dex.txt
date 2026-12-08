@@ -273,11 +273,23 @@ statMap = {
 
 #skill SupportComboFinisherPlayer
 #set SupportComboFinisherPlayer
+statMap = {
+	["support_combo_finisher_damage_+%_final"] = {
+		-- "Supported Skills deal X% more Damage" (the Combo it needs first is its usage condition)
+		mod("Damage", "MORE", nil),
+	},
+},
 #mods
 #skillEnd
 
 #skill SupportComboFinisherPlayerTwo
 #set SupportComboFinisherPlayerTwo
+statMap = {
+	["support_combo_finisher_damage_+%_final"] = {
+		-- "Supported Skills deal X% more Damage" (the Combo it needs first is its usage condition)
+		mod("Damage", "MORE", nil),
+	},
+},
 #mods
 #skillEnd
 

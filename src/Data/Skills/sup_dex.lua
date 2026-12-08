@@ -1312,6 +1312,12 @@ skills["SupportComboFinisherPlayer"] = {
 			label = "Combo Finisher I",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_combo_finisher_damage_+%_final"] = {
+					-- "Supported Skills deal X% more Damage" (the Combo it needs first is its usage condition)
+					mod("Damage", "MORE", nil),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -1345,6 +1351,12 @@ skills["SupportComboFinisherPlayerTwo"] = {
 			label = "Combo Finisher II",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_combo_finisher_damage_+%_final"] = {
+					-- "Supported Skills deal X% more Damage" (the Combo it needs first is its usage condition)
+					mod("Damage", "MORE", nil),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
