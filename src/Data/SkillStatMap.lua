@@ -2955,11 +2955,12 @@ return function(mod, flag, skill)
 ["base_added_cooldown_count"] = {
 	mod("AdditionalCooldownUses", "BASE", nil)
 },
+-- Limit is how many of a skill's effects can be active at once (the game's keyword text), not cooldown uses
 ["base_limit_+"] = {
-	mod("AdditionalCooldownUses", "BASE", nil),
+	mod("SkillLimit", "BASE", nil),
 },
 ["support_storm_skill_limit_+"] = {
-	mod("AdditionalCooldownUses", "BASE", nil, 0, 0, { type = "SkillType", skillType = SkillType.Storm }),
+	mod("SkillLimit", "BASE", nil, 0, 0, { type = "SkillType", skillType = SkillType.Storm }),
 },
 ["kill_enemy_on_hit_if_under_10%_life"] = {
 	flag("CanCull"), -- none of the skills with this stat say anything about a 10% threshold

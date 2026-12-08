@@ -1014,12 +1014,19 @@ describe("TestSkills", function()
 		assert.True(curseList:match("Despair") ~= nil and curseList:match("Elemental Weakness") ~= nil)
 	end)
 
-	-- skills that don't have a base CD and have more than one use need to use the added cooldown by whatever support allows the +1 limit to be supportable
+	-- A skill with no base cooldown takes Hourglass's added one. +1 Limit (Overabundance: "increasing that Limit ... Only
+	-- applies to restrictions that use the word Limit", the game's text) is one more Thunderstorm up at once, not a
+	-- stored use, so the cooldown is Hourglass's 10 s with or without it (rounded to a server tick like any single use)
 	it("Test Added Cooldown interaction with +1 Limit", function()
+		build.skillsTab:PasteSocketGroup("Thunderstorm 20/0  1\nHourglass 1/0 1\n")
+		runCallback("OnFrame")
+		local without = build.calcsTab.calcsOutput.Cooldown
+		newBuild()
 		build.skillsTab:PasteSocketGroup("Thunderstorm 20/0  1\nHourglass 1/0 1\nOverabundance I 1/0 1\n")
 		runCallback("OnFrame")
 
-		assert.True(build.calcsTab.calcsOutput.Cooldown == 10)
+		assert.True(math.abs(build.calcsTab.calcsOutput.Cooldown - 10) < 0.05)
+		assert.are.equals(without, build.calcsTab.calcsOutput.Cooldown)
 	end)
 
 	it("does not count item or tree granted active skills as gem groups", function()

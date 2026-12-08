@@ -1207,7 +1207,7 @@ preDamageFunc = function(activeSkill, output)
 	end
 	local timerBolts = math.min(skillData.orbOfStormsMaxBolts or math.huge, math.floor(duration / frequency + 1e-6))
 	local nearby = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "OrbOfStormsNearbySpellsPerSecond")
-	local orbs = (skillData.orbOfStormsOrbs or 1) + activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "AdditionalCooldownUses") -- base_limit_+ (Overabundance)
+	local orbs = (skillData.orbOfStormsOrbs or 1) + activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "SkillLimit") -- +Limit: Overabundance, Orb and Elemental Skills' Limit lines
 	local perSecond = (timerBolts / duration + nearby) * orbs
 	output.OrbOfStormsOrbs = orbs
 	output.OrbOfStormsTimerBoltsPerSecond = timerBolts / duration * orbs   -- the timer's share, for "if cast near it"
