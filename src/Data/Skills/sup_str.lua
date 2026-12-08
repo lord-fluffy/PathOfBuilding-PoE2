@@ -774,6 +774,11 @@ skills["TriggeredBattershoutExplosionPlayer"] = {
 			label = "Battershout",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_battershout_explosion",
+			statMap = {
+				["active_skill_damage_+%_final_vs_unique_enemies"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Unique" }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -5079,6 +5084,12 @@ skills["SupportLongFusePlayer"] = {
 			label = "Long Fuse I",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_long_fuse_detonation_damage_+%_final"] = {
+					-- "Detonations from Supported Skills deal X% more Damage": a grenade's damage is its detonation
+					mod("Damage", "MORE", nil),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -5111,6 +5122,12 @@ skills["SupportLongFusePlayerTwo"] = {
 			label = "Long Fuse II",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_long_fuse_detonation_damage_+%_final"] = {
+					-- "Detonations from Supported Skills deal X% more Damage": a grenade's damage is its detonation
+					mod("Damage", "MORE", nil),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {

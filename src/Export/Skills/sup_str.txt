@@ -234,6 +234,11 @@ skills["TriggeredBarbsPlayerThree"] = {
 
 #skill TriggeredBattershoutExplosionPlayer
 #set TriggeredBattershoutExplosionPlayer
+statMap = {
+	["active_skill_damage_+%_final_vs_unique_enemies"] = {
+		mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Unique" }),
+	},
+},
 #mods
 #skillEnd
 
@@ -1165,11 +1170,23 @@ legacy = true
 
 #skill SupportLongFusePlayer
 #set SupportLongFusePlayer
+statMap = {
+	["support_long_fuse_detonation_damage_+%_final"] = {
+		-- "Detonations from Supported Skills deal X% more Damage": a grenade's damage is its detonation
+		mod("Damage", "MORE", nil),
+	},
+},
 #mods
 #skillEnd
 
 #skill SupportLongFusePlayerTwo
 #set SupportLongFusePlayerTwo
+statMap = {
+	["support_long_fuse_detonation_damage_+%_final"] = {
+		-- "Detonations from Supported Skills deal X% more Damage": a grenade's damage is its detonation
+		mod("Damage", "MORE", nil),
+	},
+},
 #mods
 #skillEnd
 

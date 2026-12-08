@@ -554,6 +554,10 @@ local configSettings = {
 	{ var = "practicalMagicActive", type = "check", label = "Practical Magic: Heavy Stunned an enemy in the last 8 seconds?", ifSkill = { "Practical Magic I", "Practical Magic II" }, ifCond = "PracticalMagic", tooltip = "Heavy Stunning an enemy with a Supported Skill grants increased Spell damage for 8 seconds.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:PracticalMagic", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
+	{ label = "Profanity:", ifSkill = { "Profanity I", "Profanity II" } },
+	{ var = "profanityCorpsesConsumed", type = "count", label = "Profanity: Corpses consumed each use:", ifSkill = { "Profanity I", "Profanity II" }, tooltip = "Supported Skills consume Corpses near you on use, if there are any, for more Chaos Damage:\nProfanity I needs one, Profanity II counts each, up to 10.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:ProfanityCorpsesConsumed", "BASE", m_max(val, 0), "Config", { type = "Condition", var = "Combat" })
+	end },
 	{ label = "Predator:", ifSkill = "Predator" },
 	{ var = "deathmarkDeathmarkActive", type = "check", label = "Is the enemy marked with Signal Prey?", ifSkill = "Predator", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:EnemyHasDeathmark", "FLAG", true, "Config")
@@ -738,6 +742,10 @@ local configSettings = {
 	end },
 	{ var = "twisterLightning", type = "check", label = "Twister gained ^xADAA47Lightning^7 Element:", ifSkill = "Twister", tooltip = "Twister has passed over ^xADAA47Lightning^7 Ground or consumed a ^xADAA47Lightning^7 Whirlwind.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:TwisterLightning", "FLAG", true, "Config")
+	end },
+	{ label = "Uhtred's Constellation:", ifSkill = "Uhtred's Constellation" },
+	{ var = "uhtredsCooldownSkillsUsed", type = "count", label = "Uhtred's Constellation: different Skills with a Cooldown used in the last 8 seconds:", ifSkill = "Uhtred's Constellation", tooltip = "Supported Skills deal more Damage for each different Skill with a Cooldown you have used in the last 8 seconds.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:UhtredsCooldownSkillsUsed", "BASE", m_max(val, 0), "Config", { type = "Condition", var = "Combat" })
 	end },
 	{ label = "Uruk's Smelting:", ifSkill = "Uruk's Smelting" },
 	{ var = "uruksSmeltingFullBreaks", type = "count", label = "Uruk's Smelting: times you have Fully Broken the enemy's Armour:", ifSkill = "Uruk's Smelting", tooltip = "Each time a Supported Skill Fully Breaks a target's Armour, it permanently takes 5% increased Physical Damage, up to 20%.", apply = function(val, modList, enemyModList)
