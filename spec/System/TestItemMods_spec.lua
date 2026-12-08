@@ -969,6 +969,8 @@ describe("TetsItemMods", function()
 		before_each(function()
 			newBuild()
 		end)
+		-- the default enemy's Fire Resistance (the PoE2 pinnacle bosses' average, Data/Bosses.lua)
+		local fire = function() return round(data.bossStats.PinnacleResist.Fire) end
 
 		local function setMods(mods)
 			build.configTab.input.customMods = mods
@@ -979,7 +981,7 @@ describe("TetsItemMods", function()
 
 		it("grants nothing unless the enemy is wasted", function()
 			local env = setMods(explicits)
-			assert.are.equals(50, env.enemyDB:Sum("BASE", nil, "FireResist"))
+			assert.are.equals(fire(), env.enemyDB:Sum("BASE", nil, "FireResist"))
 			assert.are.equals(0, env.modDB:Sum("INC", nil, "Accuracy"))
 			assert.are.equals(0, env.modDB:Sum("INC", nil, "AilmentChance"))
 			assert.are.equals(0, env.modDB:Sum("INC", nil, "EnemyImmobilisationBuildup"))
@@ -988,7 +990,7 @@ describe("TetsItemMods", function()
 
 		it("grants its bonuses once the enemy is wasted", function()
 			local env = setMods(implicit .. explicits)
-			assert.are.equals(35, env.enemyDB:Sum("BASE", nil, "FireResist"))
+			assert.are.equals(fire() - 15, env.enemyDB:Sum("BASE", nil, "FireResist"))
 			assert.are.equals(30, env.modDB:Sum("INC", nil, "Accuracy"))
 			assert.are.equals(40, env.modDB:Sum("INC", nil, "AilmentChance"))
 			assert.are.equals(30, env.modDB:Sum("INC", nil, "EnemyImmobilisationBuildup"))
@@ -997,7 +999,7 @@ describe("TetsItemMods", function()
 
 		it("does not scale player mods", function()
 			local env = setMods(implicit .. explicits .. "\n60% increased Magnitude of Abyssal Wasting you inflict")
-			assert.are.equals(26, env.enemyDB:Sum("BASE", nil, "FireResist"))
+			assert.are.equals(fire() - 24, env.enemyDB:Sum("BASE", nil, "FireResist"))
 			assert.are.equals(30, env.modDB:Sum("INC", nil, "Accuracy"))
 			assert.are.equals(40, env.modDB:Sum("INC", nil, "AilmentChance"))
 			assert.are.equals(30, env.modDB:Sum("INC", nil, "EnemyImmobilisationBuildup"))
@@ -1005,7 +1007,7 @@ describe("TetsItemMods", function()
 
 			-- magnitude stacks
 			local env = setMods(implicit .. explicits .. "\n60% increased Magnitude of Abyssal Wasting you inflict" .. "\n60% increased Magnitude of Abyssal Wasting you inflict")
-			assert.are.equals(17, env.enemyDB:Sum("BASE", nil, "FireResist"))
+			assert.are.equals(fire() - 33, env.enemyDB:Sum("BASE", nil, "FireResist"))
 		end)
 
 		it("applies conditions to the wasted enemy", function()

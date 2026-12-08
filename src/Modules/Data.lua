@@ -853,27 +853,43 @@ do
 	---@class BossData
 	data.bosses = LoadModule("Data/Bosses")
 
-	local count, uberCount = 0, 0
-	local armourTotal, evasionTotal = 0, 0
-	local uberArmourTotal, uberEvasionTotal = 0, 0
-
-	for _, boss in pairs(data.bosses) do
-		if boss.isUber then
-			uberCount = uberCount + 1
-			uberArmourTotal = uberArmourTotal + boss.armourMult
-			uberEvasionTotal = uberEvasionTotal + boss.evasionMult
+	-- PoE2's pinnacle bosses (Export/Scripts/bosses.lua): armourMult/evasionMult are the percentage of the level's monster
+	-- armour/evasion a boss has (PoE1's data, here before, was a percentage added to 100), and each carries its own
+	-- resistances. The means below are over every pinnacle boss; PoE2 has no uber pinnacles yet, so Uber uses the same.
+	local keys = { "armourMult", "evasionMult", "fireResist", "coldResist", "lightningResist", "chaosResist" }
+	local function means(uberOnly)
+		local total, count = { }, 0
+		for _, boss in pairs(data.bosses) do
+			if not uberOnly or boss.isUber then
+				count = count + 1
+				for _, key in ipairs(keys) do
+					total[key] = (total[key] or 0) + (boss[key] or 0)
+				end
+			end
 		end
-		count = count + 1
-		armourTotal = armourTotal + boss.armourMult
-		evasionTotal = evasionTotal + boss.evasionMult
+		if count == 0 then
+			return nil
+		end
+		for _, key in ipairs(keys) do
+			total[key] = total[key] / count
+		end
+		return total
 	end
+	local pinnacle = means(false)
+	local uber = means(true) or pinnacle
 
 	data.bossStats = {
-		PinnacleArmourMean = 100 + armourTotal / count,
-		PinnacleEvasionMean = 100 + evasionTotal / count,
-		UberArmourMean = 100 + uberArmourTotal / uberCount,
-		UberEvasionMean = 100 + uberEvasionTotal / uberCount
+		PinnacleArmourMean = pinnacle.armourMult,
+		PinnacleEvasionMean = pinnacle.evasionMult,
+		UberArmourMean = uber.armourMult,
+		UberEvasionMean = uber.evasionMult,
+		PinnacleResist = { Fire = pinnacle.fireResist, Cold = pinnacle.coldResist, Lightning = pinnacle.lightningResist, Chaos = pinnacle.chaosResist },
+		UberResist = { Fire = uber.fireResist, Cold = uber.coldResist, Lightning = uber.lightningResist, Chaos = uber.chaosResist },
 	}
+	local function resistLine(r)
+		return string.format("%+.0f%% Fire, %+.0f%% Cold, %+.0f%% Lightning, %+.0f%% Chaos Resistance (the bosses' own, averaged)",
+			r.Fire, r.Cold, r.Lightning, r.Chaos)
+	end
 
 	local bossSkillData     = LoadModule("Data/BossSkills")
 	data.bossSkills         = bossSkillData.bossSkills
@@ -890,7 +906,7 @@ Standard Boss adds the following modifiers:
 	]]..tostring(m_floor(data.misc.stdBossDPSMult * 4.4 * 100))..[[% of monster Damage total
 
 Guardian / Pinnacle Boss adds the following modifiers:
-	+50% to enemy Elemental Resistances
+	]]..resistLine(data.bossStats.PinnacleResist)..[[
 	^7]]..tostring(m_floor(data.bossStats.PinnacleArmourMean))..[[% of monster Armour
 	]]..tostring(m_floor(data.bossStats.PinnacleEvasionMean))..[[% of monster ^x33FF77Evasion
 	^7]]..tostring(m_floor(data.misc.pinnacleBossDPSMult * 100))..[[% of monster Damage of each type
@@ -898,7 +914,7 @@ Guardian / Pinnacle Boss adds the following modifiers:
 	]]..tostring(data.misc.pinnacleBossPen)..[[% penetration
 
 Uber Pinnacle Boss adds the following modifiers:
-	+50% to enemy Elemental Resistances
+	]]..resistLine(data.bossStats.UberResist)..[[
 	^7]]..tostring(m_floor(data.bossStats.UberArmourMean))..[[% of monster Armour
 	]]..tostring(m_floor(data.bossStats.UberEvasionMean))..[[% of monster ^x33FF77Evasion
 	^770% less to enemy Damage taken
