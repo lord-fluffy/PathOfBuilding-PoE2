@@ -904,6 +904,7 @@ local modNameList = {
 	["attribute requirements"] = { "StrRequirement", "DexRequirement", "IntRequirement" },
 	["effect of socketed jewels"] = "SocketedJewelEffect",
 	["effect of the socketed jewel"] = "SocketedJewelEffect",
+	["effect of bonuses gained from socketed jewel"] = "SocketedJewelEffect", -- Crystalline Phylactery (Lich)
 	["effect of socketed abyss jewels"] = "SocketedJewelEffect",
 	["effect of socketed soul cores"] = "SocketedSoulCoreEffect",
 	["effect of socketed runes"] = "SocketedRuneEffect",
@@ -3216,6 +3217,15 @@ local specialModList = {
 	["%+1 ring slot"] = { flag("AdditionalRingSlot") },
 	["regenerate (%D+) equal to (%d+)%% of maximum (%D+) per second"] = function(_, resource1, num, resource2) return { mod( combineToUpper(resource1) .. "Regen", "BASE", 1, { type = "PercentStat", stat = combineToUpper(resource2), percent = num } )} end,
 	["can socket a non%-unique basic jewel into the phylactery"] = { },
+	-- Way of the Mountain (Martial Artist): Mountain's Teachings, per the game's keyword text, while you have any amount:
+	-- Attacks you use yourself deal 15% more damage, 50% more Stun Threshold. Having them is a Configuration value the
+	-- player sets (off unless set); the less damage from small hits isn't modelled (it depends on each hit's size).
+	["(%d+)%% surpassing chance per enemy power to gain mountain's teachings on immobilising an enemy, up to a maximum of (%d+)"] = {
+		flag("CanGainMountainsTeachings"),
+		mod("Damage", "MORE", 15, nil, ModFlag.Attack, { type = "Condition", var = "MountainsTeachings" }, { type = "SkillType", skillType = SkillType.Triggered, neg = true }, { type = "SkillType", skillType = SkillType.UsedByTotem, neg = true }),
+		mod("StunThreshold", "MORE", 50, { type = "Condition", var = "MountainsTeachings" }),
+	},
+	["lose a mountain's teaching when you are hit, or when you use or sustain an attack that benefits from mountain's teachings"] = { },
 	["spells for which this sacrifice was fully made deal (%d+)%% more damage"] = function(num) return {
 		flag("EldritchEmpowerment"),
 		mod("Damage", "MORE", num, nil, ModFlag.Spell, { type = "Condition", var = "EldritchEmpowermentSacrifice"}),
