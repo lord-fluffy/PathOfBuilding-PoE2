@@ -891,6 +891,15 @@ statMap = {
 #mods
 #set OilBarrageOilPlayer
 #flags attack area duration
+statMap = {
+	["skill_main_hand_total_attack_fire_damage_permyriad_to_add_as_unscalable_damage_to_oil_ground_ignite"] = {
+		skill("oilGroundIgniteFromFire", nil),
+		div = 100,
+	},
+	["display_statset_no_hit_damage"] = {
+		skill("noHitDamage", true),
+	},
+},
 #mods
 #set OilBarrageEmpoweredPlayer
 #flags attack projectile area duration
@@ -903,6 +912,15 @@ statMap = {
 #mods
 #set OilGrenadeOilGroundPlayer
 #flags attack area projectile duration
+statMap = {
+	["skill_main_hand_total_attack_fire_damage_permyriad_to_add_as_unscalable_damage_to_oil_ground_ignite"] = {
+		skill("oilGroundIgniteFromFire", nil),
+		div = 100,
+	},
+	["display_statset_no_hit_damage"] = {
+		skill("noHitDamage", true),
+	},
+},
 #mods
 #skillEnd
 

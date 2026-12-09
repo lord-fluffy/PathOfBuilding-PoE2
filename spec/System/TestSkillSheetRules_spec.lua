@@ -108,4 +108,80 @@ describe("TestSkillSheetRules", function()
 		assert.is_true(impact.AverageDamage > 0)
 		assert.is_true(near(impactAll.AverageDamage, impact.AverageDamage))
 	end)
+
+	it("Oil Ground deals no hit; burning, it Ignites for 150% of the Attack's Fire Damage, unscalable", function()
+		-- "display_statset_no_hit_damage"; "Once Ignited, Oil Ground adds 150% of this Attack's Fire Damage as
+		-- unscalable Damage to the Ignite"
+		newBuild()
+		equip("Makeshift Crossbow")
+		local cold = run("Oil Grenade 20/0  1", "Oil Grenade", "Oil Ground", BIG, bare {})
+		assert.are.equals(0, cold.TotalDPS)
+		assert.are.equals(0, cold.CombinedDPS)
+		newBuild()
+		equip("Makeshift Crossbow")
+		local burning = run("Oil Grenade 20/0  1", "Oil Grenade", "Oil Ground", BIG, bare { oilGroundIgnited = true })
+		local mh = burning.MainHand
+		local crit = mh.CritChance / 100
+		local fire = mh.FireHitAverage * (1 - crit) + mh.FireCritAverage * crit
+		assert.is_true(fire > 0)
+		-- its Oil lasts longer than its cooldown, so the Ignite is always up; the Oil's own Exposure (-20% to Total
+		-- Elemental Resistances) takes the bare enemy's Fire resistance to -20%
+		assert.is_true(near(burning.OilGroundIgniteDPS, fire * 1.5 * 0.2 * 1.2, 0.001))
+		assert.is_true(near(burning.CombinedDPS, burning.OilGroundIgniteDPS, 0.001))
+		-- unscalable: Ignite magnitude doesn't move it; more Fire damage on the Attack does
+		newBuild()
+		equip("Makeshift Crossbow")
+		local magnitude = run("Oil Grenade 20/0  1", "Oil Grenade", "Oil Ground", BIG .. "\n100% increased Magnitude of Ignite you inflict",
+			bare { oilGroundIgnited = true })
+		assert.is_true(near(magnitude.OilGroundIgniteDPS, burning.OilGroundIgniteDPS))
+		newBuild()
+		equip("Makeshift Crossbow")
+		local hotter = run("Oil Grenade 20/0  1", "Oil Grenade", "Oil Ground", BIG .. "\n100% increased Fire Damage",
+			bare { oilGroundIgnited = true })
+		assert.is_true(hotter.OilGroundIgniteDPS > burning.OilGroundIgniteDPS * 1.5)
+		-- the grenade itself is unchanged by the box
+		newBuild()
+		equip("Makeshift Crossbow")
+		local grenade = run("Oil Grenade 20/0  1", "Oil Grenade", "Primary Grenade", BIG, bare {})
+		newBuild()
+		equip("Makeshift Crossbow")
+		local grenadeBurning = run("Oil Grenade 20/0  1", "Oil Grenade", "Primary Grenade", BIG, bare { oilGroundIgnited = true })
+		assert.is_true(grenade.AverageDamage > 0)
+		assert.is_true(near(grenadeBurning.AverageDamage, grenade.AverageDamage))
+	end)
+
+	it("Tornado Shot's copies of other Projectiles count for the skill fired through it", function()
+		-- "Arrows ... fired at the Tornado are sucked into it, causing the Tornado to spit out a ring of copied
+		-- Projectiles"; at gem level 20 "Copied Projectiles deal 41% less damage", "disappears after being Hit 8 times"
+		local function arrow(withTornado, config, mods)
+			newBuild()
+			equip("Crude Bow")
+			build.configTab.input.customMods = mods or ""
+			for k, v in pairs(bare(config or {})) do build.configTab.input[k] = v end
+			build.skillsTab:PasteSocketGroup("Lightning Arrow 20/0  1")
+			if withTornado then build.skillsTab:PasteSocketGroup("Tornado Shot 20/0  1") end
+			build.mainSocketGroup = 1
+			build.configTab:BuildModList()
+			build.buildFlag = true
+			runCallback("OnFrame")
+			return build.calcsTab.mainOutput
+		end
+		local plain = arrow(true)
+		assert.is_true(plain.TotalDPS > 0)
+		local perUse = plain.ProjectileCount
+		-- one copy of each Projectile hits, a new Tornado whenever one is used up
+		local one = arrow(true, { tornadoShotCopiesHit = 1 })
+		assert.is_true(near(one.TotalDPS / plain.TotalDPS, 1 + perUse * 0.59, 0.005),
+			"ratio " .. one.TotalDPS / plain.TotalDPS .. " with " .. perUse .. " projectiles")
+		-- no Tornado Shot in the build: nothing
+		local none = arrow(false, { tornadoShotCopiesHit = 1 })
+		assert.is_true(near(none.TotalDPS, arrow(false).TotalDPS))
+		-- a Tornado every 2 seconds copies 8 Projectiles: 4 a second of however many are fired
+		local fast = arrow(true, { tornadoShotCopiesHit = 3, tornadoShotUsedEvery = 2 }, "300% increased Attack Speed")
+		local fastPlain = arrow(true, nil, "300% increased Attack Speed")
+		local fired = fastPlain.ProjectileCount * fastPlain.Speed
+		assert.is_true(fired > 4, "fired " .. fired)
+		assert.is_true(near(fast.TotalDPS / fastPlain.TotalDPS, 1 + fastPlain.ProjectileCount * 3 * 0.59 * 4 / fired, 0.005),
+			"ratio " .. fast.TotalDPS / fastPlain.TotalDPS)
+	end)
 end)
