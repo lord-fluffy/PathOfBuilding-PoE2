@@ -60,7 +60,7 @@ statMap = {
 #flags spell area projectile
 #mods
 #set BallLightningIgnitedGround
-#flags spell area projectile duration
+#flags spell area projectile duration fakeHit
 #mods
 #skillEnd
 
@@ -669,7 +669,7 @@ statMap = {
 
 #skill FlameWallPlayer
 #set FlameWallPlayer
-#flags spell area
+#flags spell area fakeHit
 #mods
 #set FlameWallProjectileBuffPlayer
 #flags
@@ -1069,7 +1069,7 @@ preDamageFunc = function(activeSkill, output)
 	activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:IncinerateStage")
 end,
 #set IncineratePlayer
-#flags spell area duration channelRelease
+#flags spell area duration channelRelease fakeHit
 statMap = {
 	["incinerate_damage_+%_final_per_stage"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "IncinerateStage" }),
@@ -1084,7 +1084,7 @@ statMap = {
 },
 #mods
 #set IncinerateGroundPlayer
-#flags spell area duration
+#flags spell area duration fakeHit
 #mods
 #skillEnd
 
@@ -1486,7 +1486,7 @@ statMap = {
 },
 #mods
 #set SolarOrbAuraPlayer
-#flags spell area
+#flags spell area fakeHit
 #mods
 #skillEnd
 
@@ -1682,7 +1682,7 @@ statMap = {
 #flags spell area duration
 #mods
 #set VolatileDeadIgniteAuraPlayer
-#flags spell area duration
+#flags spell area duration fakeHit
 #mods
 #skillEnd
 

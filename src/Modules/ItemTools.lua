@@ -11,6 +11,15 @@ local m_floor = math.floor
 
 itemLib = { }
 
+local runeforgedPrefixes = { "Runeforged", "Runemastered", "Runefather's" }
+function itemLib.getRuneforgedPrefix(baseName)
+	for _, prefix in ipairs(runeforgedPrefixes) do
+		if baseName:sub(1, #prefix + 1) == prefix .. " " then
+			return prefix
+		end
+	end
+end
+
 -- Way of the Stonefist: every modifier that changes on Fists of Stone has a twin in the game's data, named
 -- HandWraps + its own id, tier for tier (IncreasedLife1 -> HandWrapsIncreasedLife1). An item only carries text, so
 -- modifiers are recognised by their wording and values, whole: "(6-13)% increased Armour" alone and the same line
@@ -131,7 +140,7 @@ function itemLib.fistsOfStone(item)
 		return item.fistsOfStone
 	end
 	local baseName = item.base.tags and item.base.tags.runeforged and "Runeforged Fists of Stone" or "Fists of Stone"
-	local base = data.itemBases[baseName]
+	local base = data.getItemBase(baseName)
 	if not base then
 		return item
 	end
@@ -271,10 +280,14 @@ local function addRuneforgingBaseMappings(item, bases)
 		baseLine.baseVariantList = { [1] = true }
 	end
 	item.baseList = { }
+	item.baseTypeIds = { }
 	for baseId, base in ipairs(bases) do
 		t_insert(item.baseList, base.variantName)
+		item.baseTypeIds[baseId] = base.base.id
 		if baseId > 1 then
-			item.baseLines[base.name] = { line = base.name, baseVariantList = { [baseId] = true } }
+			-- Same name crafts share one base line. Parsing resolves them from their implicits
+			item.baseLines[base.name] = item.baseLines[base.name] or { line = base.name, baseVariantList = {} }
+			item.baseLines[base.name].baseVariantList[baseId] = true
 		end
 	end
 end
@@ -291,7 +304,7 @@ local function addRuneforgingImplicits(item, bases)
 	-- Only update original lines below, not the crafted implicits appended here.
 	local originalImplicitCount = #item.implicitModLines
 	for baseId = 2, #bases do
-		local baseData = data.itemBases[bases[baseId].name]
+		local baseData = bases[baseId].base
 		local craftImplicits = { }
 		local implicitIndex = 0
 		for line in (baseData.implicit or ""):gmatch("[^\n]+") do
@@ -321,20 +334,32 @@ end
 
 -- Add database crafting choices without discarding legacy bases or unique implicits.
 function itemLib.addRuneforgingBaseVariants(item)
-	if item.rarity ~= "UNIQUE" or (item.baseList and next(item.baseList)) then
+	if item.rarity ~= "UNIQUE" or not item.base or (item.baseList and next(item.baseList)) then
 		return
 	end
 	-- Choice 1 always represents the original item, including its legacy bases.
-	local bases = { { name = item.baseName, variantName = "Regular Base" } }
-	local seenBases = { [item.baseName] = true }
+	local bases = { { name = item.baseName, base = item.base, variantName = "Regular Base" } }
+	local seenBases = { [item.base.id] = true }
+	local craftBases = {}
 	for _, craft in ipairs(data.runeforgingCrafts[item.baseName] or { }) do
-		if not seenBases[craft.name] and data.itemBases[craft.name] then
-			seenBases[craft.name] = true
-			t_insert(bases, {
-				name = craft.name,
-				variantName = craft.name:find("Runeforged", 1, true) and "Runeforged" or "Runemastered",
-			})
+		local base = data.itemBases[craft.baseTypeId]
+		if base and not seenBases[base.id] then
+			seenBases[base.id] = true
+			t_insert(craftBases, base)
 		end
+	end
+	for _, base in ipairs(craftBases) do
+		local variantName = itemLib.getRuneforgedPrefix(base.name) or base.name
+		local sameName = {}
+		for _, other in ipairs(craftBases) do
+			if other.name == base.name then
+				t_insert(sameName, other)
+			end
+		end
+		if #sameName > 1 then
+			variantName = variantName .. ": " .. data.getItemBaseDistinction(base, sameName)
+		end
+		t_insert(bases, { name = base.name, base = base, variantName = variantName })
 	end
 	if #bases == 1 then
 		return
