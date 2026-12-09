@@ -3215,6 +3215,12 @@ function calcs.offence(env, actor, activeSkill)
 			if skillFlags.brand and not skillModList:Flag(nil, "UnlimitedBrandDuration") then
 				output.BrandTicks = m_floor(output.Duration * output.HitSpeed)
 			end
+		elseif skillData.minHitIntervalPerEnemy and output.Time and output.Time > 0 and not skillData.triggeredOnDeath then
+			-- "Can Hit each enemy only once every 0.2 seconds" (Hailstorm Rounds' rain_hit_delay_ms): one target takes at
+			-- most one Hit per interval, however fast bolts are fired. Unlike maxHitRatePerEnemy (which sets the rate to
+			-- the limit), a slower skill keeps its own rate.
+			output.HitTime = m_max(output.Time, skillData.minHitIntervalPerEnemy)
+			output.HitSpeed = 1 / output.HitTime
 		elseif skillData.hitTimeMultiplier and output.Time and not skillData.triggeredOnDeath then
 			output.HitTime = output.Time * skillData.hitTimeMultiplier
 			if skillFlags.channelRelease and skillData.minChannelTime then

@@ -10169,6 +10169,12 @@ skills["HailstormRoundsPlayer"] = {
 			label = "Impact",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "hailstorm_rounds",
+			statMap = {
+				["rain_hit_delay_ms"] = {
+					skill("minHitIntervalPerEnemy", nil),
+					div = 1000,
+				},
+			},
 			baseFlags = {
 				attack = true,
 				projectile = true,
@@ -17353,6 +17359,11 @@ skills["ShieldWallPlayer"] = {
 			baseEffectiveness = 1.210000038147,
 			incrementalEffectiveness = 0.27349999547005,
 			statDescriptionScope = "shield_wall",
+			statMap = {
+				["shield_wall_damage_+%_final_when_slammed"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "ShieldWallShatteredByYou" }),
+				},
+			},
 			baseFlags = {
 				attack = true,
 				shieldAttack = true,

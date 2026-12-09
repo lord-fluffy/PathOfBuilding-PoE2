@@ -21454,6 +21454,13 @@ skills["TempestBellPlayer"] = {
 			label = "Shockwave",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "tempest_bell_statset_2",
+			statMap = {
+				["tempest_bell_physical_damage_%_as_elemental_per_ailment"] = {
+					mod("SkillPhysicalDamageGainAsFire", "BASE", nil, 0, 0, { type = "Condition", var = "TempestBellFireAilment" }),
+					mod("SkillPhysicalDamageGainAsCold", "BASE", nil, 0, 0, { type = "Condition", var = "TempestBellColdAilment" }),
+					mod("SkillPhysicalDamageGainAsLightning", "BASE", nil, 0, 0, { type = "Condition", var = "TempestBellLightningAilment" }),
+				},
+			},
 			baseFlags = {
 				attack = true,
 				area = true,

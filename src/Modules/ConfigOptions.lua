@@ -713,6 +713,20 @@ local configSettings = {
 	{ var = "nearbyBleedingEnemies", type = "count", label = "# of Nearby Bleeding Enemies:", ifSkill = "Thirst for Blood", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:NearbyBleedingEnemies", "BASE", val, "Config" )
 	end },
+	{ label = "Shield Wall:", ifSkill = "Shield Wall" },
+	{ var = "shieldWallShatteredByYou", type = "check", label = "Do you shatter your Shield Walls yourself?", ifSkill = "Shield Wall", tooltip = "Your Slams, Warcries and Shield Charge shatter every Shield Wall segment at once.\nA segment destroyed by your Skills deals 100% more Damage.\nOne an enemy destroys within 0.5 seconds deals 80% less.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:ShieldWallShatteredByYou", "FLAG", true, "Config")
+	end },
+	{ label = "Tempest Bell:", ifSkill = "Tempest Bell" },
+	{ var = "tempestBellFireAilment", type = "check", label = "Is your Bell Ignited?", ifSkill = "Tempest Bell", tooltip = "The Bell's Shockwaves gain 30% of Physical Damage as extra Damage of each type matching an Elemental Ailment on the Bell.\nIgnite: extra Fire Damage.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:TempestBellFireAilment", "FLAG", true, "Config")
+	end },
+	{ var = "tempestBellColdAilment", type = "check", label = "Is your Bell Chilled or Frozen?", ifSkill = "Tempest Bell", tooltip = "The Bell's Shockwaves gain 30% of Physical Damage as extra Damage of each type matching an Elemental Ailment on the Bell.\nChill or Freeze: extra Cold Damage.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:TempestBellColdAilment", "FLAG", true, "Config")
+	end },
+	{ var = "tempestBellLightningAilment", type = "check", label = "Is your Bell Shocked or Electrocuted?", ifSkill = "Tempest Bell", tooltip = "The Bell's Shockwaves gain 30% of Physical Damage as extra Damage of each type matching an Elemental Ailment on the Bell.\nShock or Electrocute: extra Lightning Damage.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:TempestBellLightningAilment", "FLAG", true, "Config")
+	end },
 	{ label = "Thrill of the Kill:", ifSkill = { "Thrill of the Kill", "Thrill of the Kill II" } },
 	{ var = "thrillOfTheKillActive", type = "check", label = "Thrill of the Kill: Culled a Shocked enemy in the last 8 seconds?", ifSkill = { "Thrill of the Kill", "Thrill of the Kill II" }, ifCond = "ThrillOfTheKill", tooltip = "Culling a Shocked enemy with a Supported Skill infuses all of your Attacks with Lightning damage for 8 seconds.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:ThrillOfTheKill", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
