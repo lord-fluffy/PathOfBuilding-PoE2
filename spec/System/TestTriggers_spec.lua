@@ -319,6 +319,18 @@ describe("TestTriggers", function()
 			assert.are.equals(0.8, mainSkill.skillModList:More(mainSkill.skillCfg, "Damage"))
 		end)
 
+		it("deals no Ignite either when nothing triggers it", function()
+			build.configTab.input.customMods = "100% chance to Ignite\nAll Damage from Hits contributes to Ignite Chance and Magnitude"
+			build.configTab:BuildModList()
+			build.skillsTab:PasteSocketGroup("Cast on Critical 20/0  1\nFireball 20/0  1")
+			runCallback("OnFrame")
+			selectSkill(1, 2)
+			local output = build.calcsTab.mainOutput
+			assert.are.equals(0, output.CombinedDPS)
+			assert.are.equals(0, output.IgniteDPS or 0)
+			assert.is_true(output.AverageDamage > 0)      -- its hit stays readable
+		end)
+
 		it("never triggers when no skill can trigger it", function()
 			build.skillsTab:PasteSocketGroup("Cast on Critical 20/0  1\nComet 20/0  1")
 			runCallback("OnFrame")

@@ -6612,9 +6612,9 @@ function calcs.offence(env, actor, activeSkill)
 			if type(value) == "number" and key:match("^With%a+DPS$") then output[key] = 0 end
 		end
 		if output.CombinedAvg then output.CombinedAvg = 0 end
-	elseif skillData.hitTimeOverride == m_huge then
+	elseif skillData.hitTimeOverride == m_huge or (skillData.triggered and skillData.triggerRate == 0) then
 		-- A triggered skill set to never go off (Armour Explosion and Battershout until the player says how often they
-		-- Fully Break Armour): its hit stays readable per use, but nothing per second, its ailments included.
+		-- Fully Break Armour; a meta gem's Spell nothing on the build triggers): its hit stays readable per use, but nothing per second, its ailments included.
 		output.CombinedDPS = 0
 		output.TotalDPS = 0
 		for _, stat in ipairs({ "PoisonDPS", "TotalPoisonDPS", "BleedDPS", "TotalBleedDPS", "IgniteDPS", "TotalIgniteDPS",
