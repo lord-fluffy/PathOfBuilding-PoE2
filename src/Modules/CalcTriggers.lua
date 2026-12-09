@@ -402,8 +402,9 @@ local metaGemConfigs = {
 			local metres = m_floor(distance + 1e-9)
 			local actionSpeed = actor.output.ActionSpeedMod or 1
 			local rollTime = calcLib.val(env.modDB, "DodgeRollTime", cfg) / m_sqrt(rollSpeed) / actionSpeed
-			-- Assumes rolling continuously
-			local rollsPerSecond = 1 / rollTime
+			-- How often you Dodge Roll is the player's (Configuration), never faster than rolling without a pause. PoB
+			-- assumes rolling continuously, which nobody does while fighting.
+			local rollsPerSecond = m_min(env.modDB:Sum("BASE", nil, "Multiplier:DodgeRollsPerSecond"), 1 / rollTime)
 			local breakdown
 			if actor.breakdown then
 				breakdown = {
@@ -424,6 +425,21 @@ local function assumeSelfCast(skill, message)
 	skill.skillData.triggered = nil
 	skill.infoMessage = message
 	skill.infoMessage2 = "DPS reported assuming Self-Cast"
+	skill.infoTrigger = ""
+end
+
+-- Nothing on the build sets it off (no skill that Critically Hits, no chance to Block, no Dodge Rolls said in
+-- Configuration): it goes off never, so it deals nothing per second. PoB shows it at its cast speed instead, as if you
+-- cast it yourself, which ranked a Spell that never triggers as a build's best skill.
+---@param actor Actor
+---@param message string
+local function neverTriggers(actor, message)
+	local skill = actor.mainSkill
+	actor.output.SkillTriggerRate = 0
+	skill.skillData.triggered = true
+	skill.skillData.triggerRate = 0
+	skill.infoMessage = message
+	skill.infoMessage2 = "Never triggers"
 	skill.infoTrigger = ""
 end
 
@@ -457,7 +473,7 @@ local function metaGemTriggerHandler(env, actor, metaSkill, config)
 	local energyMult = calcLib.mod(metaSkill.skillModList, metaSkill.skillCfg, "EnergyGenerated")
 	local energyPerEvent, eventRate, source, energyBreakdown, sourceMult = (config.energy or hitEnergy)(env, actor, metaSkill.skillData, energyMult, maxEnergy, config, capacity)
 	if not energyPerEvent then
-		assumeSelfCast(skill, s_format("No %s Triggering Skill Found", triggerName))
+		neverTriggers(actor, s_format("No %s Triggering Skill Found", triggerName))
 		return
 	end
 	sourceMult = sourceMult or 1
@@ -466,7 +482,7 @@ local function metaGemTriggerHandler(env, actor, metaSkill, config)
 	energyPerEvent = roundEnergy(energyPerEvent, sourceMult * energyMult)
 	if energyPerEvent * eventRate <= 0 then
 		if not source then
-			assumeSelfCast(skill, s_format("%s gains no Energy from %ss", triggerName, config.eventName))
+			neverTriggers(actor, s_format("%s gains no Energy from %ss", triggerName, config.eventName))
 			return
 		end
 		output.SkillTriggerRate = 0
@@ -727,7 +743,7 @@ local function defaultTriggerHandler(env, actor, config)
 		end
 	end
 	if not source or not sourceData then
-		assumeSelfCast(skill, s_format("No %s Triggering Skill Found", triggerName))
+		neverTriggers(actor, s_format("No %s Triggering Skill Found", triggerName))
 		return
 	end
 	skillData.triggered = true

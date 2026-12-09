@@ -40,6 +40,9 @@ describe("TestTriggers", function()
 
 	before_each(function()
 		newBuild()
+		-- rolling without a pause: our PoB counts Dodge Rolls only as often as Configuration says
+		build.configTab.input.dodgeRollsPerSecond = 100
+		build.configTab:BuildModList()
 	end)
 
 	teardown(function()
@@ -148,6 +151,18 @@ describe("TestTriggers", function()
 			local rollsPerSecond = math.sqrt(1.25) * 1.1
 			assertNear(2 * 1.57 * 4 * rollsPerSecond, build.calcsTab.mainOutput.EnergyPerSecond)
 			assertNear(4 * rollsPerSecond / 23, build.calcsTab.mainOutput.SkillTriggerRate)
+		end)
+
+		it("counts Dodge Rolls only as often as Configuration says", function()
+			build.skillsTab:PasteSocketGroup("Cast on Dodge 20/0  1\nSpark 20/0  1")
+			runCallback("OnFrame")
+			selectSkill(1, 2)
+			local nonstop = build.calcsTab.mainOutput.EnergyPerSecond
+			setConfig("dodgeRollsPerSecond", 0.5)
+			assertNear(nonstop * 0.5, build.calcsTab.mainOutput.EnergyPerSecond)     -- a roll takes 1 s here
+			setConfig("dodgeRollsPerSecond", nil)
+			assert.are.equals(0, build.calcsTab.mainOutput.TotalDPS)
+			assert.are.equals("Cast on Dodge gains no Energy from dodge roll metres", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
 		end)
 
 		it("gains no Energy if you cannot Dodge Roll", function()
@@ -304,14 +319,14 @@ describe("TestTriggers", function()
 			assert.are.equals(0.8, mainSkill.skillModList:More(mainSkill.skillCfg, "Damage"))
 		end)
 
-		it("falls back to self-cast when no skill can trigger it", function()
+		it("never triggers when no skill can trigger it", function()
 			build.skillsTab:PasteSocketGroup("Cast on Critical 20/0  1\nComet 20/0  1")
 			runCallback("OnFrame")
 			selectSkill(1, 2)
 			local mainSkill = build.calcsTab.mainEnv.player.mainSkill
-			assert.is_nil(mainSkill.skillData.triggered)
+			assert.are.equals(0, mainSkill.skillData.triggerRate)
+			assert.are.equals(0, build.calcsTab.mainOutput.TotalDPS)
 			assert.are.equals("No Cast on Critical Triggering Skill Found", mainSkill.infoMessage)
-			assert.are.equals("DPS reported assuming Self-Cast", mainSkill.infoMessage2)
 		end)
 
 		it("never triggers from a source that can't Critically Hit", function()
@@ -479,11 +494,11 @@ describe("TestTriggers", function()
 			assertNear(build.calcsTab.mainOutput.SkillTriggerRate, output.SkillTriggerRate)
 		end)
 
-		it("falls back to self-cast when the enemy attack time is 0", function()
+		it("never triggers when the enemy attack time is 0", function()
 			setupCastOnBlock()
 			setConfig("enemySpeed", 0)
 			local mainSkill = build.calcsTab.mainEnv.player.mainSkill
-			assert.is_nil(mainSkill.skillData.triggered)
+			assert.are.equals(0, mainSkill.skillData.triggerRate)
 			assert.are.equals("Cast on Block gains no Energy from Blocks", mainSkill.infoMessage)
 		end)
 	end)
