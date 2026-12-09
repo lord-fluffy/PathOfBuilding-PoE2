@@ -1626,3 +1626,58 @@ function calcs.metaEnergyTrigger(env, actor)
 		end
 	end
 end
+
+-- Living Lightning (the game's gem text): "Trigger Living Lightning on dealing Lightning Damage with Supported Skill",
+-- "Creates 1 Minion", "Minions Attack every 0.14 seconds", "Minions disperse after 3 Attacks", "Limit 5 Minions"; the
+-- triggered skill has a 0.2 s cooldown. So on one target its minions attack 3 times per Lightning Hit of the skill it
+-- supports, at most one minion per cooldown and no more at once than the Limit. Stock PoB timed one minion by its own
+-- attack speed. Called before the minion's offence; sets the minion skill's hit time.
+local function livingLightningStat(skill, stat)
+	for _, set in ipairs(skill.activeEffect.grantedEffect.statSets or {}) do
+		for _, s in ipairs(set.constantStats or {}) do
+			if s[1] == stat then return s[2] end
+		end
+	end
+end
+
+function calcs.livingLightningRate(env)
+	local skill = env.player.mainSkill
+	local minionSkill = env.minion and env.minion.mainSkill
+	if not (skill and minionSkill and skill.activeEffect.grantedEffect.id:match("^TriggeredLivingLightningPlayer")) then
+		return
+	end
+	local output = env.player.output
+	-- the skill in its group that deals Lightning Hits most often
+	local source, sourceRate = nil, 0
+	for _, other in ipairs(env.player.activeSkillList) do
+		if other ~= skill and other.socketGroup == skill.socketGroup and not (other.skillFlags and other.skillFlags.disable)
+			and not other.skillTypes[SkillType.Minion] then
+			local uuid = cacheSkillUUID(other, env)
+			if not GlobalCache.cachedData[env.mode][uuid] or env.mode == "CALCULATOR" then
+				calcs.buildActiveSkill(env, env.mode, other, uuid)
+			end
+			local cached = GlobalCache.cachedData[env.mode][uuid]
+			local otherOutput = cached and cached.Env.player.output
+			local hand = otherOutput and (otherOutput.MainHand or otherOutput)
+			if hand and (hand.LightningHitAverage or 0) > 0 then
+				local rate = (cached.HitSpeed or cached.Speed or 0) * (otherOutput.HitChance or hand.HitChance or 100) / 100
+				if rate > sourceRate then
+					source, sourceRate = other, rate
+				end
+			end
+		end
+	end
+	local attacks = livingLightningStat(skill, "living_lightning_maximum_number_of_attacks") or 3
+	local attackTime = (livingLightningStat(skill, "living_lightning_beam_attack_time_ms") or 140) / 1000
+	local cooldown = calcSkillCooldown(skill.skillModList, skill.skillCfg, skill.skillData) or 0
+	local limit = skill.skillModList:Sum("BASE", skill.skillCfg, "ActiveLivingLightningLimit")
+	local minions = sourceRate
+	if cooldown > 0 then minions = m_min(minions, 1 / cooldown) end
+	if limit > 0 then minions = m_min(minions, limit / (attacks * attackTime)) end
+	output.LivingLightningSource = source and source.activeEffect.grantedEffect.name or nil
+	output.LivingLightningSourceRate = sourceRate
+	output.LivingLightningMinionsPerSecond = minions
+	output.LivingLightningAttacksPerSecond = minions * attacks
+	minionSkill.skillData.hitTimeOverride = minions > 0 and 1 / (minions * attacks) or m_huge
+	skill.infoMessage = "Living Lightning's Trigger: " .. (source and source.activeEffect.grantedEffect.name or "no skill in its group that deals Lightning Hits")
+end

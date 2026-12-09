@@ -262,6 +262,12 @@ statMap = {
 
 #skill SupportCathasBrilliance
 #set SupportCathasBrilliance
+statMap = {
+	-- the same Ignite as Infernal Legion's (its gem family)
+	["support_minions_ignite_for_%_max_life"] = {
+		mod("MinionModifier", "LIST", { mod = mod("InfernalLegionIgnitePercent", "BASE", nil) }),
+	},
+},
 #mods
 #skillEnd
 

@@ -3577,6 +3577,12 @@ skills["SupportCathasBrilliance"] = {
 			label = "Catha's Brilliance",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				-- the same Ignite as Infernal Legion's (its gem family)
+				["support_minions_ignite_for_%_max_life"] = {
+					mod("MinionModifier", "LIST", { mod = mod("InfernalLegionIgnitePercent", "BASE", nil) }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {

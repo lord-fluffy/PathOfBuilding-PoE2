@@ -3553,6 +3553,7 @@ function calcs.perform(env, skipEHP)
 			calcs.buildDefenceEstimations(env, env.minion)
 		end
 		calcs.triggers(env, env.minion)
+		calcs.livingLightningRate(env)
 		calcs.offence(env, env.minion, env.minion.mainSkill)
 	end
 
