@@ -1588,6 +1588,13 @@ statMap = {
 #mods
 #set TempestBellShockwavePlayer
 #flags attack area melee
+statMap = {
+	["tempest_bell_physical_damage_%_as_elemental_per_ailment"] = {
+		mod("SkillPhysicalDamageGainAsFire", "BASE", nil, 0, 0, { type = "Condition", var = "TempestBellFireAilment" }),
+		mod("SkillPhysicalDamageGainAsCold", "BASE", nil, 0, 0, { type = "Condition", var = "TempestBellColdAilment" }),
+		mod("SkillPhysicalDamageGainAsLightning", "BASE", nil, 0, 0, { type = "Condition", var = "TempestBellLightningAilment" }),
+	},
+},
 #mods
 #skillEnd
 

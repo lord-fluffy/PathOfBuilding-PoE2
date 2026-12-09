@@ -648,6 +648,12 @@ statMap = {
 #skill HailstormRoundsPlayer
 #set HailstormRoundsPlayer
 #flags attack projectile area
+statMap = {
+	["rain_hit_delay_ms"] = {
+		skill("minHitIntervalPerEnemy", nil),
+		div = 1000,
+	},
+},
 #mods
 #skillEnd
 
@@ -1067,6 +1073,11 @@ statMap = {
 #skill ShieldWallPlayer
 #set ShieldWallPlayer
 #flags attack shieldAttack melee area
+statMap = {
+	["shield_wall_damage_+%_final_when_slammed"] = {
+		mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "ShieldWallShatteredByYou" }),
+	},
+},
 #mods
 #skillEnd
 
