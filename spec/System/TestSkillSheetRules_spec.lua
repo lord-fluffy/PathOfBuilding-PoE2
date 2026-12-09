@@ -193,5 +193,11 @@ describe("TestSkillSheetRules", function()
 		assert.is_true(fired > 4, "fired " .. fired)
 		assert.is_true(near(fast.TotalDPS / fastPlain.TotalDPS, 1 + fastPlain.ProjectileCount * 3 * 0.59 * 4 / fired, 0.005),
 			"ratio " .. fast.TotalDPS / fastPlain.TotalDPS)
+		-- "Limit 1 Tornado", gone after 8 Hits: a volley of 20 Projectiles is copied 8 times, not 20
+		local many = arrow(true, { tornadoShotCopiesHit = 2 }, "Skills fire 19 additional Projectiles")
+		local manyPlain = arrow(true, nil, "Skills fire 19 additional Projectiles")
+		assert.is_true(manyPlain.ProjectileCount > 8, "projectiles " .. manyPlain.ProjectileCount)
+		assert.is_true(near(many.TotalDPS / manyPlain.TotalDPS, 1 + 8 * 2 * 0.59, 0.005),
+			"ratio " .. many.TotalDPS / manyPlain.TotalDPS)
 	end)
 end)

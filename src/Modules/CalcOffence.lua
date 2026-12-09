@@ -4180,14 +4180,25 @@ function calcs.offence(env, actor, activeSkill)
 							copyDamage = copyDamage + m_floor(q[2] * (other.activeEffect.quality or 0))
 						end
 					end
-					local perUse = globalOutput.ProjectileCount or 1
+					-- "Limit 1 Tornado" (base_number_of_tornado_shots_allowed), each gone after `hits` Projectiles: one volley
+					-- can be copied at most hits x limit times, however many Projectiles it fires
+					local limit = 1
+					for _, c in ipairs(set.constantStats or {}) do
+						if c[1] == "base_number_of_tornado_shots_allowed" then limit = c[2] end
+					end
+					if other.skillModList then
+						limit = limit + other.skillModList:Sum("BASE", other.skillCfg, "SkillLimit")
+					end
+					local capacity = hits * limit
+					local perUse = m_min(globalOutput.ProjectileCount or 1, capacity)
 					local usesPerSecond = globalOutput.HitSpeed or globalOutput.Speed or 0
 					local every = skillModList:Sum("BASE", nil, "TornadoShotUsedEvery")
-					-- a Tornado takes `hits` Projectiles: with one made every `every` seconds, at most hits / every a second
+					-- a new Tornado every `every` seconds takes at most capacity / every Projectiles a second
 					local share = 1
 					if every > 0 and usesPerSecond > 0 then
-						share = m_min(1, hits / every / (perUse * usesPerSecond))
+						share = m_min(1, capacity / every / (perUse * usesPerSecond))
 					end
+					output.TornadoCopiedPerUse = perUse
 					output.TornadoCopyMultiplier = 1 + perUse * tornadoCopies * (1 + copyDamage / 100) * share
 					output.TornadoCopyShare = share
 					output.DpsMultiplier = output.DpsMultiplier * output.TornadoCopyMultiplier
