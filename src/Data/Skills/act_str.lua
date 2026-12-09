@@ -14555,6 +14555,15 @@ skills["OilBarragePlayer"] = {
 			label = "Oil Ground",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "oil_barrage_statset_1",
+			statMap = {
+				["skill_main_hand_total_attack_fire_damage_permyriad_to_add_as_unscalable_damage_to_oil_ground_ignite"] = {
+					skill("oilGroundIgniteFromFire", nil),
+					div = 100,
+				},
+				["display_statset_no_hit_damage"] = {
+					skill("noHitDamage", true),
+				},
+			},
 			baseFlags = {
 				attack = true,
 				area = true,
@@ -14850,6 +14859,15 @@ skills["OilGrenadePlayer"] = {
 			baseEffectiveness = 16,
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "oil_grenade_statset_1",
+			statMap = {
+				["skill_main_hand_total_attack_fire_damage_permyriad_to_add_as_unscalable_damage_to_oil_ground_ignite"] = {
+					skill("oilGroundIgniteFromFire", nil),
+					div = 100,
+				},
+				["display_statset_no_hit_damage"] = {
+					skill("noHitDamage", true),
+				},
+			},
 			baseFlags = {
 				attack = true,
 				area = true,

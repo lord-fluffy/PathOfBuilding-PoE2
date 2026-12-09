@@ -538,6 +538,10 @@ local configSettings = {
 	{ var = "parryActive", type = "check", label = "Enemy has Parry Debuff", ifFlag = "CanParry", tooltip = "The Parry debuff grants:\n\tEnemies take 50% more Attack Damage", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:ParryActive", "FLAG", true, "Config")
 	end },
+	{ label = "Oil Ground:", ifSkill = { "Oil Grenade", "Oil Barrage" } },
+	{ var = "oilGroundIgnited", type = "check", label = "Is your Oil Ground burning?", ifSkill = { "Oil Grenade", "Oil Barrage" }, tooltip = "Ignited enemies, Ignited Ground, or Detonator Skills that touch the Oil cause it to catch fire, Igniting enemies in it.\nThat Ignite deals the skill's share of the Attack's Fire Damage, which modifiers to Ignite don't scale.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:OilGroundIgnited", "FLAG", true, "Config")
+	end },
 	{ label = "Orb of Storms:", ifSkill = "Orb of Storms" },
 	{ var = "orbOfStormsNearbySpells", type = "float", label = "Spells cast near the Orb per second:", ifSkill = "Orb of Storms", tooltip = "Each Orb fires a bolt on its timer and another when you cast a Spell near it.\nSpells you cast near your Orbs each second, including Orb of Storms itself.", apply = function(val, modList, enemyModList)
 		modList:NewMod("OrbOfStormsNearbySpellsPerSecond", "BASE", m_max(val, 0), "Config")
@@ -732,8 +736,11 @@ local configSettings = {
 		modList:NewMod("Condition:ThrillOfTheKill", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
 	{ label = "Tornado Shot:", ifSkill = "Tornado Shot" },
-	{ var = "tornadoShotSecondaryHitChance", type = "count", label = "% chance for second proj to hit:", tooltip = "Override to the percent chance for the secondary projectiles to hit, default of 60% or 80% with helm enchant. (20% per secondary projectile)", ifSkill = "Tornado Shot", apply = function(val, modList, enemyModList)
-		modList:NewMod("SkillData", "LIST", { key = "tornadoShotSecondaryHitChance", value = val }, "Config", { type = "SkillName", skillName = "Tornado Shot" })
+	{ var = "tornadoShotCopiesHit", type = "count", label = "Tornado copies hitting the enemy per Projectile you fire:", ifSkill = "Tornado Shot", tooltip = "Arrows, thrown Spears and Crossbow bolts fired at your Tornado are sucked in, and it spits out a ring of 3 copies of each, dealing less damage.\nHow many of a Projectile's copies hit the enemy (0 to 3), counted for your other Projectile attacks.", apply = function(val, modList, enemyModList)
+		modList:NewMod("TornadoShotCopiesHit", "BASE", m_max(m_min(val, 3), 0), "Config")
+	end },
+	{ var = "tornadoShotUsedEvery", type = "float", label = "Tornado Shot used every # seconds:", ifSkill = "Tornado Shot", tooltip = "A Tornado disappears after being Hit 8 times (at gem level 20), so it copies that many Projectiles.\nEmpty: a new Tornado whenever the last one is used up, so every Projectile you fire can be copied.", apply = function(val, modList, enemyModList)
+		modList:NewMod("TornadoShotUsedEvery", "BASE", m_max(val, 0), "Config")
 	end },
 	{ label = "Toxic Rain:", ifSkill = "Toxic Rain", includeTransfigured = true },
 	{ var = "toxicRainPodOverlap", type = "count", label = "# of Overlapping Pods:", tooltip = "Maximum is limited by the number of Projectiles.", ifSkill = "Toxic Rain", includeTransfigured = true, apply = function(val, modList, enemyModList)

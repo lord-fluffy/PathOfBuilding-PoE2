@@ -4150,6 +4150,46 @@ function calcs.offence(env, actor, activeSkill)
 				output.DpsMultiplier = output.DpsMultiplier * (1 + aftershockChance / 100 * skillModList:More(skillCfg, "AftershockDamage"))
 			end
 		end
+		-- Tornado Shot (the game's text): "Arrows, thrown Spears and Crossbow bolts fired at the Tornado are sucked into it,
+		-- causing the Tornado to spit out a ring of copied Projectiles", each dealing less damage; it "disappears after
+		-- being Hit N times". The copies are this skill's hits: how many hit the enemy per Projectile fired, and how often
+		-- a new Tornado is made, are the player's (Configuration). Not for Tornado Shot, rain, or grenades (not bolts).
+		local tornadoCopies = m_min(skillModList:Sum("BASE", nil, "TornadoShotCopiesHit"), 3)
+		local weaponType = actor.weaponData1 and actor.weaponData1.type
+		if tornadoCopies > 0 and isAttack and skillFlags.projectile and activeSkill.skillTypes[SkillType.Projectile]
+				and not activeSkill.skillTypes[SkillType.Rain] and not activeSkill.skillTypes[SkillType.Grenade]
+				and (weaponType == "Bow" or weaponType == "Crossbow" or weaponType == "Spear")
+				and activeSkill.activeEffect.grantedEffect.id ~= "TornadoShotPlayer" then
+			for _, other in ipairs(actor.activeSkillList or {}) do
+				local ge = other.activeEffect.grantedEffect
+				local set = ge.id == "TornadoShotPlayer" and ge.statSets and ge.statSets[2]
+				local lv = set and set.levels and set.levels[other.activeEffect.level]
+				if lv then
+					local function stat(id)
+						for i, s in ipairs(set.stats or {}) do if s == id then return lv[i] end end
+					end
+					local hits = stat("tornado_shot_number_of_hits_allowed") or 8
+					local copyDamage = stat("tornado_shot_projectile_damage_+%_final") or -41
+					for _, q in ipairs(ge.qualityStats or {}) do
+						if q[1] == "tornado_shot_projectile_damage_+%_final" then
+							copyDamage = copyDamage + m_floor(q[2] * (other.activeEffect.quality or 0))
+						end
+					end
+					local perUse = globalOutput.ProjectileCount or 1
+					local usesPerSecond = globalOutput.HitSpeed or globalOutput.Speed or 0
+					local every = skillModList:Sum("BASE", nil, "TornadoShotUsedEvery")
+					-- a Tornado takes `hits` Projectiles: with one made every `every` seconds, at most hits / every a second
+					local share = 1
+					if every > 0 and usesPerSecond > 0 then
+						share = m_min(1, hits / every / (perUse * usesPerSecond))
+					end
+					output.TornadoCopyMultiplier = 1 + perUse * tornadoCopies * (1 + copyDamage / 100) * share
+					output.TornadoCopyShare = share
+					output.DpsMultiplier = output.DpsMultiplier * output.TornadoCopyMultiplier
+					break
+				end
+			end
+		end
 
 		local hitRate = output.HitChance / 100 * (globalOutput.HitSpeed or globalOutput.Speed) * output.DpsMultiplier
 
@@ -6541,6 +6581,56 @@ function calcs.offence(env, actor, activeSkill)
 		end
 		if activeSkill.mirage.output.CullMultiplier > 1 then
 			bestCull = activeSkill.mirage.output.CullMultiplier
+		end
+	end
+
+	-- A part the game says deals no hit (display_statset_no_hit_damage: Oil Grenade's and Oil Barrage's Oil Ground) deals
+	-- nothing of its own: no hit, and no ailment from a hit.
+	if skillData.noHitDamage then
+		output.CombinedDPS = 0
+		output.TotalDPS = 0
+		output.AverageDamage = 0
+		for _, stat in ipairs({ "PoisonDPS", "TotalPoisonDPS", "BleedDPS", "TotalBleedDPS", "IgniteDPS", "TotalIgniteDPS",
+				"ImpaleDPS", "CausticGroundDPS", "BurningGroundDPS" }) do
+			if output[stat] then output[stat] = 0 end
+		end
+		-- the hit-plus-ailment figures worked out above (WithPoisonDPS, WithBleedDPS...) and the per-use average
+		for key, value in pairs(output) do
+			if type(value) == "number" and key:match("^With%a+DPS$") then output[key] = 0 end
+		end
+		if output.CombinedAvg then output.CombinedAvg = 0 end
+	end
+	-- Burning Oil Ground (the game's keyword text): "Ignited enemies, Ignited Ground, or Detonator Skills that touch the
+	-- Oil cause it to catch fire, Igniting enemies". The skill's "adds N% of this Attack's Fire Damage as unscalable
+	-- Damage to the Ignite": an Ignite at the base rate from that much of the main hand's Fire hit, which no modifier to
+	-- Ignite or damage over time scales; the enemy's Fire resistance and damage taken still apply. Counted only when
+	-- the player says their Oil burns, and only while the Oil lasts between uses. Ignites don't stack: the strongest.
+	if skillData.oilGroundIgniteFromFire and skillModList:Flag(nil, "Condition:OilGroundIgnited") then
+		local source = output.MainHand or output
+		local crit = m_min((source.CritChance or 0) / 100, 1)
+		local fire = (source.FireHitAverage or 0) * (1 - crit) + (source.FireCritAverage or source.FireHitAverage or 0) * crit
+		local resist = calcResistForType("Fire", skillCfg)
+		local takenInc = enemyDB:Sum("INC", skillCfg, "DamageTaken", "DamageTakenOverTime", "FireDamageTaken", "FireDamageTakenOverTime")
+		local takenMore = enemyDB:More(skillCfg, "DamageTaken", "DamageTakenOverTime", "FireDamageTaken", "FireDamageTakenOverTime")
+		local effMult = (1 - resist / 100) * (1 + takenInc / 100) * takenMore
+		local lasts = output.DurationSecondary or output.Duration or 0
+		local every = m_max(output.Cooldown or 0, output.Time or 0)
+		local uptime = every > 0 and m_min(lasts / every, 1) or 1
+		output.OilGroundIgniteDPS = fire * skillData.oilGroundIgniteFromFire / 100 * data.misc.IgnitePercentBase * effMult * uptime
+		if output.OilGroundIgniteDPS > (output.TotalIgniteDPS or output.IgniteDPS or 0) then
+			output.IgniteDPS = output.OilGroundIgniteDPS
+			output.TotalIgniteDPS = nil
+		end
+		skillFlags.ignite = true
+		if breakdown then
+			breakdown.OilGroundIgniteDPS = {
+				s_format("%.1f ^8(the attack's Fire damage, main hand)", fire),
+				s_format("x %.2f ^8(added to the Ignite as unscalable damage)", skillData.oilGroundIgniteFromFire / 100),
+				s_format("x %.2f ^8(Ignite's base damage per second)", data.misc.IgnitePercentBase),
+				s_format("x %.3f ^8(enemy Fire resistance and damage taken)", effMult),
+				s_format("x %.2f ^8(Oil up %.2fs of every %.2fs)", uptime, lasts, every),
+				s_format("= %.1f ^8per second", output.OilGroundIgniteDPS),
+			}
 		end
 	end
 
