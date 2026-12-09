@@ -242,6 +242,9 @@ local modNameList = {
 	["start of energy shield recharge"] = "EnergyShieldRechargeFaster",
 	["restoration of ward"] = "WardRechargeFaster",
 	["armour"] = "Armour",
+	-- how long Fully Broken Armour lasts (the game's armour_break_and_sundered_armour_duration_+%); was read as "Armour"
+	-- with "Break Duration" left over, so the line did nothing
+	["armour break duration"] = "ArmourBreakDuration",
 	["evasion"] = "Evasion",
 	["evasion rating"] = "Evasion",
 	["energy shield"] = "EnergyShield",

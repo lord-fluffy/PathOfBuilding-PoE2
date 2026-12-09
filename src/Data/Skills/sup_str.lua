@@ -399,6 +399,15 @@ skills["ArmourExplosionPlayer"] = {
 	levels = {
 		[1] = { levelRequirement = 0, cost = { Mana = 0, }, },
 	},
+			preDamageFunc = function(activeSkill, output)
+				-- The game's keyword text: Armour brought to 0 is Fully Broken for 12 seconds (non-player targets; longer with
+				-- Armour Break Duration), and Armour still Fully Broken can't be brought to 0 again, so on one target the explosion
+				-- goes off at most once per Fully Broken duration. How fast a build breaks Armour isn't calculated (PoB knows only
+				-- some Armour Break sources), so the player says how often they Fully Break it; empty, it isn't counted per second.
+				local every = activeSkill.skillModList:Sum("BASE", nil, "FullyBreakArmourEvery")
+				output.FullyBrokenArmourDuration = 12 * (1 + activeSkill.skillModList:Sum("INC", nil, "ArmourBreakDuration") / 100)
+				activeSkill.skillData.hitTimeOverride = every > 0 and math.max(every, output.FullyBrokenArmourDuration) or math.huge
+			end,
 	statSets = {
 		[1] = {
 			label = "Explosion",
@@ -769,6 +778,25 @@ skills["TriggeredBattershoutExplosionPlayer"] = {
 	levels = {
 		[1] = { levelRequirement = 0, cost = { Mana = 0, }, },
 	},
+			preDamageFunc = function(activeSkill, output)
+				-- "Deals Physical Damage equal to 40% Broken Armour of the target ... Does not take into account Overbroken Armour".
+				-- The Warcry Consumes Fully Broken Armour, so the Armour broken is all of the target's. Once per Full Break, which the
+				-- player says how often they get (empty: not counted per second), and never faster than the Warcry's cooldown.
+				local skillData = activeSkill.skillData
+				local enemyDB = activeSkill.actor.enemy.modDB
+				local armour = math.max(enemyDB:Sum("BASE", nil, "Armour") * (1 + enemyDB:Sum("INC", nil, "Armour") / 100) * enemyDB:More(nil, "Armour"), 0)
+				output.BattershoutBrokenArmour = armour
+				skillData.PhysicalBonusMin = armour * (skillData.battershoutBrokenArmourPercent or 0) / 100
+				skillData.PhysicalBonusMax = skillData.PhysicalBonusMin
+				local every = activeSkill.skillModList:Sum("BASE", nil, "FullyBreakArmourEvery")
+				local cooldown = 0
+				for _, skill in ipairs(activeSkill.actor.activeSkillList or {}) do
+					if skill ~= activeSkill and skill.socketGroup == activeSkill.socketGroup and skill.skillTypes[SkillType.Warcry] then
+						cooldown = math.max(cooldown, calcSkillCooldown(skill.skillModList, skill.skillCfg, skill.skillData) or 0)
+					end
+				end
+				skillData.hitTimeOverride = every > 0 and math.max(every, cooldown) or math.huge
+			end,
 	statSets = {
 		[1] = {
 			label = "Battershout",
@@ -777,6 +805,9 @@ skills["TriggeredBattershoutExplosionPlayer"] = {
 			statMap = {
 				["active_skill_damage_+%_final_vs_unique_enemies"] = {
 					mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Unique" }),
+				},
+				["support_battershout_physical_damage_equal_to_%_of_broken_armour"] = {
+					skill("battershoutBrokenArmourPercent", nil),
 				},
 			},
 			baseFlags = {
@@ -4652,10 +4683,9 @@ skills["SupportInfernalLegionPlayer"] = {
 					mod("MinionModifier", "LIST", { mod = mod("FireDegen", "BASE", nil, 0, 0, { type = "PerStat", stat = "Life" }, { type = "GlobalEffect", effectType = "Buff" }) }),
 					div = 6000,
 				},
-				["support_minion_instability_minion_base_fire_area_damage_per_minute"] = {
-					mod("MinionModifier", "LIST", { mod = mod("Multiplier:InfernalLegionBaseDamage", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Life", percent = 1 }) }),
-					div = 60,
-					mod("ExtraMinionSkill", "LIST", { skillId = "InfernalLegion" }),
+				-- "Ignite Enemies within a radius of N metres as though dealing Base Fire Damage equal to 10% of Minion's Maximum Life"
+				["support_minions_ignite_for_%_max_life"] = {
+					mod("MinionModifier", "LIST", { mod = mod("InfernalLegionIgnitePercent", "BASE", nil) }),
 				},
 			},
 			baseFlags = {
@@ -4695,10 +4725,9 @@ skills["SupportInfernalLegionPlayerTwo"] = {
 					mod("MinionModifier", "LIST", { mod = mod("FireDegen", "BASE", nil, 0, 0, { type = "PerStat", stat = "Life" }, { type = "GlobalEffect", effectType = "Buff" }) }),
 					div = 6000,
 				},
-				["support_minion_instability_minion_base_fire_area_damage_per_minute"] = {
-					mod("MinionModifier", "LIST", { mod = mod("Multiplier:InfernalLegionBaseDamage", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Life", percent = 1 }) }),
-					div = 60,
-					mod("ExtraMinionSkill", "LIST", { skillId = "InfernalLegion" }),
+				-- "Ignite Enemies within a radius of N metres as though dealing Base Fire Damage equal to 10% of Minion's Maximum Life"
+				["support_minions_ignite_for_%_max_life"] = {
+					mod("MinionModifier", "LIST", { mod = mod("InfernalLegionIgnitePercent", "BASE", nil) }),
 				},
 			},
 			baseFlags = {
@@ -4740,10 +4769,9 @@ skills["SupportInfernalLegionPlayerThree"] = {
 					mod("MinionModifier", "LIST", { mod = mod("FireDegen", "BASE", nil, 0, 0, { type = "PerStat", stat = "Life" }, { type = "GlobalEffect", effectType = "Buff" }) }),
 					div = 6000,
 				},
-				["support_minion_instability_minion_base_fire_area_damage_per_minute"] = {
-					mod("MinionModifier", "LIST", { mod = mod("Multiplier:InfernalLegionBaseDamage", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Life", percent = 1 }) }),
-					div = 60,
-					mod("ExtraMinionSkill", "LIST", { skillId = "InfernalLegion" }),
+				-- "Ignite Enemies within a radius of N metres as though dealing Base Fire Damage equal to 10% of Minion's Maximum Life"
+				["support_minions_ignite_for_%_max_life"] = {
+					mod("MinionModifier", "LIST", { mod = mod("InfernalLegionIgnitePercent", "BASE", nil) }),
 				},
 			},
 			baseFlags = {

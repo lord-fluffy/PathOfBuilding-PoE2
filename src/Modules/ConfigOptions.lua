@@ -260,6 +260,10 @@ local configSettings = {
 	{ var = "aspectOfTheSpiderWebStacks", type = "count", label = "# of Spider's Web Stacks:", ifSkill = "Aspect of the Spider", apply = function(val, modList, enemyModList)
 		modList:NewMod("ExtraSkillMod", "LIST", { mod = modLib.createMod("Multiplier:SpiderWebApplyStack", "BASE", val) }, "Config", { type = "SkillName", skillName = "Aspect of the Spider" })
 	end },
+	{ label = "Armour Explosion / Battershout:", ifSkill = { "Armour Explosion", "Battershout" } },
+	{ var = "fullyBreakArmourEvery", type = "float", label = "You Fully Break the enemy's Armour every # seconds:", ifSkill = { "Armour Explosion", "Battershout" }, tooltip = "Armour Explosion goes off when a supported Skill Fully Breaks an enemy's Armour, and Battershout when a supported\nWarcry Consumes Fully Broken Armour. Fully Broken Armour lasts 12 seconds (longer with Armour Break Duration), and\nArmour that's still Fully Broken can't be Fully Broken again.\nEmpty: neither goes off in the figures (how fast you break the enemy's Armour isn't calculated).", apply = function(val, modList, enemyModList)
+		modList:NewMod("FullyBreakArmourEvery", "BASE", m_max(val, 0), "Config")
+	end },
 	{ label = "Banner Skills:", ifSkill = { "Dread Banner", "War Banner", "Defiance Banner" } },
 	{ var = "bannerPlanted", type = "check", label = "Is Banner Planted?", ifSkill = { "Dread Banner", "War Banner", "Defiance Banner" }, apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:BannerPlanted", "FLAG", true, "Config")

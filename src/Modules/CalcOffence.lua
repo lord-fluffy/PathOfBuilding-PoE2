@@ -6615,6 +6615,18 @@ function calcs.offence(env, actor, activeSkill)
 			if type(value) == "number" and key:match("^With%a+DPS$") then output[key] = 0 end
 		end
 		if output.CombinedAvg then output.CombinedAvg = 0 end
+	elseif skillData.hitTimeOverride == m_huge then
+		-- A triggered skill set to never go off (Armour Explosion and Battershout until the player says how often they
+		-- Fully Break Armour): its hit stays readable per use, but nothing per second, its ailments included.
+		output.CombinedDPS = 0
+		output.TotalDPS = 0
+		for _, stat in ipairs({ "PoisonDPS", "TotalPoisonDPS", "BleedDPS", "TotalBleedDPS", "IgniteDPS", "TotalIgniteDPS",
+				"ImpaleDPS", "CausticGroundDPS", "BurningGroundDPS" }) do
+			if output[stat] then output[stat] = 0 end
+		end
+		for key, value in pairs(output) do
+			if type(value) == "number" and key:match("^With%a+DPS$") then output[key] = 0 end
+		end
 	end
 	-- Burning Oil Ground (the game's keyword text): "Ignited enemies, Ignited Ground, or Detonator Skills that touch the
 	-- Oil cause it to catch fire, Igniting enemies". The skill's "adds N% of this Attack's Fire Damage as unscalable
@@ -6646,6 +6658,44 @@ function calcs.offence(env, actor, activeSkill)
 				s_format("x %.3f ^8(enemy Fire resistance and damage taken)", effMult),
 				s_format("x %.2f ^8(Oil up %.2fs of every %.2fs)", uptime, lasts, every),
 				s_format("= %.1f ^8per second", output.OilGroundIgniteDPS),
+			}
+		end
+	end
+	-- Infernal Legion and Catha's Brilliance (the game's gem text): "Minions from Supported Skills Ignite Enemies within a
+	-- radius of N metres as though dealing Base Fire Damage equal to 10% of Minion's Maximum Life". It's the minion's own
+	-- Ignite: that base is scaled by the minion's modifiers to Fire Hits, then it's an Ignite like any other (magnitude,
+	-- effect, faster, the enemy's Fire resistance and damage taken). Taken as always up: a minion beside the enemy keeps
+	-- reapplying it. Ignites don't stack, so the stronger of it and the skill's own counts.
+	local legionPercent = skillModList:Sum("BASE", nil, "InfernalLegionIgnitePercent")
+	if legionPercent > 0 and (actor.output.Life or 0) > 0 then
+		local hitCfg = copyTable(skillCfg, true)
+		hitCfg.flags = ModFlag.Hit
+		hitCfg.keywordFlags = KeywordFlag.Hit
+		local fire = actor.output.Life * legionPercent / 100 * calcLib.mod(skillModList, hitCfg, "Damage", "FireDamage")
+			* skillModList:More(hitCfg, "IgniteAsThoughDealing")
+		local igniteCfg = activeSkill.igniteCfg or skillCfg
+		local magnitude = calcLib.mod(skillModList, igniteCfg, "AilmentMagnitude") * calcLib.mod(skillModList, igniteCfg, "AilmentEffect")
+		local rateMod = (calcLib.mod(skillModList, igniteCfg, "IgniteFaster") + enemyDB:Sum("INC", nil, "SelfIgniteFaster") / 100)
+			/ calcLib.mod(skillModList, igniteCfg, "IgniteSlower")
+		local resist = calcResistForType("Fire", igniteCfg)
+		local takenInc = enemyDB:Sum("INC", igniteCfg, "DamageTaken", "DamageTakenOverTime", "FireDamageTaken", "FireDamageTakenOverTime")
+		local takenMore = enemyDB:More(igniteCfg, "DamageTaken", "DamageTakenOverTime", "FireDamageTaken", "FireDamageTakenOverTime")
+		local effMult = (1 - resist / 100) * (1 + takenInc / 100) * takenMore
+		output.InfernalLegionIgniteDPS = m_min(fire * data.misc.IgnitePercentBase * magnitude * rateMod * effMult, data.misc.DotDpsCap)
+		if output.InfernalLegionIgniteDPS > (output.TotalIgniteDPS or output.IgniteDPS or 0) then
+			output.IgniteDPS = output.InfernalLegionIgniteDPS
+			output.TotalIgniteDPS = nil
+		end
+		skillFlags.ignite = true
+		if breakdown then
+			breakdown.InfernalLegionIgniteDPS = {
+				s_format("%.1f ^8(%d%% of the minion's maximum Life %d)", actor.output.Life * legionPercent / 100, legionPercent, actor.output.Life),
+				s_format("x %.3f ^8(the minion's modifiers to Fire Hits)", fire / (actor.output.Life * legionPercent / 100)),
+				s_format("x %.2f ^8(Ignite's base damage per second)", data.misc.IgnitePercentBase),
+				s_format("x %.3f ^8(Ignite magnitude and effect)", magnitude),
+				s_format("x %.3f ^8(Ignite deals damage faster or slower)", rateMod),
+				s_format("x %.3f ^8(enemy Fire resistance and damage taken)", effMult),
+				s_format("= %.1f ^8per second", output.InfernalLegionIgniteDPS),
 			}
 		end
 	end
