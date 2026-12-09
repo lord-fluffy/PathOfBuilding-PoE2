@@ -117,6 +117,16 @@ describe("TestSkillSheetRules", function()
 		local cold = run("Oil Grenade 20/0  1", "Oil Grenade", "Oil Ground", BIG, bare {})
 		assert.are.equals(0, cold.TotalDPS)
 		assert.are.equals(0, cold.CombinedDPS)
+		-- nor any hit-plus-ailment figure (a Bleed or Poison from the hit it doesn't deal)
+		newBuild()
+		equip("Makeshift Crossbow")
+		local ailing = run("Oil Grenade 20/0  1", "Oil Grenade", "Oil Ground",
+			BIG .. "\n100% chance to Poison on Hit\n100% chance to inflict Bleeding on Hit", bare {})
+		for key, value in pairs(ailing) do
+			if type(value) == "number" and (key:match("^With%a+DPS$") or key:match("DPS$")) then
+				assert.are.equals(0, value, key)
+			end
+		end
 		newBuild()
 		equip("Makeshift Crossbow")
 		local burning = run("Oil Grenade 20/0  1", "Oil Grenade", "Oil Ground", BIG, bare { oilGroundIgnited = true })

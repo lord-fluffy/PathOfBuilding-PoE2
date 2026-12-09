@@ -6594,6 +6594,11 @@ function calcs.offence(env, actor, activeSkill)
 				"ImpaleDPS", "CausticGroundDPS", "BurningGroundDPS" }) do
 			if output[stat] then output[stat] = 0 end
 		end
+		-- the hit-plus-ailment figures worked out above (WithPoisonDPS, WithBleedDPS...) and the per-use average
+		for key, value in pairs(output) do
+			if type(value) == "number" and key:match("^With%a+DPS$") then output[key] = 0 end
+		end
+		if output.CombinedAvg then output.CombinedAvg = 0 end
 	end
 	-- Burning Oil Ground (the game's keyword text): "Ignited enemies, Ignited Ground, or Detonator Skills that touch the
 	-- Oil cause it to catch fire, Igniting enemies". The skill's "adds N% of this Attack's Fire Damage as unscalable
