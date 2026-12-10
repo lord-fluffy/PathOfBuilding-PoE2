@@ -6618,7 +6618,7 @@ function calcs.offence(env, actor, activeSkill)
 		output.CombinedDPS = 0
 		output.TotalDPS = 0
 		for _, stat in ipairs({ "PoisonDPS", "TotalPoisonDPS", "BleedDPS", "TotalBleedDPS", "IgniteDPS", "TotalIgniteDPS",
-				"ImpaleDPS", "CausticGroundDPS", "BurningGroundDPS" }) do
+				"ImpaleDPS", "CausticGroundDPS", "BurningGroundDPS", "TotalDot" }) do
 			if output[stat] then output[stat] = 0 end
 		end
 		for key, value in pairs(output) do
