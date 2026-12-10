@@ -637,6 +637,7 @@ skills["BallLightningPlayer"] = {
 				area = true,
 				projectile = true,
 				duration = true,
+				fakeHit = true,
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -8369,6 +8370,7 @@ skills["FlameWallPlayer"] = {
 			baseFlags = {
 				spell = true,
 				area = true,
+				fakeHit = true,
 			},
 			constantStats = {
 				{ "number_of_allowed_firewalls", 3 },
@@ -13756,6 +13758,7 @@ skills["IncineratePlayer"] = {
 				area = true,
 				duration = true,
 				channelRelease = true,
+				fakeHit = true,
 			},
 			constantStats = {
 				{ "incinerate_cone_angle", 20 },
@@ -13843,6 +13846,7 @@ skills["IncineratePlayer"] = {
 				spell = true,
 				area = true,
 				duration = true,
+				fakeHit = true,
 			},
 			constantStats = {
 				{ "incinerate_cone_angle", 20 },
@@ -19638,6 +19642,7 @@ skills["SolarOrbPlayer"] = {
 			baseFlags = {
 				spell = true,
 				area = true,
+				fakeHit = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 10 },
@@ -22691,6 +22696,7 @@ skills["VolatileDeadPlayer"] = {
 				spell = true,
 				area = true,
 				duration = true,
+				fakeHit = true,
 			},
 			constantStats = {
 				{ "volatile_dead_base_number_of_corpses_to_consume", 1 },

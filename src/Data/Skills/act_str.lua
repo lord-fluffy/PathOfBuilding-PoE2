@@ -7620,6 +7620,8 @@ skills["HeraldOfBloodPlayer"] = {
 			incrementalEffectiveness = 0.27349999547005,
 			statDescriptionScope = "herald_of_blood",
 			baseFlags = {
+				attack = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 15 },
@@ -18350,9 +18352,6 @@ skills["SupportMetaTotemSpellTotemPlayer"] = {
 				},
 			},
 			baseFlags = {
-			},
-			baseMods = {
-				mod("ActiveTotemLimit", "OVERRIDE", 2) -- Should fix to take from active part of gem,
 			},
 			constantStats = {
 				{ "skill_disabled_unless_cloned", 2 },
