@@ -811,6 +811,10 @@ local configSettings = {
 	{ var = "multiplierCharmChargesUsedPerSecond", type = "float", label = "Charm Charges used per second:", ifSkill = "Cast on Charm Use", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:CharmChargesUsedPerSecond", "BASE", val, "Config")
 	end },
+	{ label = "Skills triggered by kills:", ifSkill = { "Fiery Death", "Frozen Spite", "Bone Shrapnel", "Eonyr's Thunder", "UniqueEarthboundTriggeredSparkPlayer" } },
+	{ var = "enemiesKilledPerSecond", type = "float", label = "Enemies killed per second:", ifSkill = { "Fiery Death", "Frozen Spite", "Bone Shrapnel", "Eonyr's Thunder", "UniqueEarthboundTriggeredSparkPlayer" }, tooltip = "Some Skills are triggered when an enemy dies.\nHow often one does, e.g. 2 while clearing a map; never counted more often than the Skill that triggers them hits.\nEmpty: no enemies die, as against a boss, so those Skills aren't counted.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:EnemiesKilledPerSecond", "BASE", val, "Config")
+	end },
 	{ label = "Warcry Skills:", ifFlag = "UsesWarcryPower" },
 	{ var = "multiplierWarcryPower", type = "count", label = "Warcry Power:", ifFlag = "UsesWarcryPower", tooltip = "Power determines how strong your Warcry buffs will be, and is based on the total strength of nearby enemies.\nPower is assumed to be 20 if your target is a Boss, but you can override it here if necessary.\n\tEach Normal enemy grants 1 Power\n\tEach Magic enemy grants 2 Power\n\tEach Rare enemy grants 10 Power\n\tEach Unique enemy grants 20 Power", apply = function(val, modList, enemyModList)
 		modList:NewMod("WarcryPower", "OVERRIDE", val, "Config")

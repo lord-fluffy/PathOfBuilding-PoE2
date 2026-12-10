@@ -710,7 +710,7 @@ end
 ---@field comparer (fun(cachedData: CachedSkillData, sourceData: CachedSkillData?): any)? Picks the best source, defaults to the fastest
 ---@field sourceCond (fun(skill: ActiveSkill): boolean?)? Which of the player's hits can trigger
 ---@field triggerOnUse boolean? Triggers when the source is used, so its hit and Critical Hit chance don't matter
----@field assumingEveryHitKills boolean? On kill triggers, shown in the breakdown
+---@field onKill boolean? Triggers when an enemy dies: as often as Configuration says enemies die, never more than the source hits (PoB assumes every hit kills)
 ---@field triggerOverlapsDuration boolean? Triggered skill keeps hitting for its duration, overlapping with earlier triggers
 ---@field rateMult (fun(env: Env, actor: Actor): number?, string?)? Share of the triggers that use the selected effect
 ---@field fromSupport boolean? Only skills supported by the gem that grants the triggered skill can trigger it
@@ -771,6 +771,12 @@ local function defaultTriggerHandler(env, actor, config)
 	-- Once per use, not on each of its hits
 	if config.triggerOnUse then
 		trigRate = sourceData.Speed
+	end
+	-- How often enemies die is the player's (Configuration): none do while fighting a boss, the default enemy
+	local killsPerSecond
+	if config.onKill then
+		killsPerSecond = env.modDB:Sum("BASE", nil, "Multiplier:EnemiesKilledPerSecond")
+		output.KillsPerSecondNotSet = killsPerSecond <= 0 or nil
 	end
 	local sourceRateBreakdown
 	if config.sourceRate then
@@ -848,9 +854,6 @@ local function defaultTriggerHandler(env, actor, config)
 	output.EffectiveSourceRate = trigRate
 	if breakdown then
 		breakdown.EffectiveSourceRate = {}
-		if config.assumingEveryHitKills then
-			t_insert(breakdown.EffectiveSourceRate, "Assuming every attack kills")
-		end
 		if sourceRateBreakdown then
 			for _, line in ipairs(sourceRateBreakdown) do
 				t_insert(breakdown.EffectiveSourceRate, line)
@@ -858,7 +861,10 @@ local function defaultTriggerHandler(env, actor, config)
 		else
 			t_insert(breakdown.EffectiveSourceRate, s_format("%.2f ^8(%s %s)", trigRate, sourceName, source.skillTypes[SkillType.Spell] and "cast rate" or "attack rate"))
 		end
-		t_insert(breakdown.EffectiveSourceRate, s_format("= %.2f ^8(Effective source rate)", trigRate))
+		if killsPerSecond then
+			t_insert(breakdown.EffectiveSourceRate, s_format("at most %.2f ^8(enemies killed per second, from Configuration)", killsPerSecond))
+		end
+		t_insert(breakdown.EffectiveSourceRate, s_format("= %.2f ^8(Effective source rate)", m_min(trigRate, killsPerSecond or m_huge)))
 	end
 
 	if trigRate ~= 0 then
@@ -897,6 +903,14 @@ local function defaultTriggerHandler(env, actor, config)
 			if breakdown then
 				t_insert(triggerChanceBreakdown, s_format("x %.2f%% ^8(chance to trigger)", chanceToTrigger))
 			end
+		end
+
+		-- Kills are counted after the hit chance: the enemies that died were hit
+		if killsPerSecond and triggerChance > 0 then
+			local chance = chanceToTrigger or 100
+			local kills = m_min(killsPerSecond, trigRate * triggerChance / m_max(chance, 1e-9))
+			trigRate, triggerChance = kills, kills > 0 and chance or 0
+			output.EffectiveSourceRate = trigRate
 		end
 
 		if triggerChance <= 0 then
@@ -1050,11 +1064,11 @@ local configTable = {
 	-- Unique items
 	["UniqueBreachLightningBoltPlayer"] = { comparer = critComparer, allowTriggered = true },
 	["UniqueDuskVigilTriggeredBlazingClusterPlayer"] = { sourceCond = isSpell, triggerOnUse = true, allowTriggered = true },
-	["UniqueEarthboundTriggeredSparkPlayer"] = { assumingEveryHitKills = true, chanceFromMods = true, allowTriggered = true },
+	["UniqueEarthboundTriggeredSparkPlayer"] = { onKill = true, chanceFromMods = true, allowTriggered = true },
 	-- Support gems
 	["TriggeredManaFlarePlayer"] = { fromSupport = true, comparer = critComparer },
-	-- Impending Doom. Curses you cast yourself trigger it when they end. In 1.0 it's when the Cursed enemy is killed: revert
-	-- this commit then, for PoB's own rule (onKill)
+	-- Impending Doom. Curses you cast yourself trigger it when they end. In 1.0 it's when the Cursed enemy is killed: undo
+	-- this then (doomBlastRate and its box), for triggerOnUse + onKill, and add "Doom Blast" to Configuration's enemiesKilledPerSecond
 	["DoomBlastPlayer"] = { fromSupport = true, triggerOnUse = true, sourceRate = doomBlastRate },
 	-- On each enemy Cursed or in the Warcry's area, assuming a single enemy
 	["TriggeredDecayingHexPlayer"] = { fromSupport = true, triggerOnUse = true, allowTriggered = true },
@@ -1062,10 +1076,10 @@ local configTable = {
 	["TriggeredCorruptingCryTwoPlayer"] = { fromSupport = true, triggerOnUse = true, allowTriggered = true },
 	["TriggeredCorruptingCryThreePlayer"] = { fromSupport = true, triggerOnUse = true, allowTriggered = true },
 	-- On killing an Ignited, Frozen, Pinned or Electrocuted enemy
-	["TriggeredFieryDeathPlayer"] = { fromSupport = true, assumingEveryHitKills = true, chanceFromMods = true, allowTriggered = true },
-	["TriggeredLightningDetonateDeadPlayer"] = { fromSupport = true, assumingEveryHitKills = true, chanceFromMods = true, allowTriggered = true },
-	["TriggeredSupportFrozenSpiteIceFragmentPlayer"] = { fromSupport = true, assumingEveryHitKills = true, chanceFromMods = true, allowTriggered = true },
-	["TriggeredBoneShrapnelPlayer"] = { fromSupport = true, assumingEveryHitKills = true, chanceFromMods = true, allowTriggered = true },
+	["TriggeredFieryDeathPlayer"] = { fromSupport = true, onKill = true, chanceFromMods = true, allowTriggered = true },
+	["TriggeredLightningDetonateDeadPlayer"] = { fromSupport = true, onKill = true, chanceFromMods = true, allowTriggered = true },
+	["TriggeredSupportFrozenSpiteIceFragmentPlayer"] = { fromSupport = true, onKill = true, chanceFromMods = true, allowTriggered = true },
+	["TriggeredBoneShrapnelPlayer"] = { fromSupport = true, onKill = true, chanceFromMods = true, allowTriggered = true },
 	-- Melee Strike Skills you use yourself
 	["TriggeredVolcanicEruptionPlayer"] = { fromSupport = true, chanceFromMods = true },
 	["TriggeredFanTheFlamesPlayer"] = { fromSupport = true, chanceFromMods = true, allowTriggered = true },

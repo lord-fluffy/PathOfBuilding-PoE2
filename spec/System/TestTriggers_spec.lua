@@ -1078,12 +1078,15 @@ describe("TestTriggers", function()
 			assert.is_true(output.TotalDPS > 0)
 		end)
 
-		it("Earthbound triggers Spark on killing a Shocked enemy, assuming every Hit kills", function()
+		it("Earthbound triggers Spark on killing a Shocked enemy, as often as Configuration says enemies die", function()
 			equipUnique("staff", "Earthbound")
 			selectSkill(groupIndex("Spark"), 1)
 			assert.are.equals("Spark's Trigger: Lightning Bolt", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
 			assert.are.equals(0, build.calcsTab.mainOutput.SkillTriggerRate)
 			setConfig("conditionEnemyShocked", true)
+			assert.are.equals(0, build.calcsTab.mainOutput.SkillTriggerRate)
+			assert.is_truthy(build.configTab.varControls.enemiesKilledPerSecond.shown())
+			setConfig("enemiesKilledPerSecond", 100)
 			local output = build.calcsTab.mainOutput
 			assertNear(triggerSourceData().Speed, output.SkillTriggerRate)
 			assert.is_true(output.TotalDPS > 0)
@@ -1169,10 +1172,19 @@ describe("TestTriggers", function()
 			{ "Bone Shrapnel", "Spark", nil, "conditionEnemyPinned", 1 },
 			{ "Eonyr's Thunder", "Spark", nil, "conditionEnemyElectrocuted", 1 },
 		}) do
-			it(case[1] .. " triggers on kills, assuming every Hit kills an enemy with the right condition", function()
+			it(case[1] .. " triggers on kills of an enemy with the right condition, as often as Configuration says enemies die", function()
 				setupSupport(case[2], case[1], case[3])
 				assert.are.equals(0, build.calcsTab.mainOutput.SkillTriggerRate)
 				setConfig(case[4], true)
+				-- a boss doesn't die: nothing until the player says how often enemies do
+				assert.are.equals(0, build.calcsTab.mainOutput.SkillTriggerRate)
+				assert.are.equals(0, build.calcsTab.mainOutput.TotalDPS)
+				assert.is_truthy(build.configTab.varControls.enemiesKilledPerSecond.shown())
+				setConfig("enemiesKilledPerSecond", 0.2)
+				assert.is_true(build.calcsTab.mainOutput.SkillTriggerRate > 0)
+				assert.is_true(build.calcsTab.mainOutput.SkillTriggerRate <= 0.2 * case[5] + 1e-9)
+				-- never more often than the supported skill hits
+				setConfig("enemiesKilledPerSecond", 100)
 				local output = build.calcsTab.mainOutput
 				local cached = triggerSourceData()
 				local hitChance = cached.ActiveSkill.skillTypes[SkillType.Attack] and cached.HitChance / 100 or 1

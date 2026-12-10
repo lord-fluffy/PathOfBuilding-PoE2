@@ -643,6 +643,8 @@ function calcs.buildOutput(build, mode)
 		for _, activeSkill in ipairs(env.player.activeSkillList) do
 			for _, skillEffect in ipairs(activeSkill.effectList) do
 				env.skillsUsed[skillEffect.grantedEffect.name] = true
+				-- by id too: a unique's own triggered version shares its gem's name (Earthbound's Spark)
+				env.skillsUsed[skillEffect.grantedEffect.id] = true
 			end
 			if activeSkill.minion and activeSkill.minion.activeSkillList then
 				for	_, activeSkill in ipairs(activeSkill.minion.activeSkillList) do

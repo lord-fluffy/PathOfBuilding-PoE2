@@ -4859,7 +4859,6 @@ skills["TriggeredFieryDeathPlayer"] = {
 			baseMods = {
 				skill("explodeCorpse", true),
 				skill("corpseExplosionDamageType", "Fire"),
-				mod("Damage", "MORE", -100, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited", neg = true }),
 			},
 			constantStats = {
 				{ "triggered_by_fiery_death_support_%", 100 },
