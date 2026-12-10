@@ -27,15 +27,14 @@ describe("TestPoE2ModLines", function()
 	end)
 
 	it("Vaal Pact leeches Life 67% less quickly", function()
-		local base = outputWith("").LifeLeechInstanceRate
-		assert.True(base > 0)
-		assert.True(near(outputWith("Leech Life 67% less quickly").LifeLeechInstanceRate, base * 0.33))
+		-- a leech takes 1 second; slower leech takes longer
+		assert.are.equals(1, outputWith("").LifeLeechDuration)
+		assert.True(near(outputWith("Leech Life 67% less quickly").LifeLeechDuration, 1 / 0.33))
 	end)
 
 	it("parses Mana Leech slower", function()
-		local base = outputWith("").ManaLeechInstanceRate
-		assert.True(base > 0)
-		assert.True(near(outputWith("Leech Mana 50% slower").ManaLeechInstanceRate, base * 0.5))
+		assert.are.equals(1, outputWith("").ManaLeechDuration)
+		assert.True(near(outputWith("Leech Mana 50% slower").ManaLeechDuration, 2))
 	end)
 
 	it("grants Onslaught during a charm's effect", function()

@@ -16,21 +16,14 @@ describe("TestAzmeriPossession", function()
 		Cat = { "60% increased Evasion Rating", "100% increased Critical Hit Chance", "30% increased Skill Speed", "15% increased Movement Speed" },
 	}
 
-	-- lines PoB has no stat for anywhere (no slow potency on the player): left out of the possession, as elsewhere
-	local UNREAD = { ["50% reduced Slowing Potency of Debuffs on You"] = true }
-
 	it("reads every line a possession grants", function()
 		for spirit, lines in pairs(SPIRITS) do
 			local mods = { }
 			for _, line in ipairs(lines) do
 				local modList, extra = modLib.parseMod(line)
-				if UNREAD[line] then
-					assert.is_not_nil(extra, spirit .. ": PoB reads this now: " .. line)
-				else
-					assert.is_nil(extra, spirit .. ": " .. line)
-					assert.is_true(modList and #modList > 0, spirit .. ": " .. line)
-					for _, m in ipairs(modList) do table.insert(mods, m) end
-				end
+				assert.is_nil(extra, spirit .. ": " .. line)
+				assert.is_true(modList and #modList > 0, spirit .. ": " .. line)
+				for _, m in ipairs(modList) do table.insert(mods, m) end
 			end
 			local possession, extra = modLib.parseMod("Possessed by Spirit Of The " .. spirit .. " for 15 seconds on use")
 			assert.is_nil(extra, spirit)

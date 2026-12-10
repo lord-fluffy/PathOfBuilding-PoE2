@@ -379,11 +379,6 @@ local configSettings = {
 	{ var = "doedreCursedGroundAreas", type = "count", label = "Doedre's Undoing: Cursed Grounds on the enemy (1-2):", ifSkill = "Dark Consequences", tooltip = "A Witchtoad spawns every 0.25 seconds in each Cursed Ground (up to 2 areas, 4 toads each) and explodes when its leap hits.", apply = function(val, modList, enemyModList)
 		modList:NewMod("DoedreCursedGroundAreas", "BASE", val, "Config")
 	end },
-	{ label = "Doom Blast:", ifSkill = "Doom Blast" },
-	{ var = "doomBlastSource", type = "list", label = "Doom Blast Trigger Source:", ifSkill = "Doom Blast", list = {{val="expiration",label="Curse Expiration"},{val="replacement",label="Curse Replacement"},{val="vixen",label="Vixen's Curse"},{val="hexblast",label="Hexblast Replacement"}}, defaultIndex = 3},
-	{ var = "curseOverlaps", type = "count", label = "Curse overlaps:", ifSkill = "Doom Blast", ifFlag = "UsesCurseOverlaps", apply = function(val, modList, enemyModList)
-		modList:NewMod("Multiplier:CurseOverlaps", "BASE", val, "Config", { type = "Condition", var = "Effective" })
-	end },
 	{ label = "Ember Fusillade:", ifSkill = { "Ember Fusillade", "His Scattering Calamity" } },
 	{ var = "fullFusillade", type = "check", label = "Ember Fusillade: release full Fusillades?", ifSkill = { "Ember Fusillade", "His Scattering Calamity" }, ifCond = "FullFusillade", tooltip = "Each Ember (Wellsprite) deals more damage for each one fired before it in the same Fusillade.\nTick this if you accumulate the most it allows before they launch: the Embers then average half the steps of that bonus.\nUnticked, each Ember is counted as if fired alone.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:FullFusillade", "FLAG", true, "Config")
