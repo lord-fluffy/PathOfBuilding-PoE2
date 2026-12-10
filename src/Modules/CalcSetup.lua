@@ -49,16 +49,10 @@ function calcs.initModDB(env, modDB)
 	modDB:NewMod("AbsorptionChargesMax", "BASE", 0, "Base")
 	modDB:NewMod("AfflictionChargesMax", "BASE", 0, "Base")
 	modDB:NewMod("BloodChargesMax", "BASE", 5, "Base")
-	modDB:NewMod("MaxLifeLeechRate", "BASE", 20, "Base")
-	modDB:NewMod("MaxManaLeechRate", "BASE", 20, "Base")
 	modDB:NewMod("ImpaleStacksMax", "BASE", 5, "Base")
 	modDB:NewMod("IgniteStacksMax", "BASE", 1, "Base")
 	modDB:NewMod("BleedStacksMax", "BASE", 1, "Base")
 	modDB:NewMod("PoisonStacksMax", "BASE", 1, "Base")
-	modDB:NewMod("MaxEnergyShieldLeechRate", "BASE", 10, "Base")
-	modDB:NewMod("MaxLifeLeechInstance", "BASE", 10, "Base")
-	modDB:NewMod("MaxManaLeechInstance", "BASE", 10, "Base")
-	modDB:NewMod("MaxEnergyShieldLeechInstance", "BASE", 10, "Base")
 	modDB:NewMod("DodgeRollDistance", "BASE", 4.6, "Base")
 	modDB:NewMod("DodgeRollTime", "BASE", 1, "Base")
 	modDB:NewMod("MonsterPower", "BASE", 20, "Base") -- Power of a Unique enemy
@@ -820,6 +814,70 @@ local function getGrantedSkillGroupKey(source, slot, skillId)
 	return (source or "") .. "\0" .. (slot or "") .. "\0" .. (skillId or "")
 end
 
+-- Skills by name: several can share one (a gem's skill, and a unique's own triggered version of it)
+local skillIdsByName
+local function getSkillIdsNamed(name)
+	if not skillIdsByName then
+		skillIdsByName = { }
+		for id, skill in pairs(data.skills) do
+			if skill.name then
+				skillIdsByName[skill.name] = skillIdsByName[skill.name] or { }
+				t_insert(skillIdsByName[skill.name], id)
+			end
+		end
+		for _, ids in pairs(skillIdsByName) do
+			table.sort(ids)
+		end
+	end
+	return skillIdsByName[name] or { }
+end
+
+-- A build saved while an item's "Grants Skill" line still resolved to another skill of the same name (Corpsewade's
+-- Decompose was the gem's, Earthbound's Lightning Bolt was Choir of the Storm's) keeps its group, with the supports the
+-- player socketed: the group takes the new id. Matched by id alone, it was dropped for a new group with no supports.
+local function adoptRenamedSkillGroup(build, grantedSkill, grantedSkills, removedSocketGroupList)
+	local granted = data.skills[grantedSkill.skillId]
+	if not (grantedSkill.sourceItem and granted and granted.name) then
+		return
+	end
+	local claimed = { }
+	for _, other in ipairs(grantedSkills) do
+		if other.source == grantedSkill.source and other.slotName == grantedSkill.slotName then
+			claimed[other.skillId] = true
+		end
+	end
+	local renamed
+	for _, socketGroup in ipairs(build.skillsTab.socketGroupList) do
+		local gemInstance = socketGroup.gemList[1]
+		if gemInstance and socketGroup.source == grantedSkill.source and socketGroup.slot == grantedSkill.slotName then
+			if gemInstance.skillId == grantedSkill.skillId then
+				return
+			end
+			local saved = data.skills[gemInstance.skillId]
+			if not renamed and saved and saved.name == granted.name and not claimed[gemInstance.skillId] then
+				renamed = gemInstance
+			end
+		end
+	end
+	if renamed then
+		renamed.skillId = grantedSkill.skillId
+		renamed.gemId = nil
+		return
+	end
+	-- The same for a group kept for when the item is equipped again
+	local key = getGrantedSkillGroupKey(grantedSkill.source, grantedSkill.slotName, grantedSkill.skillId)
+	if next(removedSocketGroupList) and not removedSocketGroupList[key] then
+		for _, id in ipairs(getSkillIdsNamed(granted.name)) do
+			local savedKey = getGrantedSkillGroupKey(grantedSkill.source, grantedSkill.slotName, id)
+			if not claimed[id] and removedSocketGroupList[savedKey] then
+				removedSocketGroupList[key] = removedSocketGroupList[savedKey]
+				removedSocketGroupList[savedKey] = nil
+				return
+			end
+		end
+	end
+end
+
 local grantedSkillGroupStateFields = { "label", "enabled", "includeInFullDPS", "groupCount", "set1", "set2", "mainActiveSkill", "mainActiveSkillCalcs" }
 local function cacheGrantedSkillGroupState(build, group)
 	local sourceSlot = (group.sourceItem or group.source == "Default Attack") and group.slot and build.itemsTab.slots[group.slot]
@@ -1094,8 +1152,11 @@ function calcs.initEnv(build, mode, override, specEnv)
 	local mainSocketGroup = build.skillsTab.socketGroupList[env.mainSocketGroup]
 	env.weaponSet = override.weaponSet or build.skillsTab:GetSocketGroupWeaponSet(mainSocketGroup)
 	env.outputRevision = build.outputRevision
-	env.weaponSetEnvs = nil
-	env.weaponSetValidationSkillList = nil
+	if not accelerate.skills then
+		-- Accelerated passes keep the composed skill list, which references the paired environment
+		env.weaponSetEnvs = nil
+		env.weaponSetValidationSkillList = nil
+	end
 
 	if not accelerate.nodeAlloc then
 		-- Build list of passive nodes
@@ -1186,6 +1247,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 		giantsBlood = nodesModsList:Flag(nil, "GiantsBlood") or modDB:Flag(nil, "GiantsBlood") or false,
 		instrumentsOfPower = nodesModsList:Flag(nil, "InstrumentsOfPower") or modDB:Flag(nil, "InstrumentsOfPower") or false,
 		lordOfTheWilds = nodesModsList:Flag(nil, "LordOfTheWilds") or modDB:Flag(nil, "LordOfTheWilds") or false,
+		arcaneArchery = nodesModsList:Flag(nil, "ArcaneArchery") or modDB:Flag(nil, "ArcaneArchery") or false,
 	}
 	-- Only mutate equipped items in the real build pass; calculator overrides (e.g. node power) are transient.
 	if mode == "MAIN" then
@@ -1193,10 +1255,11 @@ function calcs.initEnv(build, mode, override, specEnv)
 		local losingGiantsBlood = cache and cache.giantsBlood and not weaponFlagState.giantsBlood
 		local losingInstrumentsOfPower = cache and cache.instrumentsOfPower and not weaponFlagState.instrumentsOfPower
 		local losingLordOfTheWilds = cache and cache.lordOfTheWilds and not weaponFlagState.lordOfTheWilds
-		if losingGiantsBlood or losingInstrumentsOfPower or losingLordOfTheWilds then -- Only validate socket when losing Keystone / Ascendancy
+		local losingArcaneArchery = cache and cache.arcaneArchery and not weaponFlagState.arcaneArchery
+		if losingGiantsBlood or losingInstrumentsOfPower or losingLordOfTheWilds or losingArcaneArchery then -- Only validate socket when losing Keystone / Ascendancy
 			build.itemsTab:ValidateWeaponSlots(weaponFlagState)
 		end
-		build.itemsTab.lastWeaponFlagState = { giantsBlood = weaponFlagState.giantsBlood, instrumentsOfPower = weaponFlagState.instrumentsOfPower, lordOfTheWilds = weaponFlagState.lordOfTheWilds }
+		build.itemsTab.lastWeaponFlagState = { giantsBlood = weaponFlagState.giantsBlood, instrumentsOfPower = weaponFlagState.instrumentsOfPower, lordOfTheWilds = weaponFlagState.lordOfTheWilds, arcaneArchery = weaponFlagState.arcaneArchery }
 	end
 
 	-- Build and merge item modifiers, and create list of radius jewels
@@ -1249,14 +1312,28 @@ function calcs.initEnv(build, mode, override, specEnv)
 			if slotName == "Gloves" and item and nodesModsList:Flag(nil, "GlovesBecomeFistsOfStone") then
 				item = itemLib.fistsOfStone(item)
 			end
+			-- Ignore a bow's incompatible wand in transient calculations and stale saved sets.
+			if item and item.type == "Wand" and slotName:match("^Weapon 2") and not weaponFlagState.arcaneArchery then
+				local mainSlotName = slotName:gsub("^Weapon 2", "Weapon 1")
+				local mainItem
+				if override.repSlotName == mainSlotName then
+					mainItem = override.repItem
+				else
+					mainItem = build.itemsTab.items[build.itemsTab.slots[mainSlotName].selItemId]
+				end
+				if mainItem and mainItem.type == "Bow" then
+					goto continue
+				end
+			end
 			-- if we are replacing the main hand weapon, we should unequip the off hand weapon if it's not allowed
 			local overrideTwoHand = override.repItem and override.repItem.base.type and not (env.data.weaponTypeInfo[override.repItem.base.type] or {}).oneHand
 			if overrideTwoHand and override.repSlotName and override.repSlotName:match("^Weapon 1") and slotName:match("^Weapon 2") then
 				local allowLordOfTheWilds = lordOfTheWilds and override.repItem.base.type == "Talisman" and item and item.base.type == "Sceptre" and item.rarity ~= "UNIQUE" and item.rarity ~= "RELIC"
 				local allowInstrumentsOfPower = instrumentsOfPower and override.repItem.base.type == "Staff" and item and item.base.type == "Focus"
 				local allowGiantsBlood = giantsBlood and item and item.type ~= "Quiver" and (override.repItem.base.type == "Two Hand Sword" or override.repItem.base.type == "Two Hand Axe" or override.repItem.base.type == "Two Hand Mace")
+				local allowArcaneArchery = weaponFlagState.arcaneArchery and override.repItem.base.type == "Bow" and item and item.base.type == "Wand"
 				local allowQuiver = (override.repItem.base.type == "Bow" and item and item.base.type == "Quiver")
-				local allowOffHand = allowLordOfTheWilds or allowInstrumentsOfPower or allowGiantsBlood or allowQuiver
+				local allowOffHand = allowLordOfTheWilds or allowInstrumentsOfPower or allowGiantsBlood or allowQuiver or allowArcaneArchery
 				if not allowOffHand then
 					goto continue
 				end
@@ -1653,6 +1730,13 @@ function calcs.initEnv(build, mode, override, specEnv)
 							env.itemModDB:ScaleAddMod(mod, scale)
 						end
 					end
+				elseif item.type == "Wand" and (nodesModsList:Sum("INC", nil, "EffectOfBonusesFromWand") + modDB:Sum("INC", nil, "EffectOfBonusesFromWand")) ~= 0 then
+					local effect = 1 + (nodesModsList:Sum("INC", nil, "EffectOfBonusesFromWand") + modDB:Sum("INC", nil, "EffectOfBonusesFromWand")) / 100
+					local combinedList = new("ModList"):ModList()
+					for _, mod in ipairs(srcList) do
+						combinedList:MergeMod(mod)
+					end
+					env.itemModDB:ScaleAddList(combinedList, scale * effect)
 				elseif item.type == "Focus" and calcLib.mod(nodesModsList, nil, "EffectOfBonusesFromFocus") ~=1 then
 					scale = calcLib.mod(nodesModsList, nil, "EffectOfBonusesFromFocus") - 1
 					local combinedList = new("ModList"):ModList()
@@ -1913,6 +1997,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 					local gemData = data.gems[data.gemForSkill[grantedEffect]]
 					grantedSkill.level = getGrantedSkillLevel(gemData, gemData.naturalMaxLevel, build.characterLevel)
 				end
+				adoptRenamedSkillGroup(build, grantedSkill, env.grantedSkills, removedSocketGroupList)
 				local normalizedSkillLevel
 				-- Check if a matching group already exists
 				local group, legacyGroup
@@ -2548,7 +2633,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 		for _, activeSkill in pairs(env.player.activeSkillList) do
 			local skillData = copyTable(activeSkill.skillData, true)
 			activeSkill.skillData = { }
-			for _, value in ipairs(env.modDB:List(activeSkill.skillCfg, "SkillData")) do
+			for _, value in ipairs(activeSkill.actor.modDB:List(activeSkill.skillCfg, "SkillData")) do
 				activeSkill.skillData[value.key] = value.value
 			end
 			for _, value in ipairs(activeSkill.skillModList:List(activeSkill.skillCfg, "SkillData")) do

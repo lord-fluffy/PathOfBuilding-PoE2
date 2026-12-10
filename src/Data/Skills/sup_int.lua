@@ -1032,7 +1032,19 @@ skills["TriggeredBoneShrapnelPlayer"] = {
 			label = "Bone Shrapnel Explosion",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_bone_shrapnel",
+			statMap = {
+				["support_bone_shrapnel_physical_damage_equal_to_%_monster_life"] = {
+					skill("corpseExplosionLifeMultiplier", nil),
+					div = 100,
+				},
+			},
 			baseFlags = {
+				hit = true,
+				area = true,
+			},
+			baseMods = {
+				skill("explodeCorpse", true),
+				skill("corpseExplosionDamageType", "Physical"),
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
@@ -4847,7 +4859,6 @@ skills["TriggeredFieryDeathPlayer"] = {
 			baseMods = {
 				skill("explodeCorpse", true),
 				skill("corpseExplosionDamageType", "Fire"),
-				mod("Damage", "MORE", -100, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited", neg = true }),
 			},
 			constantStats = {
 				{ "triggered_by_fiery_death_support_%", 100 },

@@ -269,20 +269,28 @@ local function calcAilmentEnergy(env, cachedData, metaData, config, maxAward)
 	return (shockRate * shockEnergy + igniteRate * igniteEnergy + freezeRate * freezeEnergy) / rate, rate, breakdown
 end
 
--- Only hits made by the player themselves, with the weapon set the triggered skill is used in, can trigger things
+-- Only skills used by the player themselves, with the weapon set the triggered skill is used in, can trigger things
 ---@param env Env
 ---@param skill ActiveSkill
 ---@param sourceCond (fun(skill: ActiveSkill): boolean?)?
----@param allowFakeHit boolean? Also accept skills that only inflict Ailments as though Hitting
 ---@param allowTriggered boolean? Also accept skills that are themselves triggered
-local function isHitSource(env, skill, sourceCond, allowFakeHit, allowTriggered)
+local function isUseSource(env, skill, sourceCond, allowTriggered)
 	local flags = getSkillFlags(env, skill)
 	local usedByPlayer = not (skill.skillTypes[SkillType.OtherThingUsesSkill] or skill.skillTypes[SkillType.UsedByProxy] or flags.totem or flags.trap or flags.mine)
 	local weaponSet = skill.socketGroup and skill.socketGroup.usingSkillSet
 	local inWeaponSet = not weaponSet or weaponSet == env.weaponSet
 	-- Skills whose calculation is waiting on this one can't trigger it, so triggers can't feed each other forever
 	local limited = env.limitedSkills and env.limitedSkills[cacheSkillUUID(skill, env)]
-	return canHit(skill) and (allowFakeHit or not flags.fakeHit) and (allowTriggered or not isTriggered(skill)) and usedByPlayer and inWeaponSet and not flags.disable and not limited and (not sourceCond or sourceCond(skill))
+	return (allowTriggered or not isTriggered(skill)) and usedByPlayer and inWeaponSet and not flags.disable and not limited and (not sourceCond or sourceCond(skill))
+end
+
+---@param env Env
+---@param skill ActiveSkill
+---@param sourceCond (fun(skill: ActiveSkill): boolean?)?
+---@param allowFakeHit boolean? Also accept skills that only inflict Ailments as though Hitting
+---@param allowTriggered boolean? Also accept skills that are themselves triggered
+local function isHitSource(env, skill, sourceCond, allowFakeHit, allowTriggered)
+	return canHit(skill) and (allowFakeHit or not getSkillFlags(env, skill).fakeHit) and isUseSource(env, skill, sourceCond, allowTriggered)
 end
 
 -- Source skill calculations, shared by one calculator override's passes
@@ -702,12 +710,13 @@ end
 ---@field comparer (fun(cachedData: CachedSkillData, sourceData: CachedSkillData?): any)? Picks the best source, defaults to the fastest
 ---@field sourceCond (fun(skill: ActiveSkill): boolean?)? Which of the player's hits can trigger
 ---@field triggerOnUse boolean? Triggers when the source is used, so its hit and Critical Hit chance don't matter
----@field assumingEveryHitKills boolean? On kill triggers, shown in the breakdown
+---@field onKill boolean? Triggers when an enemy dies: as often as Configuration says enemies die, never more than the source hits (PoB assumes every hit kills)
 ---@field triggerOverlapsDuration boolean? Triggered skill keeps hitting for its duration, overlapping with earlier triggers
 ---@field rateMult (fun(env: Env, actor: Actor): number?, string?)? Share of the triggers that use the selected effect
 ---@field fromSupport boolean? Only skills supported by the gem that grants the triggered skill can trigger it
 ---@field allowTriggered boolean? Skills that are themselves triggered can trigger it
 ---@field chanceFromMods boolean? Chance to trigger comes from TriggerChance modifiers, such as ones that need an Ignited enemy
+---@field sourceRate (fun(env: Env, actor: Actor, sourceData: CachedSkillData): number, string[])? Triggering events per second when they aren't the source's uses or hits, with breakdown lines
 
 -- Whether a skill is supported by a gem instance, such as the support gem that grants a triggered skill
 ---@param skill ActiveSkill
@@ -739,7 +748,14 @@ local function defaultTriggerHandler(env, actor, config)
 
 	local source, sourceData
 	for _, candidate in ipairs(env.player.activeSkillList) do
-		if candidate ~= skill and isHitSource(env, candidate, config.sourceCond, nil, config.allowTriggered) and (not config.fromSupport or isSupportedBy(candidate, skill.activeEffect.srcInstance)) then
+		local isSource
+		-- Skills that trigger on use don't need to Hit, such as Curses and Warcries
+		if config.triggerOnUse then
+			isSource = isUseSource(env, candidate, config.sourceCond, config.allowTriggered)
+		else
+			isSource = isHitSource(env, candidate, config.sourceCond, nil, config.allowTriggered)
+		end
+		if candidate ~= skill and isSource and (not config.fromSupport or isSupportedBy(candidate, skill.activeEffect.srcInstance)) then
 			source, sourceData = findTriggerSkill(env, candidate, source, sourceData, config.comparer or defaultComparer)
 		end
 	end
@@ -747,6 +763,7 @@ local function defaultTriggerHandler(env, actor, config)
 		neverTriggers(actor, s_format("No %s Triggering Skill Found", triggerName))
 		return
 	end
+	addTriggerSkillMods(skill, source)
 	skillData.triggered = true
 	skillData.triggerOverlapsDuration = config.triggerOverlapsDuration
 	local sourceName = source.activeEffect.grantedEffect.name
@@ -754,6 +771,16 @@ local function defaultTriggerHandler(env, actor, config)
 	-- Once per use, not on each of its hits
 	if config.triggerOnUse then
 		trigRate = sourceData.Speed
+	end
+	-- How often enemies die is the player's (Configuration): none do while fighting a boss, the default enemy
+	local killsPerSecond
+	if config.onKill then
+		killsPerSecond = env.modDB:Sum("BASE", nil, "Multiplier:EnemiesKilledPerSecond")
+		output.KillsPerSecondNotSet = killsPerSecond <= 0 or nil
+	end
+	local sourceRateBreakdown
+	if config.sourceRate then
+		trigRate, sourceRateBreakdown = config.sourceRate(env, actor, sourceData)
 	end
 
 	local icdr = calcLib.mod(skillModList, skillCfg, "CooldownRecovery")
@@ -827,11 +854,17 @@ local function defaultTriggerHandler(env, actor, config)
 	output.EffectiveSourceRate = trigRate
 	if breakdown then
 		breakdown.EffectiveSourceRate = {}
-		if config.assumingEveryHitKills then
-			t_insert(breakdown.EffectiveSourceRate, "Assuming every attack kills")
+		if sourceRateBreakdown then
+			for _, line in ipairs(sourceRateBreakdown) do
+				t_insert(breakdown.EffectiveSourceRate, line)
+			end
+		else
+			t_insert(breakdown.EffectiveSourceRate, s_format("%.2f ^8(%s %s)", trigRate, sourceName, source.skillTypes[SkillType.Spell] and "cast rate" or "attack rate"))
 		end
-		t_insert(breakdown.EffectiveSourceRate, s_format("%.2f ^8(%s %s)", trigRate, sourceName, source.skillTypes[SkillType.Spell] and "cast rate" or "attack rate"))
-		t_insert(breakdown.EffectiveSourceRate, s_format("= %.2f ^8(Effective source rate)", trigRate))
+		if killsPerSecond then
+			t_insert(breakdown.EffectiveSourceRate, s_format("at most %.2f ^8(enemies killed per second, from Configuration)", killsPerSecond))
+		end
+		t_insert(breakdown.EffectiveSourceRate, s_format("= %.2f ^8(Effective source rate)", m_min(trigRate, killsPerSecond or m_huge)))
 	end
 
 	if trigRate ~= 0 then
@@ -870,6 +903,14 @@ local function defaultTriggerHandler(env, actor, config)
 			if breakdown then
 				t_insert(triggerChanceBreakdown, s_format("x %.2f%% ^8(chance to trigger)", chanceToTrigger))
 			end
+		end
+
+		-- Kills are counted after the hit chance: the enemies that died were hit
+		if killsPerSecond and triggerChance > 0 then
+			local chance = chanceToTrigger or 100
+			local kills = m_min(killsPerSecond, trigRate * triggerChance / m_max(chance, 1e-9))
+			trigRate, triggerChance = kills, kills > 0 and chance or 0
+			output.EffectiveSourceRate = trigRate
 		end
 
 		if triggerChance <= 0 then
@@ -945,6 +986,50 @@ local function isProjectileAttack(skill)
 	return skill.skillTypes[SkillType.Projectile] and skill.skillTypes[SkillType.Attack]
 end
 
+-- Adapted from PoB1's Doom Blast trigger sources. Curses end when they expire, when they are
+-- replaced (e.g. Cursed Ground with limit), or when Hexblast detonates them
+---@param env Env
+---@param actor Actor
+---@param sourceData CachedSkillData
+local function doomBlastRate(env, actor, sourceData)
+	local curseName = sourceData.ActiveSkill.activeEffect.grantedEffect.name
+	local curseOutput = sourceData.Env.player.output
+	local castRate = sourceData.Speed
+	local rate, lines = castRate, { s_format("%.2f ^8(%s cast rate)", castRate, curseName) }
+	local mode = env.configInput.doomBlastSource or "expiration"
+	local curseData = sourceData.ActiveSkill.skillData
+	if curseData.curseZone then
+		-- Each Cursed Ground area ends once, when it expires or when a new area over the limit replaces it
+		-- Against one target: the areas Spell Cascade adds to either side aren't on it (PoB counts all three)
+		local areas = curseOutput.Repeats or 1
+		rate = castRate * areas
+		t_insert(lines, s_format("x %d ^8(Cursed Ground areas per cast)", areas))
+	elseif mode == "expiration" then
+		local expirationRate = 1 / curseOutput.Duration
+		if expirationRate < castRate then
+			rate, lines = expirationRate, { s_format("1 / %.2f ^8(%s duration)", curseOutput.Duration, curseName) }
+		end
+	elseif mode == "replacement" then
+		-- Only other curses replace it, so it is cast once per rotation of curse limit + 1 curses
+		local rotation = (curseOutput.EnemyCurseLimit or 1) + 1
+		rate = castRate / rotation
+		t_insert(lines, s_format("/ %d ^8(rotating curse limit + 1 curses)", rotation))
+	elseif mode == "hexblast" then
+		local hexblast, hexblastData
+		for _, skill in ipairs(env.player.activeSkillList) do
+			if skill.activeEffect.grantedEffect.id == "HexblastPlayer" and isUseSource(env, skill) then
+				hexblast, hexblastData = findTriggerSkill(env, skill, hexblast, hexblastData, defaultComparer)
+			end
+		end
+		if hexblastData then
+			-- Unlike in PoE1, Hexblast can only detonate Curses that are at least half expired
+			local wait = m_max(1 / hexblastData.Speed, (curseOutput.CurseDelay or 0) + curseOutput.Duration / 2)
+			rate = 1 / (1 / castRate + wait)
+			lines = { s_format("1 / (%.2f + %.2f) ^8(%s cast time, then Hexblast once the curse is half expired)", 1 / castRate, wait, curseName) }
+		end
+	end
+	return rate, lines
+end
 local elementalExpressionAttributes = {
 	["Fiery Explosion"] = "Str",
 	["Icy Wave"] = "Int",
@@ -977,12 +1062,25 @@ local configTable = {
 	["HollowResonancePlayer"] = { comparer = critComparer, allowTriggered = true },
 	-- Assumes the Buff is active
 	["RainOfBladesTriggeredPlayer"] = { sourceCond = isProjectileAttack, allowTriggered = true },
-	-- TODO: Item granted triggers whose skill shares its name with another skill. "Grants Skill" lines resolve by name,
-	-- so the item needs to pick the right skill before these can be configured:
-	-- Choir of the Storm's Lightning Bolt (UniqueBreachLightningBoltPlayer) also replaces Voltaic Staff's LightningBoltPlayer.
-	-- Dusk Vigil's Ember Fusillade is UniqueDuskVigilTriggeredBlazingClusterPlayer, which isn't exported yet. Would trigger on Spell casts
+	-- Unique items
+	["UniqueBreachLightningBoltPlayer"] = { comparer = critComparer, allowTriggered = true },
+	["UniqueDuskVigilTriggeredBlazingClusterPlayer"] = { sourceCond = isSpell, triggerOnUse = true, allowTriggered = true },
+	["UniqueEarthboundTriggeredSparkPlayer"] = { onKill = true, chanceFromMods = true, allowTriggered = true },
 	-- Support gems
 	["TriggeredManaFlarePlayer"] = { fromSupport = true, comparer = critComparer },
+	-- Impending Doom. Curses you cast yourself trigger it when they end. In 1.0 it's when the Cursed enemy is killed: undo
+	-- this then (doomBlastRate and its box), for triggerOnUse + onKill, and add "Doom Blast" to Configuration's enemiesKilledPerSecond
+	["DoomBlastPlayer"] = { fromSupport = true, triggerOnUse = true, sourceRate = doomBlastRate },
+	-- On each enemy Cursed or in the Warcry's area, assuming a single enemy
+	["TriggeredDecayingHexPlayer"] = { fromSupport = true, triggerOnUse = true, allowTriggered = true },
+	["TriggeredCorruptingCryPlayer"] = { fromSupport = true, triggerOnUse = true, allowTriggered = true },
+	["TriggeredCorruptingCryTwoPlayer"] = { fromSupport = true, triggerOnUse = true, allowTriggered = true },
+	["TriggeredCorruptingCryThreePlayer"] = { fromSupport = true, triggerOnUse = true, allowTriggered = true },
+	-- On killing an Ignited, Frozen, Pinned or Electrocuted enemy
+	["TriggeredFieryDeathPlayer"] = { fromSupport = true, onKill = true, chanceFromMods = true, allowTriggered = true },
+	["TriggeredLightningDetonateDeadPlayer"] = { fromSupport = true, onKill = true, chanceFromMods = true, allowTriggered = true },
+	["TriggeredSupportFrozenSpiteIceFragmentPlayer"] = { fromSupport = true, onKill = true, chanceFromMods = true, allowTriggered = true },
+	["TriggeredBoneShrapnelPlayer"] = { fromSupport = true, onKill = true, chanceFromMods = true, allowTriggered = true },
 	-- Melee Strike Skills you use yourself
 	["TriggeredVolcanicEruptionPlayer"] = { fromSupport = true, chanceFromMods = true },
 	["TriggeredFanTheFlamesPlayer"] = { fromSupport = true, chanceFromMods = true, allowTriggered = true },

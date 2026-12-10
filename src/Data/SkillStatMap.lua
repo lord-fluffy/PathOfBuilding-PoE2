@@ -322,6 +322,10 @@ return function(mod, flag, skill)
 	skill("triggerOnCrit", true),
 	skill("chanceToTriggerOnCrit", nil),
 },
+["triggered_on_critical_strike_%"] = {
+	skill("triggerOnCrit", true),
+	skill("chanceToTriggerOnCrit", nil),
+},
 ["triggered_by_mana_flare_support_%"] = {
 	skill("triggerOnCrit", true),
 	skill("chanceToTriggerOnCrit", nil),
@@ -331,6 +335,21 @@ return function(mod, flag, skill)
 },
 ["triggered_by_support_fan_the_flames_%"] = {
 	mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }),
+},
+["chance_to_trigger_fiery_death_on_ignited_enemy_death_%"] = {
+	mod("TriggeredSkillMod", "LIST", { mod = mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }) }),
+},
+["triggered_by_frozen_spite_support_%"] = {
+	mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" }),
+},
+["triggered_by_support_electrocute_lineage_%"] = {
+	mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Electrocuted" }),
+},
+["triggered_by_bone_shrapnel_support_%"] = {
+	mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Pinned" }),
+},
+["triggered_on_killing_shocked_enemy_%_with_enemy_location_as_origin"] = {
+	mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Shocked" }),
 },
 ["cast_spell_on_linked_melee_kill"] = {
 	skill("triggeredByMeleeKill", true, { type = "SkillType", skillType = SkillType.Triggerable }, { type = "SkillType", skillType = SkillType.Spell }, { type = "Condition", var = "KilledRecently" }),
@@ -603,12 +622,6 @@ return function(mod, flag, skill)
 ["base_energy_shield_leech_from_spell_damage_permyriad"] = {
 	mod("DamageEnergyShieldLeech", "BASE", nil, ModFlag.Spell),
 	div = 100,
-},
-["maximum_life_leech_amount_per_leech_+%"] = {
-	mod("MaxLifeLeechRate", "INC", nil)
-},
-["maximum_energy_shield_leech_amount_per_leech_+%"] = {
-	mod("MaxEnergyShieldLeechRate", "INC", nil)
 },
 ["mana_gain_per_target"] = {
 	mod("ManaOnHit", "BASE", nil)
@@ -2874,6 +2887,16 @@ return function(mod, flag, skill)
 -- Hex
 ["curse_maximum_doom"] = {
 	mod("MaxDoom", "BASE", nil),
+},
+["curse_apply_as_curse_zone"] = {
+	skill("curseZone", true),
+},
+["support_spell_cascade_number_of_cascades_per_side"] = {
+	skill("spellCascadesPerSide", nil),
+},
+["trigger_vicious_hex_explosion_when_curse_ends"] = {
+	-- Cursed Ground supports add Limit. Their areas always trigger Doom Blast when they end, so the config doesn't apply
+	skill("doomBlastSourceSelectable", true, { type = "SkillType", skillType = SkillType.Limit, neg = true }),
 },
 ["triggered_vicious_hex_explosion"] = {
 	skill("triggeredWhenHexEnds", nil, { type = "SkillType", skillType = SkillType.Triggerable }, { type = "SkillType", skillType = SkillType.Spell }),
