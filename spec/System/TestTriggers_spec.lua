@@ -1067,6 +1067,24 @@ describe("TestTriggers", function()
 			assert.is_true(output.TotalDPS > 0)
 		end)
 
+		it("a build saved while the skill had another id keeps its group and supports", function()
+			equipUnique("staff", "Dusk Vigil")
+			local index = groupIndex("Ember Fusillade")
+			local group = build.skillsTab.socketGroupList[index]
+			build.skillsTab:PasteSocketGroup("Spark 20/0  1\nChain I 1/0  1")
+			runCallback("OnFrame")
+			table.insert(group.gemList, table.remove(build.skillsTab.socketGroupList[groupIndex("Spark")].gemList, 2))
+			-- as saved before the item resolved to its own version
+			group.gemList[1].skillId, group.gemList[1].gemId = "EmberFusilladePlayer", nil
+			local count = #build.skillsTab.socketGroupList
+			build.buildFlag = true
+			runCallback("OnFrame")
+			assert.are.equals(count, #build.skillsTab.socketGroupList)
+			assert.are.equals(group, build.skillsTab.socketGroupList[index])
+			assert.are.equals("UniqueDuskVigilTriggeredBlazingClusterPlayer", group.gemList[1].skillId)
+			assert.are.equals("Chain I", group.gemList[2].nameSpec)
+		end)
+
 		it("Dusk Vigil triggers Ember Fusillade on every Spell cast", function()
 			equipUnique("staff", "Dusk Vigil")
 			selectSkill(groupIndex("Ember Fusillade"), 1)
@@ -1228,9 +1246,9 @@ describe("TestTriggers", function()
 			end
 			assert.are.equals("Doom Blast's Trigger: Despair", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
 			assert.is_falsy(build.configTab.varControls.doomBlastSource.shown())
-			-- Spell Cascade adds an area to either side, and each new area replaces one over the limit
+			-- Each new area replaces one over the limit. Spell Cascade's are to either side, not on the target
 			local output = build.calcsTab.mainOutput
-			assertNear(math.min(output.TriggerRateCap, triggerSourceData().Speed * 3), output.SkillTriggerRate)
+			assertNear(math.min(output.TriggerRateCap, triggerSourceData().Speed), output.SkillTriggerRate)
 			assert.is_true(output.TotalDPS > 0)
 		end)
 

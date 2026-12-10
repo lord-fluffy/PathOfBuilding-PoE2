@@ -814,6 +814,70 @@ local function getGrantedSkillGroupKey(source, slot, skillId)
 	return (source or "") .. "\0" .. (slot or "") .. "\0" .. (skillId or "")
 end
 
+-- Skills by name: several can share one (a gem's skill, and a unique's own triggered version of it)
+local skillIdsByName
+local function getSkillIdsNamed(name)
+	if not skillIdsByName then
+		skillIdsByName = { }
+		for id, skill in pairs(data.skills) do
+			if skill.name then
+				skillIdsByName[skill.name] = skillIdsByName[skill.name] or { }
+				t_insert(skillIdsByName[skill.name], id)
+			end
+		end
+		for _, ids in pairs(skillIdsByName) do
+			table.sort(ids)
+		end
+	end
+	return skillIdsByName[name] or { }
+end
+
+-- A build saved while an item's "Grants Skill" line still resolved to another skill of the same name (Corpsewade's
+-- Decompose was the gem's, Earthbound's Lightning Bolt was Choir of the Storm's) keeps its group, with the supports the
+-- player socketed: the group takes the new id. Matched by id alone, it was dropped for a new group with no supports.
+local function adoptRenamedSkillGroup(build, grantedSkill, grantedSkills, removedSocketGroupList)
+	local granted = data.skills[grantedSkill.skillId]
+	if not (grantedSkill.sourceItem and granted and granted.name) then
+		return
+	end
+	local claimed = { }
+	for _, other in ipairs(grantedSkills) do
+		if other.source == grantedSkill.source and other.slotName == grantedSkill.slotName then
+			claimed[other.skillId] = true
+		end
+	end
+	local renamed
+	for _, socketGroup in ipairs(build.skillsTab.socketGroupList) do
+		local gemInstance = socketGroup.gemList[1]
+		if gemInstance and socketGroup.source == grantedSkill.source and socketGroup.slot == grantedSkill.slotName then
+			if gemInstance.skillId == grantedSkill.skillId then
+				return
+			end
+			local saved = data.skills[gemInstance.skillId]
+			if not renamed and saved and saved.name == granted.name and not claimed[gemInstance.skillId] then
+				renamed = gemInstance
+			end
+		end
+	end
+	if renamed then
+		renamed.skillId = grantedSkill.skillId
+		renamed.gemId = nil
+		return
+	end
+	-- The same for a group kept for when the item is equipped again
+	local key = getGrantedSkillGroupKey(grantedSkill.source, grantedSkill.slotName, grantedSkill.skillId)
+	if next(removedSocketGroupList) and not removedSocketGroupList[key] then
+		for _, id in ipairs(getSkillIdsNamed(granted.name)) do
+			local savedKey = getGrantedSkillGroupKey(grantedSkill.source, grantedSkill.slotName, id)
+			if not claimed[id] and removedSocketGroupList[savedKey] then
+				removedSocketGroupList[key] = removedSocketGroupList[savedKey]
+				removedSocketGroupList[savedKey] = nil
+				return
+			end
+		end
+	end
+end
+
 local grantedSkillGroupStateFields = { "label", "enabled", "includeInFullDPS", "groupCount", "set1", "set2", "mainActiveSkill", "mainActiveSkillCalcs" }
 local function cacheGrantedSkillGroupState(build, group)
 	local sourceSlot = (group.sourceItem or group.source == "Default Attack") and group.slot and build.itemsTab.slots[group.slot]
@@ -1933,6 +1997,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 					local gemData = data.gems[data.gemForSkill[grantedEffect]]
 					grantedSkill.level = getGrantedSkillLevel(gemData, gemData.naturalMaxLevel, build.characterLevel)
 				end
+				adoptRenamedSkillGroup(build, grantedSkill, env.grantedSkills, removedSocketGroupList)
 				local normalizedSkillLevel
 				-- Check if a matching group already exists
 				local group, legacyGroup

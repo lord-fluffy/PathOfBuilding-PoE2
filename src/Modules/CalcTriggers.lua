@@ -1000,7 +1000,8 @@ local function doomBlastRate(env, actor, sourceData)
 	local curseData = sourceData.ActiveSkill.skillData
 	if curseData.curseZone then
 		-- Each Cursed Ground area ends once, when it expires or when a new area over the limit replaces it
-		local areas = (1 + 2 * (curseData.spellCascadesPerSide or 0)) * (curseOutput.Repeats or 1)
+		-- Against one target: the areas Spell Cascade adds to either side aren't on it (PoB counts all three)
+		local areas = curseOutput.Repeats or 1
 		rate = castRate * areas
 		t_insert(lines, s_format("x %d ^8(Cursed Ground areas per cast)", areas))
 	elseif mode == "expiration" then
