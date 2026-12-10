@@ -405,6 +405,7 @@ local metaGemConfigs = {
 			-- How often you Dodge Roll is the player's (Configuration), never faster than rolling without a pause. PoB
 			-- assumes rolling continuously, which nobody does while fighting.
 			local rollsPerSecond = m_min(env.modDB:Sum("BASE", nil, "Multiplier:DodgeRollsPerSecond"), 1 / rollTime)
+			actor.output.DodgeRollsNotSet = rollsPerSecond <= 0 or nil
 			local breakdown
 			if actor.breakdown then
 				breakdown = {
