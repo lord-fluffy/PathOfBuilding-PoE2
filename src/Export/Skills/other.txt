@@ -687,8 +687,8 @@ statMap = {
 		mod("WardDegen", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "Condition", var = "OnLeyline" }),
 		div = 60,
 	},
-	["skill_leylines_spell_damage_+%_final"] = {
-		mod("Damage", "MORE", nil, ModFlag.Spell, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "Condition", var = "OnLeyline" }),
+	["skill_leylines_damage_+%_final"] = {
+		mod("Damage", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "Condition", var = "OnLeyline" }),
 	},
 },
 #mods
@@ -918,8 +918,8 @@ statMap = {
 		flag("FireCanFreeze", { type = "GlobalEffect", effectType = "Buff" }), flag("FireCanShock", { type = "GlobalEffect", effectType = "Buff" }),
 		flag("LightningCanFreeze", { type = "GlobalEffect", effectType = "Buff" }), flag("LightningCanIgnite", { type = "GlobalEffect", effectType = "Buff" }),
 	},
-	["elemental_power_buff_duration_per_power_charge_ms"] = {
-		mod("Duration", "BASE", nil, 0, 0, { type = "Multiplier", var = "RemovablePowerCharge", scalar = "ConsumedPowerChargeEffect" }),
+	["elemental_power_buff_base_duration_ms"] = {
+		mod("Duration", "BASE", nil, 0, 0),
 		div = 1000,
 	},
 	["quality_stat_elemental_power_elemental_damage_+%_final_per_power_charge_is_gem"] = {
@@ -1438,10 +1438,10 @@ statMap = {
 #skill SupportUhtredsRitePlayer
 #set SupportUhtredsRitePlayer
 statMap = {
-	["support_uhtreds_chalice_damage_+%_final_during_life_flask"] = {
+	["support_uhtreds_chalice_damage_+%_final_if_used_life_flask_in_past_8_seconds"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "UsingLifeFlask" }),
 	},
-	["base_mana_cost_efficiency_+%_during_mana_flask"] = {
+	["base_mana_cost_efficiency_+%_if_used_mana_flask_in_past_8_seconds"] = {
 		mod("ManaCostEfficiency", "INC", nil, 0, 0, { type = "Condition", var = "UsingManaFlask" }),
 	},
 },
@@ -1768,6 +1768,7 @@ skills["ThornsPlayer"] = {
 #mods
 #skillEnd
 
+#from tree
 #skill AscendancyConductiveRunesPlayer
 #set AscendancyConductiveRunesPlayer
 #flags attack area duration
@@ -1777,24 +1778,28 @@ skills["ThornsPlayer"] = {
 #mods
 #skillEnd
 
+#from tree
 #skill AscendancyFragmentsOfThePastFragmentPlayer
 #set AscendancyFragmentsOfThePastFragmentPlayer
 #flags attack projectile area
 #mods
 #skillEnd
 
+#from tree
 #skill AscendancyFragmentsOfThePastPlayer
 #set AscendancyFragmentsOfThePastPlayer
 #flags attack projectile duration
 #mods
 #skillEnd
 
+#from tree
 #skill AscendancyLeylinesPlayer
 #set AscendancyLeylinesPlayer
 #flags area
 #mods
 #skillEnd
 
+#from tree
 #skill AscendancyMetaRemnantsOfKalguurPlayer
 #set AscendancyMetaRemnantsOfKalguurPlayer
 #flags
@@ -1921,12 +1926,14 @@ skills["ThornsPlayer"] = {
 #mods
 #skillEnd
 
+#from item
 #skill ByrnabasTornadoColdPlayer
 #set ByrnabasTornadoColdPlayer
 #flags spell area duration
 #mods
 #skillEnd
 
+#from item
 #skill ByrnabasTornadoLightningPlayer
 #set ByrnabasTornadoLightningPlayer
 #flags spell area duration
@@ -2256,6 +2263,7 @@ statMap = {
 #mods
 #skillEnd
 
+#from item
 #skill ParryDaggerPlayer
 #set ParryDaggerPlayer
 #flags attack melee area duration
@@ -2272,6 +2280,7 @@ statMap = {
 #mods
 #skillEnd
 
+#from item
 #skill ParrySwordPlayer
 #set ParrySwordPlayer
 #flags attack melee area duration
@@ -2288,6 +2297,7 @@ statMap = {
 #mods
 #skillEnd
 
+#from item
 #skill ParrySwordTwoHandPlayer
 #set ParrySwordTwoHandPlayer
 #flags attack melee area duration
@@ -2586,6 +2596,7 @@ statMap = {
 #mods
 #skillEnd
 
+#from item
 #skill TriggeredAcceleratedGrowthOnDrenchPlayer
 #set TriggeredAcceleratedGrowthOnDrenchPlayer
 #flags spell area
@@ -2604,6 +2615,7 @@ statMap = {
 #mods
 #skillEnd
 
+#from item
 #skill TriggeredBloodNovaFromLifeFlaskPlayer
 #set TriggeredBloodNovaFromLifeFlaskPlayer
 #flags attack area duration
@@ -2613,6 +2625,7 @@ statMap = {
 #mods
 #skillEnd
 
+#from item
 #skill TriggeredBoneShrapnelOnPinPlayer
 #set TriggeredBoneShrapnelOnPinPlayer
 #flags spell area
@@ -2624,6 +2637,7 @@ statMap = {
 #mods
 #skillEnd
 
+#from item
 #skill TriggeredBuriedBladeFromFrenzyChargePlayer
 #set TriggeredBuriedBladeFromFrenzyChargePlayer
 #flags attack melee area duration
@@ -2636,12 +2650,14 @@ statMap = {
 #mods
 #skillEnd
 
+#from item
 #skill TriggeredCraterFromEnduranceChargePlayer
 #set TriggeredCraterFromEnduranceChargePlayer
 #flags attack melee area duration
 #mods
 #skillEnd
 
+#from item
 #skill TriggeredElementalDischargeOnConsumeIgnitePlayer
 #set TriggeredElementalDischargeOnConsumeIgnitePlayer
 #flags spell area
@@ -2654,6 +2670,7 @@ statMap = {
 #mods
 #skillEnd
 
+#from item
 #skill TriggeredFleshChunksOnKillPlayer
 #set TriggeredFleshChunksOnKillPlayer
 #flags attack projectile area
@@ -2666,18 +2683,21 @@ statMap = {
 #mods
 #skillEnd
 
+#from item
 #skill TriggeredIceFragmentsOnHitPlayer
 #set TriggeredIceFragmentsOnHitPlayer
 #flags attack projectile area
 #mods
 #skillEnd
 
+#from item
 #skill TriggeredImpalingBladeOnStunPlayer
 #set TriggeredImpalingBladeOnStunPlayer
 #flags attack melee area
 #mods
 #skillEnd
 
+#from item
 #skill TriggeredMoonbeamFromPowerChargePlayer
 #set TriggeredMoonbeamFromPowerChargePlayer
 #flags attack area
@@ -2696,6 +2716,7 @@ statMap = {
 #mods
 #skillEnd
 
+#from item
 #skill TriggeredSkitteringStoneOnSlamPlayer
 #set TriggeredSkitteringStoneOnSlamPlayer
 #flags duration
@@ -2708,12 +2729,14 @@ statMap = {
 #mods
 #skillEnd
 
+#from item
 #skill TriggeredToxicPustuleOnPoisonPlayer
 #set TriggeredToxicPustuleOnPoisonPlayer
 #flags attack area duration
 #mods
 #skillEnd
 
+#from item
 #skill UniqueRendingDashPlayer
 #set UniqueRendingDashPlayer
 #flags attack melee area

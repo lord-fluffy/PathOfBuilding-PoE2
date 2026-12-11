@@ -471,8 +471,8 @@ statMap = {
 #skill SupportCrescendoPlayerTwo
 #set SupportCrescendoPlayerTwo
 statMap = {
-	["support_crescendo_non_final_strike_attack_speed_+%_final"] = {
-		mod("Speed", "MORE", nil, ModFlag.Attack, 0, { type = "Condition", var = "FinalStrike", neg = true})
+	["support_crescendo_non_final_strike_attack_speed_+%"] = {
+		mod("Speed", "INC", nil, ModFlag.Attack, 0, { type = "Condition", var = "FinalStrike", neg = true})
 	},
 },
 #mods
@@ -1303,7 +1303,7 @@ statMap = {
 #skill SupportMusterPlayer
 #set SupportMusterPlayer
 statMap = {
-	["support_varied_troops_damage_+%_final_per_different_persistent_ominion"] = {
+	["support_undead_minion_damage_+%_final_per_different_persistent_undead_minion"] = {
 		mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", actor = "parent", var = "PersistentMinionTypes" }) }),
 	},
 },
@@ -1377,9 +1377,9 @@ statMap = {
 #skill SupportPracticalMagicPlayer
 #set SupportPracticalMagicPlayer
 statMap = {
-	["support_stunning_magic_grant_spell_damage_+%_buff_on_heavy_stunning"] = {
+	["support_stunning_magic_grant_spell_damage_+%_final_buff_on_heavy_stunning"] = {
 		-- "Gain X% increased Spell damage for 8 seconds on Heavy Stunning an enemy": whether it is up is Configuration
-		mod("Damage", "INC", nil, ModFlag.Spell, 0, { type = "Condition", var = "PracticalMagic" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Practical Magic I" }),
+		mod("Damage", "MORE", nil, ModFlag.Spell, 0, { type = "Condition", var = "PracticalMagic" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Practical Magic I" }),
 	},
 },
 #mods
@@ -1388,9 +1388,9 @@ statMap = {
 #skill SupportPracticalMagicPlayerTwo
 #set SupportPracticalMagicPlayerTwo
 statMap = {
-	["support_stunning_magic_grant_spell_damage_+%_buff_on_heavy_stunning"] = {
+	["support_stunning_magic_grant_spell_damage_+%_final_buff_on_heavy_stunning"] = {
 		-- "Gain X% increased Spell damage for 8 seconds on Heavy Stunning an enemy": whether it is up is Configuration
-		mod("Damage", "INC", nil, ModFlag.Spell, 0, { type = "Condition", var = "PracticalMagic" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Practical Magic II" }),
+		mod("Damage", "MORE", nil, ModFlag.Spell, 0, { type = "Condition", var = "PracticalMagic" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Practical Magic II" }),
 	},
 },
 #mods
@@ -1436,7 +1436,7 @@ statMap = {
 #skill SupportTempestuousTempoPlayer
 #set SupportTempestuousTempoPlayer
 statMap = {
-	["support_elemental_damage_+%_final_per_different_elemental_skill_used_recently"] = {
+	["support_elemental_damage_+%_final_per_different_elemental_skill_used_in_the_past_8_seconds"] = {
 		mod("ElementalDamage", "MORE", nil, 0, 0, { type = "Multiplier", var = "DifferentElementalSkillUsedRecently" }),
 	},
 },
@@ -1576,10 +1576,10 @@ statMap = {
 #skill SupportThrillOfTheKillPlayer
 #set SupportThrillOfTheKillPlayer
 statMap = {
-	["support_thrill_of_the_kill_buff_grant_%_added_lightning_attack_damage"] = {
+	["support_thrill_of_the_kill_buff_grant_%_added_lightning_damage"] = {
 		-- Culling a Shocked enemy grants the buff: "Attacks Gain X% of Damage as Lightning Damage" for its duration.
 		-- Whether it is up is the player's (Configuration)
-		mod("DamageGainAsLightning", "BASE", nil, ModFlag.Attack, 0, { type = "Condition", var = "ThrillOfTheKill" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Thrill of the Kill" }),
+		mod("DamageGainAsLightning", "BASE", nil, 0, 0, { type = "Condition", var = "ThrillOfTheKill" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Thrill of the Kill" }),
 	},
 },
 #mods
@@ -1588,10 +1588,10 @@ statMap = {
 #skill SupportThrillOfTheKillPlayerTwo
 #set SupportThrillOfTheKillPlayerTwo
 statMap = {
-	["support_thrill_of_the_kill_buff_grant_%_added_lightning_attack_damage"] = {
+	["support_thrill_of_the_kill_buff_grant_%_added_lightning_damage"] = {
 		-- Culling a Shocked enemy grants the buff: "Attacks Gain X% of Damage as Lightning Damage" for its duration.
 		-- Whether it is up is the player's (Configuration)
-		mod("DamageGainAsLightning", "BASE", nil, ModFlag.Attack, 0, { type = "Condition", var = "ThrillOfTheKill" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Thrill of the Kill II" }),
+		mod("DamageGainAsLightning", "BASE", nil, 0, 0, { type = "Condition", var = "ThrillOfTheKill" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Thrill of the Kill II" }),
 	},
 	["support_thrill_of_the_kill_buff_shock_chance_+%"] = {
 		mod("EnemyShockChance", "INC", nil, 0, 0, { type = "Condition", var = "ThrillOfTheKill" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Thrill of the Kill II" }),

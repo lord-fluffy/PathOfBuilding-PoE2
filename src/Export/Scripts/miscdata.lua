@@ -196,6 +196,9 @@ local characterMeleeSkills = { }
 for row in dat("CharacterMeleeSkills"):Rows() do
 	local mainHand = row.MainHandItem.ItemClass.Id
 	local offHand = row.OffHandItem.ItemClass.Id
+	if offHand == "Any" then -- 1.0's name for no particular off hand
+		offHand = "Unarmed"
+	end
 	local skillGems = { }
 	for _, skillGem in ipairs(row.SkillGem) do
 		skillGems[#skillGems + 1] = skillGem.BaseItemType.Id

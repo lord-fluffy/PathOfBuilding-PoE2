@@ -2603,6 +2603,19 @@ function calcs.offence(env, actor, activeSkill)
 		skillModList:NewMod("PhysicalMax", "BASE", m_floor(output.ManaCost * multiplier), "Sacrificial Zeal", ModFlag.Spell)
 	end
 
+	if activeSkill.skillTypes[SkillType.TriggeredByTrap] and not skillData.hitTimeOverride then
+		-- 1.0's Traps are two skills: the throw, with a cooldown, and what the Trap does when it's Triggered, which has none
+		-- and took the weapon's attack rate (Fire Trap: 1.5 a second for a 6 second cooldown). A Trap goes off once a throw.
+		for _, skill in ipairs(activeSkill.actor.activeSkillList or {}) do
+			if skill.skillTypes[SkillType.ThrowsTrap] and skill.activeEffect.srcInstance == activeSkill.activeEffect.srcInstance and skill.skillModList then
+				local cooldown = calcSkillCooldown(skill.skillModList, skill.skillCfg, skill.skillData)
+				if cooldown and cooldown > 0 then
+					skillData.hitTimeOverride = cooldown
+				end
+				break
+			end
+		end
+	end
 	runSkillFunc("preDamageFunc")
 
 	-- Handle corpse and enemy explosions
@@ -3193,6 +3206,9 @@ function calcs.offence(env, actor, activeSkill)
 				output.Speed = 1 / output.WarcryCastTime
 			else
 				output.Speed = 1 / (baseTime / round((1 + inc/100) * more, 2) + skillModList:Sum("BASE", cfg, "TotalAttackTime") + skillModList:Sum("BASE", cfg, "TotalCastTime"))
+				if skillData.minimumUseTime then -- 1.0: "Minimum Use Time is 1 second" (Leap Slam), where it was added attack time
+					output.Speed = m_min(output.Speed, 1 / skillData.minimumUseTime)
+				end
 
 			end
 			output.CastRate = output.Speed

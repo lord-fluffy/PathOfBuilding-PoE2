@@ -5,6 +5,20 @@
 
 -- spell-checker: disable
 return {
+	["Any"] = {
+		["Buckler"] = {
+			"Metadata/Items/Gem/SkillGemParry",
+		},
+		["CrestShield"] = {
+			"Metadata/Items/Gem/SkillGemShieldBlock",
+		},
+		["Targe"] = {
+			"Metadata/Items/Gem/SkillGemParry",
+		},
+		["TowerShield"] = {
+			"Metadata/Items/Gem/SkillGemShieldBlock",
+		},
+	},
 	["Bow"] = {
 		["Unarmed"] = {
 			"Metadata/Items/Gem/SkillGemPlayerDefaultBow",
@@ -61,19 +75,16 @@ return {
 	["One Hand Sword"] = {
 		["One Hand Sword"] = {
 			"Metadata/Items/Gem/SkillGemPlayerDefaultSwordSword",
+			"Metadata/Items/Gem/SkillGemParrySword",
 		},
 		["Two Hand Sword"] = {
 			"Metadata/Items/Gem/SkillGemPlayerDefaultSwordSword",
 		},
 		["Unarmed"] = {
-			"Metadata/Items/Gem/SkillGemPlayerDefault1HSword",
+			"Metadata/Items/Gem/SkillGemPlayerDefaultSwordShield",
 		},
 	},
 	["Spear"] = {
-		["Buckler"] = {
-			"Metadata/Items/Gem/SkillGemPlayerDefaultSpearOffHand",
-			"Metadata/Items/Gem/SkillGemPlayerDefaultSpearThrow",
-		},
 		["Unarmed"] = {
 			"Metadata/Items/Gem/SkillGemPlayerDefaultSpear",
 			"Metadata/Items/Gem/SkillGemPlayerDefaultSpearThrow",
@@ -82,6 +93,11 @@ return {
 	["Talisman"] = {
 		["Unarmed"] = {
 			"Metadata/Items/Gem/SkillGemPlayerDefaultUnarmed",
+		},
+	},
+	["TrapTool"] = {
+		["Unarmed"] = {
+			"Metadata/Items/Gems/SkillGemShrapnelTrap",
 		},
 	},
 	["Two Hand Axe"] = {
@@ -109,6 +125,7 @@ return {
 	["Two Hand Sword"] = {
 		["One Hand Sword"] = {
 			"Metadata/Items/Gem/SkillGemPlayerDefaultSwordSword",
+			"Metadata/Items/Gem/SkillGemParrySword",
 		},
 		["Two Hand Sword"] = {
 			"Metadata/Items/Gem/SkillGemPlayerDefaultSwordSword",

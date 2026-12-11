@@ -9,6 +9,11 @@ local fullNameGems = {
 	["Metadata/Items/Gems/SupportGemBarrage"] = true,
 }
 
+-- 1.0: "Mana Flare (<<support_context_spell>>)", the same skill for Spells and for Attacks
+local function plainName(name)
+	return (name:gsub("%s*%(<<[^>]*>>%)", ""))
+end
+
 local function mapAST(ast)
 	return "SkillType."..(skillTypeMap[ast._rowIndex] or ("Unknown"..ast._rowIndex))
 end
@@ -186,14 +191,14 @@ directiveTable.skill = function(state, args, out)
 			end
 			gemLevels = 1
 		else
-			skill.displayName = secondaryEffect and granted.ActiveSkill.DisplayName or trueGemNames[gemEffect.Id] or granted.ActiveSkill.DisplayName
+			skill.displayName = secondaryEffect and plainName(granted.ActiveSkill.DisplayName) or trueGemNames[gemEffect.Id] or plainName(granted.ActiveSkill.DisplayName)
 			out:write('\tname = "', sanitiseText(skill.displayName), '",\n')
 			-- Hybrid gems (e.g. Vaal gems) use the display name of the active skill e.g. Vaal Summon Skeletons of Sorcery
-			out:write('\tbaseTypeName = "', granted.ActiveSkill.DisplayName, '",\n')
+			out:write('\tbaseTypeName = "', plainName(granted.ActiveSkill.DisplayName), '",\n')
 		end
 	else
 		if displayName == args and not granted.IsSupport then
-			displayName = gemEffect and trueGemNames[gemEffect.Id] or granted.ActiveSkill.DisplayName
+			displayName = gemEffect and trueGemNames[gemEffect.Id] or plainName(granted.ActiveSkill.DisplayName)
 		end
 		skill.displayName = sanitiseText(displayName)
 		out:write('\tname = "', displayName, '",\n')
@@ -314,11 +319,11 @@ directiveTable.skill = function(state, args, out)
 		if qualityStats and qualityStats.GrantedStats then
 			for i, stat in ipairs(qualityStats.GrantedStats) do
 				table.insert(skill.qualityStats, { stat.Id, qualityStats.StatValues[i] / 1000, qualityStats.StatSetIndex })
-				--ConPrintf("[%d] %s %s", i, granted.ActiveSkill.DisplayName, stat.Id)
+				--ConPrintf("[%d] %s %s", i, plainName(granted.ActiveSkill.DisplayName), stat.Id)
 			end
 			for i, stat in ipairs(qualityStats.AltStats) do
 				table.insert(skill.altQualityStats, { stat.Id, qualityStats.AltStatValues[i] / 1000, qualityStats.AltStatSetIndex })
-				--ConPrintf("[%d] %s %s", i, granted.ActiveSkill.DisplayName, stat.Id)
+				--ConPrintf("[%d] %s %s", i, plainName(granted.ActiveSkill.DisplayName), stat.Id)
 			end
 		end
 	end
@@ -923,7 +928,7 @@ for skillGem in dat("SkillGems"):Rows() do
 			out:write('\t\tname = "', sanitiseText(fullNameGems[skillGem.BaseItemType.Id] and skillGem.BaseItemType.Name or trueGemNames[gemEffect.Id] or skillGem.BaseItemType.Name:gsub(" Support","")), '",\n')
 			-- Hybrid gems (e.g. Vaal gems) use the display name of the active skill e.g. Vaal Summon Skeletons of Sorcery
 			if not skillGem.IsSupport then
-				out:write('\t\tbaseTypeName = "', gemEffect.GrantedEffect.ActiveSkill.DisplayName, '",\n')
+				out:write('\t\tbaseTypeName = "', plainName(gemEffect.GrantedEffect.ActiveSkill.DisplayName), '",\n')
 			end
 			out:write('\t\tgameId = "', skillGem.BaseItemType.Id, '",\n')
 			out:write('\t\tvariantId = "', gemEffect.Id, '",\n')

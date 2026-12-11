@@ -806,7 +806,7 @@ local function doActorMisc(env, actor)
 			end
 		end
 		if enemyDB:Flag(nil, "Condition:ArmourFullyBroken") then
-			-- Sundered Armour (Sunder): "increases the Physical damage they take from Hits by an additional 20%. This
+			-- Sundered Armour (Sunder): "increases the Physical damage they take from Hits by an additional 25%. This
 			-- effect stacks with the target's normal Fully Broken Armour. Unless otherwise specified, modifiers to Fully
 			-- Broken Armour also apply to Sundered Armour" (the game's keyword text). A debuff, so every skill's Hits
 			-- gain while a Sunder in the build applies it; the largest one counts.
@@ -818,7 +818,7 @@ local function doActorMisc(env, actor)
 			end
 			-- Fully Broken Armour is 20% on the live game (0.5.5.10's keyword text: "take 20% increased Physical damage from
 			-- Hits"). PoB went to 25% ahead of 1.0 (#2662): change it here when 1.0 is out and its text says so.
-			for _, debuff in ipairs({ { "Fully Broken Armour", 20 }, { "Sundered Armour", sundered } }) do
+			for _, debuff in ipairs({ { "Fully Broken Armour", 25 }, { "Sundered Armour", sundered } }) do
 				local name, effect = debuff[1], debuff[2] * (1 + modDB:Sum("INC", nil, "FullyBrokenArmourEffect") / 100)
 				if effect > 0 then
 					if modDB:Flag(nil, "FullyBrokenArmourIncreasesAllDamageFromHits") then

@@ -12,6 +12,14 @@ return function(mod, flag, skill)
 	skill("duration", nil),
 	div = 1000,
 },
+["flame_pillar_explosion_delay_ms"] = {
+	skill("duration", nil),
+	div = 1000,
+},
+["base_osm_duration"] = {
+	skill("duration", nil),
+	div = 1000,
+},
 ["base_secondary_skill_effect_duration"] = {
 	skill("durationSecondary", nil),
 	div = 1000,
@@ -399,6 +407,9 @@ return function(mod, flag, skill)
 ["skill_double_hits_when_dual_wielding"] = {
 	skill("doubleHitsWhenDualWielding", true),
 },
+["display_skill_hits_with_both_weapons_when_dual_wielding"] = {
+	skill("doubleHitsWhenDualWielding", true),
+},
 ["skill_combines_hits_when_dual_wielding"] = { -- NOTE: This is before PoE2 has "combined hit" dual wield skills, so stat will have to be updated in the future
 	skill("combinesHitsWhenDualWielding", true),
 },
@@ -458,6 +469,9 @@ return function(mod, flag, skill)
 	flag("NoRepeatBonuses"),
 },
 ["hazard_rearm_%_chance"] = {
+	mod("HazardRearmChance", "BASE", nil, 0, 0, { type = "SkillType", skillType = SkillType.Hazard } ),
+},
+["hazard_rearm_surpassing_%_chance"] = {
 	mod("HazardRearmChance", "BASE", nil, 0, 0, { type = "SkillType", skillType = SkillType.Hazard } ),
 },
 ["movement_speed_+%_final_while_performing_action"] = {
@@ -686,6 +700,9 @@ return function(mod, flag, skill)
 ["supported_skill_attack_speed_+%_per_5_rage"] = {
 	mod("Speed", "INC", nil, ModFlag.Attack, 0, { type = "PerStat", stat = "Rage", div = 5 })
 },
+["support_medveds_felling_attack_speed_+%_per_5_rage"] = {
+	mod("Speed", "INC", nil, ModFlag.Attack, 0, { type = "PerStat", stat = "Rage", div = 5 })
+},
 ["base_cooldown_speed_+%"] = {
 	mod("CooldownRecovery", "INC", nil),
 },
@@ -850,6 +867,9 @@ return function(mod, flag, skill)
 ["critical_strike_chance_+%_vs_immobilised_enemies"] = {
 	mod("CritChance", "INC", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Immobilised" })
 },
+["pinned_enemies_have_enemy_critical_strike_chance_+%_against_self"] = {
+	mod("CritChance", "INC", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Pinned" })
+},
 ["no_critical_strike_multiplier"] = {
 	flag("NoCritMultiplier"),
 },
@@ -965,6 +985,9 @@ return function(mod, flag, skill)
 },
 ["faster_burn_%"] = {
 	mod("IgniteFaster", "INC", nil)
+},
+["active_skill_faster_burn_%_final"] = {
+	mod("IgniteFaster", "MORE", nil)
 },
 ["faster_poison_%"] = {
 	mod("PoisonFaster", "INC", nil)
@@ -1378,8 +1401,14 @@ return function(mod, flag, skill)
 ["skill_overwhelming_pressure_aura_enemy_ailment_threshold_+%"] = {
 	mod("EnemyAilmentThreshold", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "AuraDebuff", effectName = "Overwhelming Presence" }, { type = "Limit", limit = 90, neg = true }),
 },
+["skill_overwhelming_pressure_aura_enemy_ailment_threshold_+%_final"] = {
+	mod("EnemyAilmentThreshold", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "AuraDebuff", effectName = "Overwhelming Presence" }, { type = "Limit", limit = 90, neg = true }),
+},
 ["skill_overwhelming_pressure_aura_enemy_stun_threshold_+%"] = {
 	mod("EnemyStunThreshold", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "AuraDebuff", effectName = "Overwhelming Presence" }, { type = "Limit", limit = 90, neg = true }),
+},
+["skill_overwhelming_pressure_aura_enemy_stun_threshold_+%_final"] = {
+	mod("EnemyStunThreshold", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "AuraDebuff", effectName = "Overwhelming Presence" }, { type = "Limit", limit = 90, neg = true }),
 },
 ["bleed_on_hit_with_attacks_%"] = {
 	mod("BleedChance", "BASE", nil, ModFlag.Attack),
@@ -1434,6 +1463,10 @@ return function(mod, flag, skill)
 	value = 100,
 },
 ["display_fake_attack_hit_poison"] = {
+	mod("PoisonChance", "BASE", nil, ModFlag.Attack),
+	value = 100,
+},
+["display_fake_attack_hit_gas_poison"] = {
 	mod("PoisonChance", "BASE", nil, ModFlag.Attack),
 	value = 100,
 },
@@ -2325,8 +2358,16 @@ return function(mod, flag, skill)
 ["off_hand_minimum_added_physical_damage_per_5_shield_evasion_rating"] = {
 	mod("PhysicalMin", "BASE", nil, 0, 0, { type = "Condition", var = "OffHandAttack" }, { type = "PerStat", stat = "EvasionOnWeapon 2", div = 5, }),
 },
+["off_hand_minimum_added_physical_damage_per_5_shield_armour_and_evasion_rating"] = {
+	mod("PhysicalMin", "BASE", nil, 0, 0, { type = "Condition", var = "OffHandAttack" }, { type = "PerStat", stat = "EvasionOnWeapon 2", div = 5, }),
+	mod("PhysicalMin", "BASE", nil, 0, 0, { type = "Condition", var = "OffHandAttack" }, { type = "PerStat", stat = "ArmourOnWeapon 2", div = 5, }),
+},
 ["off_hand_maximum_added_physical_damage_per_5_shield_evasion_rating"] = {
 	mod("PhysicalMax", "BASE", nil, 0, 0, { type = "Condition", var = "OffHandAttack" }, { type = "PerStat", stat = "EvasionOnWeapon 2", div = 5, }),
+},
+["off_hand_maximum_added_physical_damage_per_5_shield_armour_and_evasion_rating"] = {
+	mod("PhysicalMax", "BASE", nil, 0, 0, { type = "Condition", var = "OffHandAttack" }, { type = "PerStat", stat = "EvasionOnWeapon 2", div = 5, }),
+	mod("PhysicalMax", "BASE", nil, 0, 0, { type = "Condition", var = "OffHandAttack" }, { type = "PerStat", stat = "ArmourOnWeapon 2", div = 5, }),
 },
 ["off_hand_minimum_added_cold_damage_per_15_shield_evasion"] = {
 	mod("ColdMin", "BASE", nil, 0, 0, { type = "Condition", var = "OffHandAttack" }, { type = "PerStat", stat = "EvasionOnWeapon 2", div = 15 }),
@@ -2361,6 +2402,16 @@ return function(mod, flag, skill)
 ["additional_critical_strike_chance_per_10_shield_maximum_energy_shield_permyriad"] = {
 	mod("CritChance", "BASE", nil, 0, 0, { type = "PerStat", stat = "EnergyShieldOnWeapon 2", div = 10, }),
 	div = 100,
+},
+["skill_minimum_use_time_ms"] = {
+	skill("minimumUseTime", nil),
+	div = 1000,
+},
+["base_skill_applies_parry"] = { -- "take 50% more Attack Damage", "lasts 2 seconds by default" (the game's keyword text)
+	mod("DamageTaken", "MORE", 50, ModFlag.Attack, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Parry Debuff", effectCond = "ParryActive" }, { type = "Condition", var = "Effective" }),
+	skill("parryDebuffBaseMagnitude", 50),
+	skill("parryDebuffDuration", 2),
+	flag("CanParry"),
 },
 ["total_attack_time_+_ms"] = {
 	mod("TotalAttackTime", "BASE", nil),
@@ -2680,6 +2731,9 @@ return function(mod, flag, skill)
 ["companion_takes_%_damage_before_you_from_support"] = {
 	mod("TakenFromCompanionBeforeYou", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", unscalable = true }),
 },
+["support_loyalty_parent_damage_takes_%_from_companion_life"] = {
+	mod("TakenFromCompanionBeforeYou", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", unscalable = true }),
+},
 ["minion_damage_+%_final_per_different_elemental_ailment_on_target"] = {
 	mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Electrocuted" }) }),
 	mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" }) }),
@@ -2898,6 +2952,10 @@ return function(mod, flag, skill)
 	-- Cursed Ground supports add Limit. Their areas always trigger Doom Blast when they end, so the config doesn't apply
 	skill("doomBlastSourceSelectable", true, { type = "SkillType", skillType = SkillType.Limit, neg = true }),
 },
+["trigger_doom_blast_when_curse_is_removed"] = {
+	-- Cursed Ground supports add Limit. Their areas always trigger Doom Blast when they end, so the config doesn't apply
+	skill("doomBlastSourceSelectable", true, { type = "SkillType", skillType = SkillType.Limit, neg = true }),
+},
 ["triggered_vicious_hex_explosion"] = {
 	skill("triggeredWhenHexEnds", nil, { type = "SkillType", skillType = SkillType.Triggerable }, { type = "SkillType", skillType = SkillType.Spell }),
 },
@@ -3010,6 +3068,10 @@ return function(mod, flag, skill)
 	skill("channelPercentOfAttackTime", nil),
 	div = 100,
 },
+["channel_end_duration_as_%_of_use_time"] = {
+	skill("channelPercentOfAttackTime", nil),
+	div = 100,
+},
 ["snipe_triggered_skill_ailment_damage_+%_final_per_stage"] = {
 	mod("snipeAilmentMulti", "BASE", nil),
 },
@@ -3049,6 +3111,9 @@ return function(mod, flag, skill)
 ["support_added_cooldown_count_if_not_instant"] = {
 	mod("AdditionalCooldownUses", "BASE", nil, 0, 0, { type = "SkillType", skillType = SkillType.Instant, neg = true })
 },
+["added_cooldown_count_if_not_instant"] = {
+	mod("AdditionalCooldownUses", "BASE", nil, 0, 0, { type = "SkillType", skillType = SkillType.Instant, neg = true })
+},
 ["base_added_cooldown_count"] = {
 	mod("AdditionalCooldownUses", "BASE", nil)
 },
@@ -3076,6 +3141,9 @@ return function(mod, flag, skill)
 	mod("MinionModifier", "LIST", { mod = flag("Condition:CanGainRage") }),
 },
 ["gain_x%_of_maximum_rage_on_melee_hit"] = {
+	flag("Condition:CanGainRage", { type = "GlobalEffect", effectType = "Buff", effectName = "Rage" } ),
+},
+["support_medveds_felling_gain_x%_of_maximum_rage_on_melee_hit"] = {
 	flag("Condition:CanGainRage", { type = "GlobalEffect", effectType = "Buff", effectName = "Rage" } ),
 },
 ["warcry_grant_X_rage_per_5_power"] = {

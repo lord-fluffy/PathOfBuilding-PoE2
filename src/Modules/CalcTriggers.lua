@@ -1070,7 +1070,8 @@ local configTable = {
 	["TriggeredManaFlarePlayer"] = { fromSupport = true, comparer = critComparer },
 	-- Impending Doom. Curses you cast yourself trigger it when they end. In 1.0 it's when the Cursed enemy is killed: undo
 	-- this then (doomBlastRate and its box), for triggerOnUse + onKill, and add "Doom Blast" to Configuration's enemiesKilledPerSecond
-	["DoomBlastPlayer"] = { fromSupport = true, triggerOnUse = true, sourceRate = doomBlastRate },
+	["DoomBlastPlayer"] = { fromSupport = true, triggerOnUse = true, onKill = true }, -- 1.0: when the Cursed target is killed
+	["DoomBlastPlayerTwo"] = { fromSupport = true, triggerOnUse = true, sourceRate = doomBlastRate }, -- Imminent Doom: when the Curse is removed
 	-- On each enemy Cursed or in the Warcry's area, assuming a single enemy
 	["TriggeredDecayingHexPlayer"] = { fromSupport = true, triggerOnUse = true, allowTriggered = true },
 	["TriggeredCorruptingCryPlayer"] = { fromSupport = true, triggerOnUse = true, allowTriggered = true },

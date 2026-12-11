@@ -332,7 +332,7 @@ statMap = {
 #skill SupportCullingStrikePlayer
 #set SupportCullingStrikePlayer
 statMap = {
-	["support_culling_strike_vs_rare_or_unique_enemy"] = {
+	["culling_strike_vs_rare_or_unique_enemy"] = {
 		mod("CanCull", "FLAG", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "RareOrUnique" }),
 	},
 },
@@ -342,7 +342,7 @@ statMap = {
 #skill SupportCullingStrikePlayerTwo
 #set SupportCullingStrikePlayerTwo
 statMap = {
-	["support_culling_strike_vs_rare_or_unique_enemy"] = {
+	["culling_strike_vs_rare_or_unique_enemy"] = {
 		mod("CanCull", "FLAG", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "RareOrUnique" }),
 	},
 },
@@ -517,7 +517,7 @@ statMap = {
 #set TriggeredSupportFrozenSpiteIceFragmentPlayer
 #flags hit area projectile
 statMap = {
-	["support_frozen_spite_%_enemy_maximum_life_dealt_as_cold_damage"] = {
+	["ice_fragments_%_enemy_maximum_life_dealt_as_secondary_cold_damage"] = {
 		skill("corpseExplosionLifeMultiplier", nil),
 		div = 100,
 	},
@@ -1000,7 +1000,7 @@ statMap = {
 #skill SupportPursuitPlayerThree
 #set SupportPursuitPlayerThree
 statMap = {
-	["support_advancing_assault_melee_damage_+%_final_if_projectile_attack_damage_hit_in_past_2_seconds"] = {
+	["support_advancing_assault_melee_damage_+%_final_if_projectile_attack_damage_hit_in_past_4_seconds"] = {
 		mod("Damage", "MORE", nil, ModFlag.Melee, 0, { type = "Condition", var = "HitProjectileRecently" } ),
 	},
 	["support_advancing_assault_projectile_damage_+%_final"] = {
@@ -1079,7 +1079,7 @@ statMap = {
 #skill SupportRetreatPlayerThree
 #set SupportRetreatPlayerThree
 statMap = {
-	["support_retreating_assault_projectile_damage_+%_final_if_melee_hit_in_past_2_seconds"] = {
+	["support_retreating_assault_projectile_damage_+%_final_if_melee_hit_in_past_4_seconds"] = {
 		mod("Damage", "MORE", nil, ModFlag.Projectile, 0, { type = "Condition", var = "HitMeleeRecently" } ),
 	},
 	["support_retreating_assault_melee_damage_+%_final"] = {
@@ -1526,6 +1526,7 @@ statMap = {
 #mods
 #skillEnd
 
+#from item
 #skill TriggeredBladePillarOnHitPlayer
 #set TriggeredBladePillarOnHitPlayer
 #flags attack melee area duration

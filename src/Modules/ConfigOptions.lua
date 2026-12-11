@@ -811,8 +811,8 @@ local configSettings = {
 	{ var = "multiplierCharmChargesUsedPerSecond", type = "float", label = "Charm Charges used per second:", ifSkill = "Cast on Charm Use", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:CharmChargesUsedPerSecond", "BASE", val, "Config")
 	end },
-	{ label = "Skills triggered by kills:", ifSkill = { "Fiery Death", "Frozen Spite", "Bone Shrapnel", "Eonyr's Thunder", "UniqueEarthboundTriggeredSparkPlayer" } },
-	{ var = "enemiesKilledPerSecond", type = "float", label = "Enemies killed per second:", ifSkill = { "Fiery Death", "Frozen Spite", "Bone Shrapnel", "Eonyr's Thunder", "UniqueEarthboundTriggeredSparkPlayer" }, tooltip = "Some Skills are triggered when an enemy dies.\nHow often one does, e.g. 2 while clearing a map; never counted more often than the Skill that triggers them hits.\nEmpty: no enemies die, as against a boss, so those Skills aren't counted.", apply = function(val, modList, enemyModList)
+	{ label = "Skills triggered by kills:", ifSkill = { "Fiery Death", "Doom Blast", "Frozen Spite", "Bone Shrapnel", "Eonyr's Thunder", "UniqueEarthboundTriggeredSparkPlayer" } },
+	{ var = "enemiesKilledPerSecond", type = "float", label = "Enemies killed per second:", ifSkill = { "Fiery Death", "Doom Blast", "Frozen Spite", "Bone Shrapnel", "Eonyr's Thunder", "UniqueEarthboundTriggeredSparkPlayer" }, tooltip = "Some Skills are triggered when an enemy dies.\nHow often one does, e.g. 2 while clearing a map; never counted more often than the Skill that triggers them hits.\nEmpty: no enemies die, as against a boss, so those Skills aren't counted.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:EnemiesKilledPerSecond", "BASE", val, "Config")
 	end },
 	{ label = "Warcry Skills:", ifFlag = "UsesWarcryPower" },

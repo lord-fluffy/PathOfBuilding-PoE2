@@ -926,7 +926,7 @@ statMap = {
 #skill SupportFreshClipPlayer
 #set SupportFreshClipPlayer
 statMap = {
-	["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_6_seconds"] = {
+	["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_8_seconds"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "BoltsReloadedPastSixSeconds" } ),
 	},
 },
@@ -936,7 +936,7 @@ statMap = {
 #skill SupportFreshClipPlayerTwo
 #set SupportFreshClipPlayerTwo
 statMap = {
-	["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_8_seconds"] = {
+	["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_4_seconds"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "BoltsReloadedPastEightSeconds" } ),
 	},
 },
