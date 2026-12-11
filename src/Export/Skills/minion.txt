@@ -198,7 +198,7 @@ skills["MinionInstability"] = {
 #mods
 #skillEnd
 
-#skill LivingLightningZapAttack Zap
+#skill LivingLightningZapAttack Living Bolt (Attack)
 #set LivingLightningZapAttack
 #flags attack melee chaining
 statMap = {
@@ -211,9 +211,9 @@ statMap = {
 #mods
 #skillEnd
 
-#skill LivingLightningZapSpell Zap
+#skill LivingLightningZapSpell Living Bolt (Spell)
 #set LivingLightningZapSpell
-#flags attack melee chaining
+#flags spell chaining
 statMap = {
 	["living_lightning_damage_+%_final_per_additional_hit"] = {
 		mod("Damage", "MORE", nil),
@@ -224,7 +224,7 @@ statMap = {
 #mods
 #skillEnd
 
-#skill LivingLightningZapAttackTwo Zap
+#skill LivingLightningZapAttackTwo Living Bolt (Attack)
 #set LivingLightningZapAttackTwo
 #flags attack melee chaining
 statMap = {
@@ -237,9 +237,9 @@ statMap = {
 #mods
 #skillEnd
 
-#skill LivingLightningZapSpellTwo Zap
+#skill LivingLightningZapSpellTwo Living Bolt (Spell)
 #set LivingLightningZapSpellTwo
-#flags attack melee chaining
+#flags spell chaining
 statMap = {
 	["living_lightning_damage_+%_final_per_additional_hit"] = {
 		mod("Damage", "MORE", nil),

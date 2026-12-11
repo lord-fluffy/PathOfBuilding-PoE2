@@ -1373,10 +1373,9 @@ skills["RavenousSwarmAttack"] = {
 	}
 }
 skills["LivingLightningZapAttack"] = {
-	name = "Zap",
+	name = "Living Bolt (Attack)",
 	hidden = true,
 	icon = "",
-	supportContext = "attack",
 	description = "Teleports through a target by becoming a Chaining beam that deals Lightning Attack Damage.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Lightning] = true, [SkillType.Chains] = true, [SkillType.Melee] = true, [SkillType.CannotTerrainChain] = true, [SkillType.AttackInPlace] = true, [SkillType.UsedByProxy] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Cooldown] = true, },
 	castTime = 1,
@@ -1428,15 +1427,9 @@ skills["LivingLightningZapAttack"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Zap",
+			label = "Living Bolt (Attack)",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
-			statMap = {
-				["living_lightning_damage_+%_final_per_additional_hit"] = {
-					mod("Damage", "MORE", nil),
-					div = 3/2, --Average over 3 hits
-				},
-			},
 			baseFlags = {
 				attack = true,
 				melee = true,
@@ -1499,10 +1492,9 @@ skills["LivingLightningZapAttack"] = {
 	}
 }
 skills["LivingLightningZapSpell"] = {
-	name = "Zap",
+	name = "Living Bolt (Spell)",
 	hidden = true,
 	icon = "",
-	supportContext = "spell",
 	description = "Teleports through a target by becoming a Chaining beam that deals Lightning Spell Damage.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Lightning] = true, [SkillType.Chains] = true, [SkillType.CannotTerrainChain] = true, [SkillType.UsedByProxy] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Cooldown] = true, },
 	castTime = 2.5,
@@ -1554,20 +1546,13 @@ skills["LivingLightningZapSpell"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Zap",
+			label = "Living Bolt (Spell)",
 			baseEffectiveness = 0.30000001192093,
 			incrementalEffectiveness = 0.12999999523163,
 			damageIncrementalEffectiveness = 0.0068999999202788,
 			statDescriptionScope = "skill_stat_descriptions",
-			statMap = {
-				["living_lightning_damage_+%_final_per_additional_hit"] = {
-					mod("Damage", "MORE", nil),
-					div = 3/2, --Average over 3 hits
-				},
-			},
 			baseFlags = {
-				attack = true,
-				melee = true,
+				spell = true,
 				chaining = true,
 			},
 			baseMods = {
@@ -1632,10 +1617,9 @@ skills["LivingLightningZapSpell"] = {
 	}
 }
 skills["LivingLightningZapAttackTwo"] = {
-	name = "Zap",
+	name = "Living Bolt (Attack)",
 	hidden = true,
 	icon = "",
-	supportContext = "attack",
 	description = "Teleports through a target by becoming a Chaining beam that deals Lightning Attack Damage.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Lightning] = true, [SkillType.Chains] = true, [SkillType.Melee] = true, [SkillType.CannotTerrainChain] = true, [SkillType.AttackInPlace] = true, [SkillType.UsedByProxy] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Cooldown] = true, },
 	castTime = 1,
@@ -1687,15 +1671,9 @@ skills["LivingLightningZapAttackTwo"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Zap",
+			label = "Living Bolt (Attack)",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
-			statMap = {
-				["living_lightning_damage_+%_final_per_additional_hit"] = {
-					mod("Damage", "MORE", nil),
-					div = 3/2, --Average over 3 hits
-				},
-			},
 			baseFlags = {
 				attack = true,
 				melee = true,
@@ -1758,10 +1736,9 @@ skills["LivingLightningZapAttackTwo"] = {
 	}
 }
 skills["LivingLightningZapSpellTwo"] = {
-	name = "Zap",
+	name = "Living Bolt (Spell)",
 	hidden = true,
 	icon = "",
-	supportContext = "spell",
 	description = "Teleports through a target by becoming a Chaining beam that deals Lightning Spell Damage.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Lightning] = true, [SkillType.Chains] = true, [SkillType.CannotTerrainChain] = true, [SkillType.UsedByProxy] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Cooldown] = true, },
 	castTime = 2.5,
@@ -1813,20 +1790,13 @@ skills["LivingLightningZapSpellTwo"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Zap",
+			label = "Living Bolt (Spell)",
 			baseEffectiveness = 0.30000001192093,
 			incrementalEffectiveness = 0.12999999523163,
 			damageIncrementalEffectiveness = 0.0068999999202788,
 			statDescriptionScope = "skill_stat_descriptions",
-			statMap = {
-				["living_lightning_damage_+%_final_per_additional_hit"] = {
-					mod("Damage", "MORE", nil),
-					div = 3/2, --Average over 3 hits
-				},
-			},
 			baseFlags = {
-				attack = true,
-				melee = true,
+				spell = true,
 				chaining = true,
 			},
 			baseMods = {

@@ -887,7 +887,7 @@ statMap = {
 
 #skill TriggeredPoisonSporesPustulePlayer
 #set TriggeredPoisonSporesPustulePlayer
-#flags
+#flags attack area
 #mods
 #skillEnd
 
@@ -1308,21 +1308,23 @@ statMap = {
 #mods
 #skillEnd
 
--- Added in 1.0
-#skill CloudOfVipersAttackPlayer
-#set CloudOfVipersAttackPlayer
-#flags attack area duration
-#mods
-#skillEnd
-
-#skill CloudOfVipersSpellPlayer
-#set CloudOfVipersSpellPlayer
-#flags spell area duration
+#skill SupportOverchargeTwoPlayer
+#set SupportOverchargeTwoPlayer
 #mods
 #skillEnd
 
 #skill SupportBladeEruptionPlayer
 #set SupportBladeEruptionPlayer
+#mods
+#skillEnd
+
+#from item
+#skill TriggeredBladePillarOnHitPlayer
+#set TriggeredBladePillarOnHitPlayer
+#flags attack melee area duration
+#mods
+#set TriggeredBladePillarZapPlayer
+#flags attack melee duration
 #mods
 #skillEnd
 
@@ -1336,8 +1338,25 @@ statMap = {
 #mods
 #skillEnd
 
+#skill SupportWideStancePlayer
+#set SupportWideStancePlayer
+#mods
+#skillEnd
+
 #skill SupportCloudOfVipersPlayer
 #set SupportCloudOfVipersPlayer
+#mods
+#skillEnd
+
+#skill CloudOfVipersAttackPlayer
+#set CloudOfVipersAttackPlayer
+#flags attack area duration
+#mods
+#skillEnd
+
+#skill CloudOfVipersSpellPlayer
+#set CloudOfVipersSpellPlayer
+#flags spell area duration
 #mods
 #skillEnd
 
@@ -1351,11 +1370,6 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportDazedBreakPlayer
-#set SupportDazedBreakPlayer
-#mods
-#skillEnd
-
 #skill SupportDeatheaterPlayer
 #set SupportDeatheaterPlayer
 #mods
@@ -1366,13 +1380,14 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportDismemberPlayerTwo
-#set SupportDismemberPlayerTwo
+#skill TriggeredSupportDismemberPlayer
+#set TriggeredSupportDismemberPlayer
+#flags attack projectile area
 #mods
 #skillEnd
 
-#skill SupportDreamersKnellPlayer
-#set SupportDreamersKnellPlayer
+#skill SupportDismemberPlayerTwo
+#set SupportDismemberPlayerTwo
 #mods
 #skillEnd
 
@@ -1388,6 +1403,12 @@ statMap = {
 
 #skill SupportExplosiveRetreatPlayer
 #set SupportExplosiveRetreatPlayer
+#mods
+#skillEnd
+
+#skill TriggeredExplosiveRetreatPlayer
+#set TriggeredExplosiveRetreatPlayer
+#flags attack projectile area
 #mods
 #skillEnd
 
@@ -1426,13 +1447,31 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportImpalingBladePlayerThree
-#set SupportImpalingBladePlayerThree
+#skill TriggeredImpalingBladePlayer
+#set TriggeredImpalingBladePlayer
+#flags attack melee area
 #mods
 #skillEnd
 
 #skill SupportImpalingBladePlayerTwo
 #set SupportImpalingBladePlayerTwo
+#mods
+#skillEnd
+
+#skill TriggeredImpalingBladePlayerTwo
+#set TriggeredImpalingBladePlayerTwo
+#flags attack melee area
+#mods
+#skillEnd
+
+#skill SupportImpalingBladePlayerThree
+#set SupportImpalingBladePlayerThree
+#mods
+#skillEnd
+
+#skill TriggeredImpalingBladePlayerThree
+#set TriggeredImpalingBladePlayerThree
+#flags attack melee area
 #mods
 #skillEnd
 
@@ -1451,13 +1490,9 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportOverchargeTwoPlayer
-#set SupportOverchargeTwoPlayer
-#mods
-#skillEnd
-
-#skill SupportParryArmourBreakPlayer
-#set SupportParryArmourBreakPlayer
+#skill TriggeredOverchannelPlayer
+#set TriggeredOverchannelPlayer
+#flags
 #mods
 #skillEnd
 
@@ -1476,13 +1511,18 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportSevirasHungerPlayer
-#set SupportSevirasHungerPlayer
+#skill SupportSharpenedBladesPlayer
+#set SupportSharpenedBladesPlayer
 #mods
 #skillEnd
 
-#skill SupportSharpenedBladesPlayer
-#set SupportSharpenedBladesPlayer
+#skill SupportParryArmourBreakPlayer
+#set SupportParryArmourBreakPlayer
+#mods
+#skillEnd
+
+#skill SupportSevirasHungerPlayer
+#set SupportSevirasHungerPlayer
 #mods
 #skillEnd
 
@@ -1516,59 +1556,21 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportWideStancePlayer
-#set SupportWideStancePlayer
-#mods
-#skillEnd
-
 #skill SupportWindBladesPlayer
 #set SupportWindBladesPlayer
 #mods
 #skillEnd
 
-#from item
-#skill TriggeredBladePillarOnHitPlayer
-#set TriggeredBladePillarOnHitPlayer
-#flags attack melee area duration
-#mods
-#set TriggeredBladePillarZapPlayer
-#flags attack melee duration
-#mods
-#skillEnd
-
-#skill TriggeredExplosiveRetreatPlayer
-#set TriggeredExplosiveRetreatPlayer
-#flags attack projectile area
-#mods
-#skillEnd
-
-#skill TriggeredImpalingBladePlayer
-#set TriggeredImpalingBladePlayer
-#flags attack melee area
-#mods
-#skillEnd
-
-#skill TriggeredImpalingBladePlayerThree
-#set TriggeredImpalingBladePlayerThree
-#flags attack melee area
-#mods
-#skillEnd
-
-#skill TriggeredImpalingBladePlayerTwo
-#set TriggeredImpalingBladePlayerTwo
-#flags attack melee area
-#mods
-#skillEnd
-
-#skill TriggeredOverchannelPlayer
-#set TriggeredOverchannelPlayer
-#flags
-#mods
-#skillEnd
-
-#skill TriggeredSupportDismemberPlayer
-#set TriggeredSupportDismemberPlayer
-#flags attack projectile area
-#mods
-#skillEnd
 end
+
+-- Added in 1.0 (exilebuild: skills PoB's 1.0 export doesn't have)
+
+#skill SupportDazedBreakPlayer
+#set SupportDazedBreakPlayer
+#mods
+#skillEnd
+
+#skill SupportDreamersKnellPlayer
+#set SupportDreamersKnellPlayer
+#mods
+#skillEnd

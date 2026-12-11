@@ -412,7 +412,7 @@ League: Dawn of the Hunt
 Variant: Pre 0.4.0
 Variant: Current
 Implicits: 1
-+1 to maximum number of Elemental Infusions
+(25-35)% increased effect of Arcane Surge on you
 {variant:2}(150-200)% increased Energy Shield
 +(30-50) to Spirit
 +(20-30) to Intelligence

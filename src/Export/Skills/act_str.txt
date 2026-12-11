@@ -1376,16 +1376,15 @@ statMap = {
 #mods
 #skillEnd
 
--- Added in 1.0
-#skill ArcaneParryExplosionPlayer
-#set ArcaneParryExplosionPlayer
-#flags attack melee shieldAttack area duration
-#mods
-#skillEnd
-
 #skill ArcaneParryPlayer
 #set ArcaneParryPlayer
 #flags area
+#mods
+#skillEnd
+
+#skill ArcaneParryExplosionPlayer
+#set ArcaneParryExplosionPlayer
+#flags attack melee shieldAttack area duration
 #mods
 #skillEnd
 
@@ -1425,15 +1424,24 @@ statMap = {
 #mods
 #skillEnd
 
-#skill BlessingOfLunarisBeamSpellPlayer
-#set BlessingOfLunarisBeamSpellPlayer
-#flags spell area
+#skill TriggeredBladePillarPlayer
+#set TriggeredBladePillarPlayer
+#flags attack melee area duration
+#mods
+#set TriggeredBladePillarZapPlayer
+#flags attack melee duration
 #mods
 #skillEnd
 
 #skill BlessingOfLunarisPlayer
 #set BlessingOfLunarisPlayer
 #flags duration
+#mods
+#skillEnd
+
+#skill BlessingOfLunarisBeamSpellPlayer
+#set BlessingOfLunarisBeamSpellPlayer
+#flags spell area
 #mods
 #skillEnd
 
@@ -1452,18 +1460,9 @@ statMap = {
 #mods
 #skillEnd
 
-#skill ChannelledSandScourPlayer
-#set ChannelledSandScourPlayer
-#flags attack melee area duration
-#mods
-#set ChannelledSandScourSandSlashPlayer
-#flags attack melee area duration
-#mods
-#skillEnd
-
-#skill ChargedArcBoltsPlayer
-#set ChargedArcBoltsPlayer
-#flags attack projectile chaining
+#skill ReadiedStancePlayer
+#set ReadiedStancePlayer
+#flags
 #mods
 #skillEnd
 
@@ -1569,17 +1568,23 @@ statMap = {
 #mods
 #skillEnd
 
-#skill MoltenForgeAnvilPlayer
-#set MoltenForgeAnvilPlayer
-#flags attack melee area duration
-#mods
-#set MoltenForgeShockwavePlayer
-#flags attack melee area duration
+#skill TriggeredIntimidateShockwavePlayer
+#set TriggeredIntimidateShockwavePlayer
+#flags attack melee area
 #mods
 #skillEnd
 
 #skill MoltenForgeFallPlayer
 #set MoltenForgeFallPlayer
+#flags attack melee area duration
+#mods
+#skillEnd
+
+#skill MoltenForgeAnvilPlayer
+#set MoltenForgeAnvilPlayer
+#flags attack melee area duration
+#mods
+#set MoltenForgeShockwavePlayer
 #flags attack melee area duration
 #mods
 #skillEnd
@@ -1605,15 +1610,27 @@ statMap = {
 #mods
 #skillEnd
 
-#skill ReadiedStancePlayer
-#set ReadiedStancePlayer
-#flags
+#skill TriggeredBladePillarPlayerHighLimit
+#set TriggeredBladePillarPlayerHighLimit
+#flags attack melee area duration
+#mods
+#set TriggeredBladePillarZapPlayer
+#flags attack melee duration
 #mods
 #skillEnd
 
 #skill RendingDashPlayer
 #set RendingDashPlayer
 #flags attack melee area
+#mods
+#skillEnd
+
+#skill ChannelledSandScourPlayer
+#set ChannelledSandScourPlayer
+#flags attack melee area duration
+#mods
+#set ChannelledSandScourSandSlashPlayer
+#flags attack melee area duration
 #mods
 #skillEnd
 
@@ -1626,15 +1643,15 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SeethingMetalProjectilePlayer
-#set SeethingMetalProjectilePlayer
-#flags attack projectile area duration
-#mods
-#skillEnd
-
 #skill SeethingMetalReservationPlayer
 #set SeethingMetalReservationPlayer
 #flags attack projectile
+#mods
+#skillEnd
+
+#skill SeethingMetalProjectilePlayer
+#set SeethingMetalProjectilePlayer
+#flags attack projectile area duration
 #mods
 #skillEnd
 
@@ -1647,6 +1664,13 @@ statMap = {
 #skill ShockAndAwePlayer
 #set ShockAndAwePlayer
 #flags spell duration
+#mods
+#skillEnd
+
+#noGem
+#skill ChargedArcBoltsPlayer
+#set ChargedArcBoltsPlayer
+#flags attack projectile chaining
 #mods
 #skillEnd
 
@@ -1668,30 +1692,6 @@ statMap = {
 #mods
 #skillEnd
 
-#skill TriggeredBladePillarPlayer
-#set TriggeredBladePillarPlayer
-#flags attack melee area duration
-#mods
-#set TriggeredBladePillarZapPlayer
-#flags attack melee duration
-#mods
-#skillEnd
-
-#skill TriggeredBladePillarPlayerHighLimit
-#set TriggeredBladePillarPlayerHighLimit
-#flags attack melee area duration
-#mods
-#set TriggeredBladePillarZapPlayer
-#flags attack melee duration
-#mods
-#skillEnd
-
-#skill TriggeredIntimidateShockwavePlayer
-#set TriggeredIntimidateShockwavePlayer
-#flags attack melee area
-#mods
-#skillEnd
-
 #skill WorldcutterPlayer
 #set WorldcutterPlayer
 #flags attack melee area duration
@@ -1701,6 +1701,18 @@ statMap = {
 #mods
 #set WorldcutterSandPlayer
 #flags attack melee area duration
+#mods
+#skillEnd
+
+#skill AnchorDropPlayer
+#set AnchorDropPlayer
+#flags attack melee area duration
+#mods
+#skillEnd
+
+#skill SulphiteGrenadePlayer
+#set SulphiteGrenadePlayer
+#flags attack projectile area duration
 #mods
 #skillEnd
 end
