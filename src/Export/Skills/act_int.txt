@@ -1790,4 +1790,95 @@ statMap = {
 },
 #mods
 #skillEnd
+
+-- Added in 1.0
+#skill ArohonguiBloodMoonFragmentsPlayer
+#set ArohonguiBloodMoonIceFragmentsPlayer
+#flags spell projectile area
+#mods
+#skillEnd
+
+#skill ArohonguiBloodMoonPlayer
+#set ArohonguiBloodMoonPlayer
+#flags spell projectile area duration
+#mods
+#skillEnd
+
+#skill CandlemakersIncineratePlayer
+#set CandlemakersIncineratePlayer
+#flags spell area duration
+statMap = {
+	["incinerate_damage_+%_final_per_stage"] = {
+		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "IncinerateStage" }),
+	},
+	["incinerate_gain_stage_every_x_ms"] = {
+		skill("channelTimeOverride", nil),
+		div = 1000,
+	},
+	["incinerate_maximum_stages"] = {
+		mod("Multiplier:IncinerateMaxStages", "BASE", nil),
+	},
+},
+#mods
+#skillEnd
+
+#skill EternalManaTempestPlayer
+#set EternalManaTempestPlayer
+#flags spell
+#mods
+#skillEnd
+
+#skill FlameEffigyPlayer
+#set FlameEffigyPlayer
+#flags totem duration
+#mods
+#skillEnd
+
+#skill FlameEffigyProjectilePlayer
+#set FlameEffigyProjectilePlayer
+#flags spell projectile area
+#mods
+#skillEnd
+
+#skill GeyserPlayer
+#set GeyserPlayer
+#flags spell area duration
+statMap = {
+	["solar_orb_base_pulse_frequency_ms"] = {
+		skill("hitTimeOverride", nil),
+		div = 1000,
+	},
+},
+#mods
+#skillEnd
+
+#skill RaiseHuskPlayer
+#set RaiseHuskPlayer
+#flags spell minion duration
+#mods
+#skillEnd
+
+#skill ShardOfWinterFragmentsPlayer
+#set ShardOfWinterIceFragmentsPlayer
+#flags spell projectile area
+#mods
+#skillEnd
+
+#skill ShardOfWinterPlayer
+#set ShardOfWinterPlayer
+#flags spell projectile area duration
+#mods
+#skillEnd
+
+#skill SoulExtractionPlayer
+#set SoulExtractionPlayer
+#flags spell area duration
+#mods
+#skillEnd
+
+#skill TransiencePlayer
+#set TransiencePlayer
+#flags aura
+#mods
+#skillEnd
 end

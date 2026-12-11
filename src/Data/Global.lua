@@ -269,7 +269,9 @@ ModFlag.WeaponMelee =0x0000000100000000
 ModFlag.WeaponRanged=0x0000000200000000
 ModFlag.Weapon1H =	 0x0000000400000000
 ModFlag.Weapon2H =	 0x0000000800000000
-ModFlag.WeaponMask = 0x0000000F5FFF0000
+-- above the classes: bit 31 goes negative in OR64/AND64
+ModFlag.Trap =		 0x0000001000000000
+ModFlag.WeaponMask = 0x0000001F5FFF0000
 
 KeywordFlag = { }
 -- Skill keywords

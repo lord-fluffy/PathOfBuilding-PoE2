@@ -1754,4 +1754,996 @@ skills["ThornsPlayer"] = {
 		},
 	}
 }
+
+-- Added in 1.0
+#skill AnchorDropPlayer
+#set AnchorDropPlayer
+#flags attack melee area duration
+#mods
+#skillEnd
+
+#skill ArcticTombPlayer
+#set ArcticTombPlayer
+#flags spell
+#mods
+#skillEnd
+
+#skill AscendancyConductiveRunesPlayer
+#set AscendancyConductiveRunesPlayer
+#flags attack area duration
+#mods
+#set AscendancyConductiveRunesExplosionPlayer
+#flags attack area duration
+#mods
+#skillEnd
+
+#skill AscendancyFragmentsOfThePastFragmentPlayer
+#set AscendancyFragmentsOfThePastFragmentPlayer
+#flags attack projectile area
+#mods
+#skillEnd
+
+#skill AscendancyFragmentsOfThePastPlayer
+#set AscendancyFragmentsOfThePastPlayer
+#flags attack projectile duration
+#mods
+#skillEnd
+
+#skill AscendancyLeylinesPlayer
+#set AscendancyLeylinesPlayer
+#flags area
+#mods
+#skillEnd
+
+#skill AscendancyMetaRemnantsOfKalguurPlayer
+#set AscendancyMetaRemnantsOfKalguurPlayer
+#flags
+#mods
+#skillEnd
+
+#skill AssassinsMarkPlayer
+#set AssassinsMarkPlayer
+#flags duration
+#mods
+#skillEnd
+
+#skill BastionOfLightPlayer
+#set BastionOfLightPlayer
+#flags area duration
+#mods
+#skillEnd
+
+#skill BatwingBrumePlayer
+#set BatwingBrumePlayer
+#flags attack melee area duration
+#mods
+#skillEnd
+
+#skill BeetleSwarmPlayer
+#set BeetleSwarmPlayer
+#flags spell minion duration
+#mods
+#skillEnd
+
+#skill BindSpectrePlayer
+#set BindSpectrePlayer
+#flags spell minion
+#mods
+#skillEnd
+
+#skill BlazingGlarePlayer
+#set BlazingGlarePlayer
+#flags spell area
+#mods
+#skillEnd
+
+#skill BlazingVortexPlayer
+#set BlazingVortexPlayer
+#flags attack area duration
+#mods
+#set BlazingVortexNovaPlayer
+#flags attack area duration
+#mods
+#skillEnd
+
+#skill BlinkSandPlayer
+#set BlinkSandPlayer
+#flags spell
+#mods
+#skillEnd
+
+#skill BloodHarvestReservationPlayer
+#set BloodHarvestReservationPlayer
+#flags duration
+#mods
+#skillEnd
+
+#skill BloodSacrificePlayer
+#set BloodSacrificePlayer
+#flags duration
+#mods
+#skillEnd
+
+#skill BloodstalkerPlayer
+#set BloodstalkerPlayer
+#flags spell area duration
+#mods
+#skillEnd
+
+#skill BloodstalkerProjectilePlayer
+#set BloodstalkerProjectilePlayer
+#flags attack projectile
+#mods
+#skillEnd
+
+#skill BrinerotArcingLightningPlayer
+#set BrinerotArcingLightningPlayer
+#flags attack projectile chaining
+#mods
+#skillEnd
+
+#skill BrinerotConduitPlayer
+#set BrinerotConduitPlayer
+#flags attack area duration
+#mods
+#set BrinerotConduitImpactExplosionPlayer
+#flags attack area duration
+#mods
+#skillEnd
+
+#skill BrinerotLivingLightningPlayer
+#set BrinerotLivingLightningPlayer
+#flags duration
+#mods
+#skillEnd
+
+#skill BrinerotLivingLightningZapPlayer
+#set BrinerotLivingLightningZapPlayer
+#flags attack melee chaining
+#mods
+#skillEnd
+
+#skill BunkerbusterPlayer
+#set BunkerbusterPlayer
+#flags spell area
+#mods
+#skillEnd
+
+#skill ByrnabasColdPlayer
+#set ByrnabasColdPlayer
+#flags duration
+#mods
+#skillEnd
+
+#skill ByrnabasLightningPlayer
+#set ByrnabasLightningPlayer
+#flags duration
+#mods
+#skillEnd
+
+#skill ByrnabasTornadoColdPlayer
+#set ByrnabasTornadoColdPlayer
+#flags spell area duration
+#mods
+#skillEnd
+
+#skill ByrnabasTornadoLightningPlayer
+#set ByrnabasTornadoLightningPlayer
+#flags spell area duration
+#mods
+#skillEnd
+
+#skill CadigansMasterworkPlayer
+#set CadigansMasterworkPlayer
+#flags
+#mods
+#skillEnd
+
+#skill ChargedflameReservationPlayer
+#set ChargedflameReservationPlayer
+#flags
+#mods
+#skillEnd
+
+#skill ChayulaCloneBodySwapPlayer
+#set ChayulaCloneBodySwapPlayer
+#flags spell area
+#mods
+#skillEnd
+
+#skill ChayulasGraspPlayer
+#set ChayulasGraspPlayer
+#flags spell area duration
+#mods
+#set ChayulasGraspPlacedPlayer
+#flags spell area duration
+#mods
+#skillEnd
+
+#skill CloneSiegeOfSandsDashPlayer
+#set CloneSiegeOfSandsDashPlayer
+#flags attack melee area
+#mods
+#skillEnd
+
+#skill CloneSiegeOfTimeDashPlayer
+#set CloneSiegeOfTimeDashPlayer
+#flags attack melee area
+#mods
+#skillEnd
+
+#skill CommandFireDjinnFireRunesPlayer
+#set CommandFireDjinnFireRunesPlayer
+#flags
+#mods
+#skillEnd
+
+#skill CommandInfernalHoundPlayer
+#set CommandInfernalHoundPlayer
+#flags
+#mods
+#skillEnd
+
+#skill CommandSquireLeapSlamPlayer
+#set CommandSquireLeapSlamPlayer
+#flags
+#mods
+#skillEnd
+
+#skill CommandSquireShieldWallPlayer
+#set CommandSquireShieldWallPlayer
+#flags
+#mods
+#skillEnd
+
+#skill CommandSquireWarcryPlayer
+#set CommandSquireWarcryPlayer
+#flags
+#mods
+#skillEnd
+
+#skill CovenantOfBeidatPlayer
+#set CovenantOfBeidatPlayer
+#flags spell area duration
+#mods
+#skillEnd
+
+#skill CovenantOfGhorrPlayer
+#set CovenantOfGhorrPlayer
+#flags spell minion area duration
+#mods
+#skillEnd
+
+#skill CovenantOfKtashPlayer
+#set CovenantOfKtashPlayer
+#flags spell area duration
+#mods
+#skillEnd
+
+#skill CreateShadeScapegoatPlayer
+#set CreateShadeScapegoatPlayer
+#flags duration
+#mods
+#skillEnd
+
+#skill CurtainCallPlayer
+#set CurtainCallPlayer
+#flags spell area duration
+#mods
+#skillEnd
+
+#skill DancingMiragesPlayer
+#set DancingMiragesPlayer
+#flags spell
+#mods
+#skillEnd
+
+#skill DetonatePlayer
+#set DetonatePlayer
+#flags
+#mods
+#skillEnd
+
+#skill DominatePlayer
+#set DominatePlayer
+#flags spell minion area duration
+#mods
+#skillEnd
+
+#skill EmpoweredMedallionPlayer
+#set EmpoweredMedallionPlayer
+#flags spell duration
+#mods
+#skillEnd
+
+#skill EngulfedInDarknessFromHitWithChaosSkillsPlayer
+#set EngulfedInDarknessFromHitWithChaosSkillsPlayer
+#flags attack area duration
+#mods
+#skillEnd
+
+#skill EternalScreamsPlayer
+#set EternalScreamsPlayer
+#flags spell duration
+#mods
+#skillEnd
+
+#skill ExplodeShadowIllusionPlayer
+#set ExplodeShadowIllusionPlayer
+#flags attack area
+#mods
+#skillEnd
+
+#skill ExplodeVoidIllusionPlayer
+#set ExplodeVoidIllusionPlayer
+#flags attack area
+#mods
+#skillEnd
+
+#skill FlamewalkerPlayer
+#set FlamewalkerPlayer
+#flags area
+#mods
+#skillEnd
+
+#skill FrostflameReservationPlayer
+#set FrostfireReservationPlayer
+#flags duration
+#mods
+#skillEnd
+
+#skill GraveCommandPlayer
+#set GraveCommandPlayer
+#flags spell minion duration
+#mods
+#skillEnd
+
+#skill GravenStakesAmmoPlayer
+#set GravenStakesAmmoPlayer
+#flags attack
+#mods
+#skillEnd
+
+#skill GravenStakesPlayer
+#set GravenStakesPlayer
+#flags attack projectile
+statMap = {
+	["active_skill_impale_magnitude_+%_final"] = {
+		mod("ImpaleEffect", "MORE", nil),
+	},
+},
+#mods
+#set GravenStakesExplosionPlayer
+#flags attack projectile area
+#mods
+#skillEnd
+
+#skill HeraldOfChayulaActivePlayer
+#set HeraldOfChayulaActivePlayer
+#flags attack area
+#mods
+#skillEnd
+
+#skill HeraldOfChayulaPlayer
+#set HeraldOfChayulaPlayer
+#flags attack area
+#mods
+#set HeraldOfChayulaExplosionPlayer
+#flags attack area
+#mods
+#skillEnd
+
+#skill HolyflameLinkPlayer
+#set HolyflameLinkPlayer
+#flags spell duration
+#mods
+#skillEnd
+
+#skill HonourboundBladeEmpowermentPlayer
+#set HonourboundBladeEmpowermentPlayer
+#flags
+#mods
+#skillEnd
+
+#skill HonourboundBladeShockwavePlayer
+#set HonourboundBladeShockwavePlayer
+#flags attack melee area
+#mods
+#skillEnd
+
+#skill IdleHandsPlayer
+#set IdleHandsPlayer
+#flags
+#mods
+#skillEnd
+
+#skill InfernalStepPlayer
+#set InfernalStepPlayer
+#flags attack melee area
+#mods
+#skillEnd
+
+#skill IntoTheShadowsPlayer
+#set IntoTheShadowsPlayer
+#flags spell area duration
+#mods
+#skillEnd
+
+#skill IzarosPrototypePlayer
+#set IzarosPrototypePlayer
+#flags totem duration
+#mods
+#skillEnd
+
+#skill IzarosPrototypePulsePlayer
+#set IzarosPrototypePulsePlayer
+#flags area
+#mods
+#skillEnd
+
+#skill KineticOverloadPlayer
+#set KineticOverloadPlayer
+#flags attack melee area
+#mods
+#skillEnd
+
+#skill LeechBearerActivePlayer
+#set LeechBearerActivePlayer
+#flags area duration
+#mods
+#skillEnd
+
+#skill LeechBearerPlayer
+#set LeechBearerPlayer
+#flags
+#mods
+#skillEnd
+
+#skill MaligarosPerfectionPlayer
+#set MaligarosPerfectionExtractionPlayer
+#flags attack projectile
+#mods
+#set MaligarosPerfectionProjectilePlayer
+#flags attack projectile area
+#mods
+#skillEnd
+
+#skill MeleeSwordShieldPlayer
+#set Melee1HSwordPlayer
+#flags attack melee area duration
+#mods
+#set MeleeReadiedSlashPlayer
+#flags attack melee area duration
+#mods
+#set MeleeReadiedSlashBloodPlayer
+#flags attack melee area duration
+#mods
+#set MeleeReadiedSlashSandPlayer
+#flags attack melee area duration
+#mods
+#skillEnd
+
+#skill MountedChargePlayer
+#set MountedChargePlayer
+#flags attack melee area duration
+#mods
+#set MountedChargeExplosionPlayer
+#flags attack melee area duration
+#mods
+#set MountedChargeBannerAuraPlayer
+#flags attack melee area duration
+#mods
+#skillEnd
+
+#skill MutewindTempestPlayer
+#set MutewindTempestPlayer
+#flags attack area duration
+#mods
+#set MutewindTempestImpactExplosionPlayer
+#flags attack area duration
+#mods
+#skillEnd
+
+#skill MutewindTempestSnowballPlayer
+#set MutewindTempestSnowballPlayer
+#flags attack melee area
+#mods
+#skillEnd
+
+#skill OakswornFlamePlayer
+#set OakswornFlamePlayer
+#flags area
+#mods
+#skillEnd
+
+#skill ParryDaggerPlayer
+#set ParryDaggerPlayer
+#flags attack melee area duration
+statMap = {
+	["base_maximum_active_block_distance_for_non_projectiles"] = {
+		skill("parryRangeNonProj", nil),
+		div = 10,
+	},
+	["base_maximum_active_block_distance_for_projectiles"] = {
+		skill("parryRangeProj", nil),
+		div = 10,
+	},
+},
+#mods
+#skillEnd
+
+#skill ParrySwordPlayer
+#set ParrySwordPlayer
+#flags attack melee area duration
+statMap = {
+	["base_maximum_active_block_distance_for_non_projectiles"] = {
+		skill("parryRangeNonProj", nil),
+		div = 10,
+	},
+	["base_maximum_active_block_distance_for_projectiles"] = {
+		skill("parryRangeProj", nil),
+		div = 10,
+	},
+},
+#mods
+#skillEnd
+
+#skill ParrySwordTwoHandPlayer
+#set ParrySwordTwoHandPlayer
+#flags attack melee area duration
+statMap = {
+	["base_maximum_active_block_distance_for_non_projectiles"] = {
+		skill("parryRangeNonProj", nil),
+		div = 10,
+	},
+	["base_maximum_active_block_distance_for_projectiles"] = {
+		skill("parryRangeProj", nil),
+		div = 10,
+	},
+},
+#mods
+#skillEnd
+
+#skill PerfectDrawPlayer
+#set PerfectDrawPlayer
+#flags attack melee area channelRelease
+#mods
+#set PerfectDrawSlashPlayer
+#flags attack melee area channelRelease
+#mods
+#skillEnd
+
+#skill PerfectSquallPlayer
+#set PerfectSquallPlayer
+#flags attack projectile duration channelRelease
+#mods
+#set PerfectSquallLargePlayer
+#flags attack projectile area duration channelRelease
+#mods
+#set PerfectSquallSmallPlayer
+#flags attack projectile area duration channelRelease
+#mods
+#skillEnd
+
+#skill PowerLeylinesPlayer
+#set PowerLeylinesPlayer
+#flags area
+#mods
+#skillEnd
+
+#skill PyromanticPactPlayer
+#set PyromanticPactPlayer
+#flags
+#mods
+#skillEnd
+
+#skill RadiancePlayer
+#set RadiancePlayer
+#flags area
+#mods
+#skillEnd
+
+#skill RedbladeForgeEruptionPlayer
+#set RedbladeForgeEruptionPlayer
+#flags attack area
+#mods
+#skillEnd
+
+#skill RedbladeForgeFlarePlayer
+#set RedbladeForgeFlarePlayer
+#flags attack area
+#mods
+#skillEnd
+
+#skill RedbladeForgePlayer
+#set RedbladeForgePlayer
+#flags attack area duration
+#mods
+#set RedbladeForgeImpactExplosionPlayer
+#flags attack area duration
+#mods
+#skillEnd
+
+#skill RedirectionPlayer
+#set RedirectionPlayer
+#flags attack melee area duration
+statMap = {
+	["base_maximum_active_block_distance_for_non_projectiles"] = {
+		skill("parryRangeNonProj", nil),
+		div = 10,
+	},
+	["base_maximum_active_block_distance_for_projectiles"] = {
+		skill("parryRangeProj", nil),
+		div = 10,
+	},
+},
+#mods
+#skillEnd
+
+#skill ReflectionPlayer
+#set ReflectionPlayer
+#flags spell
+#mods
+#skillEnd
+
+#skill ReleaseDartsPlayer
+#set ReleaseDartsPlayer
+#flags attack projectile
+#mods
+#skillEnd
+
+#skill ReleaseToxinsPlayer
+#set ReleaseToxinsPlayer
+#flags attack area duration
+#mods
+#set ReleaseToxinsGasExplosionPlayer
+#flags attack area duration
+#mods
+#skillEnd
+
+#skill SandDiskPlayer
+#set WeaponmasterEncrustSandDiskPlayer
+#flags attack area duration
+#mods
+#skillEnd
+
+#skill ScapegoatPlayer
+#set ScapegoatPlayer
+#flags
+#mods
+#skillEnd
+
+#skill SelfSacrificePlayer
+#set SelfSacrificePlayer
+#flags
+#mods
+#skillEnd
+
+#skill ShadowIllusionPlayer
+#set ShadowIllusionPlayer
+#flags duration
+#mods
+#skillEnd
+
+#skill ShadowIllusionSpawnPlayer
+#set ShadowIllusionSpawnPlayer
+#flags duration
+#mods
+#skillEnd
+
+#skill ShadowstepPlayer
+#set ShadowstepPlayer
+#flags spell duration
+#mods
+#skillEnd
+
+#skill ShrapnelTrapPlayer
+#set ShrapnelTrapPlayer
+#flags attack area
+statMap = {
+	["active_skill_impale_magnitude_+%_final"] = {
+		mod("ImpaleEffect", "MORE", nil),
+	},
+},
+#mods
+#skillEnd
+
+#skill ShrapnelTrapThrowPlayer
+#set ShrapnelTrapThrowPlayer
+#flags attack
+#mods
+#skillEnd
+
+#skill SiegeOfSandsPlayer
+#set SiegeOfSandsPlayer
+#flags attack melee area
+#mods
+#skillEnd
+
+#skill SiegeOfTimePlayer
+#set SiegeOfTimePlayer
+#flags attack melee area
+#mods
+#skillEnd
+
+#skill SiegeOfTimePlayerTimeFreeze
+#set SiegeOfTimePlayerTimeFreeze
+#flags spell area duration
+#mods
+#skillEnd
+
+#skill SirensScalesPlayer
+#set SirensScalesPlayer
+#flags
+#mods
+#skillEnd
+
+#skill SpiritOfNgamahuSpell
+#set SpiritOfNgamahuSpell
+#flags spell area duration
+#mods
+#skillEnd
+
+#skill SpiritsOfSoleraiPlayer
+#set SpiritsOfSoleraiPlayer
+#flags spell duration
+#mods
+#skillEnd
+
+#skill SpiritsOfSoleraiSpell
+#set SpiritsOfSoleraiSpell
+#flags spell area duration
+#mods
+#skillEnd
+
+#skill StoneWardActivePlayer
+#set StoneWardActivePlayer
+#flags
+#mods
+#skillEnd
+
+#skill StoneWardPlayer
+#set StoneWardPlayer
+#flags
+#mods
+#skillEnd
+
+#skill StormhuntPlayer
+#set StormhuntPlayer
+#flags attack melee area duration channelRelease
+#mods
+#skillEnd
+
+#skill StormshroudPlayer
+#set StormshroudPlayer
+#flags attack area duration
+statMap = {
+	["lightning_storm_hit_frequency_ms"] = {
+		skill("hitTimeOverride", nil),
+		div = 1000,
+	},
+	["lightning_storm_hit_prevention_duration_ms"] = {
+		skill("maxHitRatePerEnemy", nil),
+		div = 1000,
+	},
+},
+#mods
+#skillEnd
+
+#skill SulphiteGrenadePlayer
+#set SulphiteGrenadePlayer
+#flags attack projectile area duration
+#mods
+#skillEnd
+
+#skill SummonDominatedSpectrePlayer
+#set SummonDominatedSpectrePlayer
+#flags spell minion duration
+#mods
+#skillEnd
+
+#skill SummonSpiritOfNgamahuPlayer
+#set SummonSpiritOfNgamahuPlayer
+#flags spell duration
+#mods
+#skillEnd
+
+#skill SuspendInTimePlayer
+#set SuspendInTimePlayer
+#flags area duration
+#mods
+#skillEnd
+
+#skill TasaliosChargePlayer
+#set TasaliosChargePlayer
+#flags attack area
+statMap = {
+	["base_additional_damage_from_distance_+%_final"] = {
+		mod("Damage", "MORE", nil, 0, 0, { type = "DistanceRamp", ramp = {{0,0},{50,1}} }),
+	},
+},
+#mods
+#set TasaliosChargePlayerImplosion
+#flags attack area
+#mods
+#set TasaliosChargePlayerExplosion
+#flags attack area
+#mods
+#skillEnd
+
+#skill TearThroughRealityPlayer
+#set TearThroughRealityPlayer
+#flags attack melee area duration
+#mods
+#set TearThroughRealityFakeIgnitePlayer
+#flags attack melee area duration
+#mods
+#skillEnd
+
+#skill TrapConduitBeamPlayer
+#set TrapConduitBeamPlayer
+#flags attack area chaining
+#mods
+#skillEnd
+
+#skill TriggeredAcceleratedGrowthOnDrenchPlayer
+#set TriggeredAcceleratedGrowthOnDrenchPlayer
+#flags spell area
+#mods
+#skillEnd
+
+#skill TriggeredArcticTombPlayer
+#set TriggeredArcticTombPlayer
+#flags spell area
+#mods
+#skillEnd
+
+#skill TriggeredBloodMoonCrystalPlayer
+#set TriggeredBloodMoonCrystalPlayer
+#flags spell projectile area
+#mods
+#skillEnd
+
+#skill TriggeredBloodNovaFromLifeFlaskPlayer
+#set TriggeredBloodNovaFromLifeFlaskPlayer
+#flags attack area duration
+#mods
+#set TriggeredBloodNovaGroundFromLifeFlaskPlayer
+#flags attack area duration
+#mods
+#skillEnd
+
+#skill TriggeredBoneShrapnelOnPinPlayer
+#set TriggeredBoneShrapnelOnPinPlayer
+#flags spell area
+statMap = {
+	["active_skill_damage_+%_final_vs_unique_enemies"] = {
+		mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Unique" }),
+	},
+},
+#mods
+#skillEnd
+
+#skill TriggeredBuriedBladeFromFrenzyChargePlayer
+#set TriggeredBuriedBladeFromFrenzyChargePlayer
+#flags attack melee area duration
+#mods
+#skillEnd
+
+#skill TriggeredChargedflamePlayer
+#set TriggeredChargedflameLightningHitPlayer
+#flags attack area
+#mods
+#skillEnd
+
+#skill TriggeredCraterFromEnduranceChargePlayer
+#set TriggeredCraterFromEnduranceChargePlayer
+#flags attack melee area duration
+#mods
+#skillEnd
+
+#skill TriggeredElementalDischargeOnConsumeIgnitePlayer
+#set TriggeredElementalDischargeOnConsumeIgnitePlayer
+#flags spell area
+statMap = {
+	["elemental_discharge_no_physical_chaos_damage"] = {
+		flag("DealNoPhysical"),
+		flag("DealNoChaos"),
+	},
+},
+#mods
+#skillEnd
+
+#skill TriggeredFleshChunksOnKillPlayer
+#set TriggeredFleshChunksOnKillPlayer
+#flags attack projectile area
+#mods
+#skillEnd
+
+#skill TriggeredFrostflamePlayer
+#set TriggeredFrostfireColdHitPlayer
+#flags spell
+#mods
+#skillEnd
+
+#skill TriggeredIceFragmentsOnHitPlayer
+#set TriggeredIceFragmentsOnHitPlayer
+#flags attack projectile area
+#mods
+#skillEnd
+
+#skill TriggeredImpalingBladeOnStunPlayer
+#set TriggeredImpalingBladeOnStunPlayer
+#flags attack melee area
+#mods
+#skillEnd
+
+#skill TriggeredMoonbeamFromPowerChargePlayer
+#set TriggeredMoonbeamFromPowerChargePlayer
+#flags attack area
+#mods
+#skillEnd
+
+#skill TriggeredMountainsWakePlayer
+#set TriggeredMountainsWakePlayer
+#flags attack area
+#mods
+#skillEnd
+
+#skill TriggeredSandDiskBloodGroundPlayer
+#set TriggeredSandDiskBloodGroundPlayer
+#flags area duration
+#mods
+#skillEnd
+
+#skill TriggeredSkitteringStoneOnSlamPlayer
+#set TriggeredSkitteringStoneOnSlamPlayer
+#flags duration
+#mods
+#skillEnd
+
+#skill TriggeredThunderousImpactPlayer
+#set TriggeredThunderousImpactPlayer
+#flags attack area duration
+#mods
+#skillEnd
+
+#skill TriggeredToxicPustuleOnPoisonPlayer
+#set TriggeredToxicPustuleOnPoisonPlayer
+#flags attack area duration
+#mods
+#skillEnd
+
+#skill UniqueRendingDashPlayer
+#set UniqueRendingDashPlayer
+#flags attack melee area
+#mods
+#skillEnd
+
+#skill WarmthPlayer
+#set WarmthPlayer
+#flags aura
+#mods
+#skillEnd
+
+#skill WeaponmasterBloodLossReservationPlayer
+#set WeaponmasterBloodLossReservationPlayer
+#flags
+#mods
+#skillEnd
+
+#skill WeaponmasterTriggeredBladePillarPlayer
+#set WeaponmasterTriggeredBladePillarPlayer
+#flags attack melee area duration
+#mods
+#set TriggeredBladePillarZapPlayer
+#flags attack melee duration
+#mods
+#skillEnd
+
+#skill WerewolfPackPlayer
+#set WerewolfPackPlayer
+#flags spell minion
+#mods
+#skillEnd
 end

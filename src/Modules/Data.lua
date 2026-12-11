@@ -38,6 +38,7 @@ local itemTypes = {
 	"sceptre",
 	"sword",
 	"talisman",
+	"traptool",
 	"wand",
 	"body",
 	"gloves",
@@ -630,6 +631,7 @@ data.weaponTypeInfo = {
 	["Two Hand Mace"] = { oneHand = false, melee = true, flag = "Mace" },
 	["Two Hand Sword"] = { oneHand = false, melee = true, flag = "Sword" },
 	["Talisman"] = { oneHand = false, melee = true, flag = "Talisman" },
+	["TrapTool"] = { oneHand = false, melee = false, flag = "Trap", label = "Trap" },
 }
 data.unarmedWeaponData = {
 	[0] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 6 }, -- Scion
@@ -1119,7 +1121,7 @@ for gemId, gem in pairs(data.gems) do
     gem.name = sanitiseText(gem.name)
     setupGem(gem, gemId)
     local loc, _ = gemId:find('Vaal')
-	if loc then
+	if loc and gem.secondaryGrantedEffectId then -- not Vaal Standard, an ordinary gem
 		data.gemGrantedEffectIdForVaalGemId[gem.secondaryGrantedEffectId] = gemId
 		for otherGemId, otherGem in pairs(data.gems) do
 			if otherGem.grantedEffectId == gem.secondaryGrantedEffectId then
