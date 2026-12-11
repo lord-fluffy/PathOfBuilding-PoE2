@@ -237,6 +237,11 @@ function PassiveTreeClass:PassiveTree(treeVersion)
 			node.type = "AscendClassStart"
 			local ascendClass = self.ascendNameMap[node.ascendancyName].ascendClass
 			ascendClass.startNodeId = node.id
+			-- 1.0's Abyssal Lich has no version of the Lich's starting passive, so it isn't among that node's options below
+			local alternate = ascendClass.replaceBy and self.ascendNameMap[ascendClass.replaceBy]
+			if alternate then
+				alternate.ascendClass.startNodeId = node.id
+			end
 			if node.isSwitchable then
 				for ascName, _ in pairs(node.options) do
 					local option = self.ascendNameMap[ascName].ascendClass

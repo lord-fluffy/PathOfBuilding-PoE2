@@ -3694,6 +3694,7 @@ skills["TriggeredFanTheFlamesPlayer"] = {
 	name = "Fan the Flames",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Support/FanTheFlames.dds",
+	supportContext = "attack",
 	description = "Causes a fiery explosion in a cone behind the target, dealing Attack damage which is not based on your Weapon.",
 	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Fire] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.AttackInPlace] = true, [SkillType.Attack] = true, [SkillType.UseGlobalStats] = true, [SkillType.Cooldown] = true, [SkillType.NonWeaponAttack] = true, [SkillType.UseGlobalStats] = true, },
 	castTime = 0,
@@ -3752,6 +3753,9 @@ skills["TriggeredFanTheFlamesPlayer"] = {
 			baseFlags = {
 				nonWeaponAttack = true,
 				area = true,
+			},
+			baseMods = {
+				mod("TriggerChance", "BASE", 100, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }),
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 35 },
@@ -3843,6 +3847,7 @@ skills["TriggeredFanTheFlamesPlayerTwo"] = {
 	name = "Fan the Flames",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Support/FanTheFlames.dds",
+	supportContext = "attack",
 	description = "Causes a fiery explosion in a cone behind the target, dealing Attack damage which is not based on your Weapon.",
 	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Fire] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.AttackInPlace] = true, [SkillType.Attack] = true, [SkillType.UseGlobalStats] = true, [SkillType.Cooldown] = true, [SkillType.NonWeaponAttack] = true, [SkillType.UseGlobalStats] = true, },
 	castTime = 0,
@@ -3901,6 +3906,9 @@ skills["TriggeredFanTheFlamesPlayerTwo"] = {
 			baseFlags = {
 				nonWeaponAttack = true,
 				area = true,
+			},
+			baseMods = {
+				mod("TriggerChance", "BASE", 100, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }),
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 35 },
@@ -10335,6 +10343,7 @@ skills["TriggeredFanTheFlamesSpellPlayer"] = {
 	name = "Fan the Flames",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Support/FanTheFlames.dds",
+	supportContext = "spell",
 	description = "Causes a fiery explosion in a cone behind the target.",
 	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Fire] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.AttackInPlace] = true, [SkillType.UseGlobalStats] = true, [SkillType.Cooldown] = true, [SkillType.Spell] = true, },
 	castTime = 0,
@@ -10393,6 +10402,9 @@ skills["TriggeredFanTheFlamesSpellPlayer"] = {
 			baseFlags = {
 				spell = true,
 				area = true,
+			},
+			baseMods = {
+				mod("TriggerChance", "BASE", 100, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }),
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 35 },
@@ -10458,6 +10470,7 @@ skills["TriggeredFanTheFlamesSpellPlayerTwo"] = {
 	name = "Fan the Flames",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Support/FanTheFlames.dds",
+	supportContext = "spell",
 	description = "Causes a fiery explosion in a cone behind the target.",
 	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Fire] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.AttackInPlace] = true, [SkillType.UseGlobalStats] = true, [SkillType.Cooldown] = true, [SkillType.Spell] = true, },
 	castTime = 0,
@@ -10516,6 +10529,9 @@ skills["TriggeredFanTheFlamesSpellPlayerTwo"] = {
 			baseFlags = {
 				spell = true,
 				area = true,
+			},
+			baseMods = {
+				mod("TriggerChance", "BASE", 100, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }),
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 35 },

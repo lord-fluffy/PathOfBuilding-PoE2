@@ -223,6 +223,11 @@ directiveTable.skill = function(state, args, out)
 	skill.baseGrantedEffectStatSet = { }
 	skill.levels = { }
 	skill.sets = { }
+	-- 1.0: a support grants its skill twice, for Attacks and for Spells; the one matching the supported skill is used
+	local context = granted.ActiveSkill and (granted.ActiveSkill.DisplayName:match("<<support_context_(%a+)>>") or granted.Id:match("^TriggeredLivingLightning(%a+)Player"))
+	if context then
+		out:write('\tsupportContext = "', context:lower(), '",\n')
+	end
 	skill.setIndex = 1
 	skill.addSkillTypes = state.addSkillTypes
 	state.addSkillTypes = nil

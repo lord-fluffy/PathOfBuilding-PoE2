@@ -879,6 +879,23 @@ local function adoptRenamedSkillGroup(build, grantedSkill, grantedSkills, remove
 	end
 end
 
+-- 1.0: supports like Mana Flare and Fan the Flames grant their skill twice, for Attacks and for Spells ("Trigger the
+-- Matching Mana Flare skill"). Only the one matching the group's own skills is created; both when none of them says.
+local function matchesSupportContext(group, grantedEffect)
+	if not grantedEffect.supportContext then
+		return true
+	end
+	local has = { }
+	for _, gem in ipairs(group.gemList) do
+		local effect = gem.enabled and (gem.gemData and gem.gemData.grantedEffect or gem.grantedEffect)
+		if effect and not effect.support and effect.skillTypes then
+			has.attack = has.attack or effect.skillTypes[SkillType.Attack]
+			has.spell = has.spell or effect.skillTypes[SkillType.Spell]
+		end
+	end
+	return has[grantedEffect.supportContext] or not (has.attack or has.spell)
+end
+
 local grantedSkillGroupStateFields = { "label", "enabled", "includeInFullDPS", "groupCount", "set1", "set2", "set3", "mainActiveSkill", "mainActiveSkillCalcs" }
 local function cacheGrantedSkillGroupState(build, group)
 	local sourceSlot = (group.sourceItem or group.source == "Default Attack") and group.slot and build.itemsTab.slots[group.slot]
@@ -2398,7 +2415,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 					if gemInstance.enabled and (gemInstance.gemData or gemInstance.grantedEffect) then
 						local grantedEffectList = gemInstance.gemData and gemInstance.gemData.grantedEffectList or { gemInstance.grantedEffect }
 						for index, grantedEffect in ipairs(grantedEffectList) do
-							if not grantedEffect.support and not grantedEffect.hideFromSideBar and (not grantedEffect.hasGlobalEffect or gemInstance["enableGlobal"..index]) then
+							if not grantedEffect.support and not grantedEffect.hideFromSideBar and matchesSupportContext(group, grantedEffect) and (not grantedEffect.hasGlobalEffect or gemInstance["enableGlobal"..index]) then
 								slotHasActiveSkill = true
 								if gemInstance.gemData and not virtuousMoteSkillCounted[gemInstance] and not (group.gemList[gemIndex].fromNode or group.gemList[gemIndex].fromTree or group.gemList[gemIndex].fromItem) then
 									virtuousMoteSkillCounted[gemInstance] = true

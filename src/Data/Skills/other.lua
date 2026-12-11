@@ -4959,7 +4959,7 @@ skills["ElementalExpressionTriggeredPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "elemental_expression_statset_1",
 			baseFlags = {
-				spell = true,
+				attack = true,
 				area = true,
 			},
 			constantStats = {
@@ -5018,7 +5018,7 @@ skills["ElementalExpressionTriggeredPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "elemental_expression_statset_2",
 			baseFlags = {
-				spell = true,
+				attack = true,
 				projectile = true,
 			},
 			constantStats = {
@@ -5080,7 +5080,7 @@ skills["ElementalExpressionTriggeredPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "elemental_expression_statset_3",
 			baseFlags = {
-				spell = true,
+				attack = true,
 				chaining = true,
 			},
 			constantStats = {

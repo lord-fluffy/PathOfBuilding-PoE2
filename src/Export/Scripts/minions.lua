@@ -152,6 +152,12 @@ directiveTable.skill = function(state, args, out)
 	table.insert(state.extraSkillList, args)
 end
 
+-- #firstSkill <SkillId>
+-- A skill the gem gives the monster rather than the monster's own data (1.0's Living Lightning), listed before its others
+directiveTable.firstSkill = function(state, args, out)
+	state.firstSkill = args
+end
+
 -- #emit
 directiveTable.emit = function(state, args, out)
 
@@ -332,6 +338,10 @@ directiveTable.emit = function(state, args, out)
 	end
 	out:write('\t},\n')
 	out:write('\tskillList = {\n')
+	if state.firstSkill then
+		out:write('\t\t"', state.firstSkill, '",\n')
+		state.firstSkill = nil
+	end
 	for _, grantedEffect in ipairs(monsterVariety.GrantedEffects) do
 		out:write('\t\t"', grantedEffect.Id, '",\n')
 	end

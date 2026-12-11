@@ -5896,6 +5896,7 @@ skills["CloudOfVipersAttackPlayer"] = {
 	name = "Cloud of Vipers",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
+	supportContext = "attack",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Physical] = true, [SkillType.Unleashable] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.Sustained] = true, [SkillType.Hit] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Totemable] = true, [SkillType.Nature] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -6014,6 +6015,7 @@ skills["CloudOfVipersSpellPlayer"] = {
 	name = "Cloud of Vipers",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
+	supportContext = "spell",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Physical] = true, [SkillType.Unleashable] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.Sustained] = true, [SkillType.Hit] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Totemable] = true, [SkillType.Nature] = true, },
 	castTime = 1,
 	qualityStats = {
