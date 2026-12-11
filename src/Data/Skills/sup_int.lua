@@ -66,9 +66,10 @@ skills["SupportExplosiveGrowthPlayerTwo"] = {
 	}
 }
 skills["TriggeredExplosiveGrowthPlayerTwo"] = {
-	name = "Accelerated Growth (<<support_context_spell>>)",
+	name = "Accelerated Growth",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ExplosiveGrowthSkillIcon.dds",
+	supportContext = "spell",
 	description = "Spawn a verdant flower that grows and explodes.",
 	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.AttackInPlace] = true, [SkillType.Spell] = true, [SkillType.Physical] = true, },
 	castTime = 0,
@@ -217,9 +218,10 @@ skills["SupportExplosiveGrowthPlayer"] = {
 	}
 }
 skills["TriggeredExplosiveGrowthPlayer"] = {
-	name = "Accelerated Growth (<<support_context_spell>>)",
+	name = "Accelerated Growth",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ExplosiveGrowthSkillIcon.dds",
+	supportContext = "spell",
 	description = "Spawn a verdant flower that grows and explodes.",
 	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.AttackInPlace] = true, [SkillType.Spell] = true, [SkillType.Physical] = true, },
 	castTime = 0,
@@ -271,7 +273,7 @@ skills["TriggeredExplosiveGrowthPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Accelerated Growth ()",
+			label = "Accelerated Growth",
 			incrementalEffectiveness = 0.17000000178814,
 			damageIncrementalEffectiveness = 0.010599999688566,
 			statDescriptionScope = "triggered_explosive_growth",
@@ -1396,9 +1398,10 @@ skills["SupportCatalysingElementsPlayer"] = {
 	}
 }
 skills["TriggeredCatalysingDischargePlayer"] = {
-	name = "Catalysing Discharge (<<support_context_spell>>)",
+	name = "Catalysing Discharge",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ElementalDischargeSkillIcon.dds",
+	supportContext = "spell",
 	description = "Triggered when supported skill is boosted by an Elemental Ground Surface to deal damage of the matching Element.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Triggerable] = true, [SkillType.Cooldown] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.Cold] = true, [SkillType.Fire] = true, [SkillType.Lightning] = true, [SkillType.UseGlobalStats] = true, },
 	castTime = 0,
@@ -1450,7 +1453,7 @@ skills["TriggeredCatalysingDischargePlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Catalysing Discharge ()",
+			label = "Catalysing Discharge",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_elemental_discharge",
 			baseFlags = {
@@ -2280,7 +2283,7 @@ skills["SupportDeadlyCurrentPlayer"] = {
 	}
 }
 skills["TriggeredDeadlyCurrentPlayer"] = {
-	name = "Coursing Current (<<support_context_spell>>)",
+	name = "Coursing Current",
 	hidden = true,
 	icon = "Art/2DItems/Gems/New/NewSupport/DeadlyCurrentSupportGem.dds",
 	supportContext = "spell",
@@ -2335,7 +2338,7 @@ skills["TriggeredDeadlyCurrentPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Coursing Current ()",
+			label = "Coursing Current",
 			baseEffectiveness = 1.3999999761581,
 			incrementalEffectiveness = 0.12999999523163,
 			damageIncrementalEffectiveness = 0.0074000000022352,
@@ -3475,7 +3478,7 @@ skills["SupportShockingRiftPlayer"] = {
 	}
 }
 skills["TriggeredShockingRiftPlayer"] = {
-	name = "Shocking Rift (<<support_context_spell>>)",
+	name = "Shocking Rift",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
 	supportContext = "spell",
@@ -4016,7 +4019,6 @@ skills["SupportEmpoweredSparksPlayerTwo"] = {
 		},
 	}
 }
-
 skills["TriggeredEmpoweredSparkPlayer"] = {
 	name = "Spark",
 	hidden = true,
@@ -6412,6 +6414,7 @@ skills["TriggeredLivingLightningAttackPlayer"] = {
 	minionList = {
 		"LivingLightning",
 	},
+	supportContext = "attack",
 	description = "Summons a Living Lightning which uses the Matching Living Bolt skill.",
 	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Lightning] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Limit] = true, [SkillType.Duration] = true, [SkillType.Cooldown] = true, },
 	castTime = 0,
@@ -6536,8 +6539,9 @@ skills["TriggeredLivingLightningSpellPlayer"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/LivingLightningSkill.dds",
 	minionList = {
-		"LivingLightning",
+		"LivingLightningSpell",
 	},
+	supportContext = "spell",
 	description = "Summons a Living Lightning which uses the Matching Living Bolt skill.",
 	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Lightning] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Limit] = true, [SkillType.Duration] = true, [SkillType.Cooldown] = true, },
 	castTime = 0,
@@ -6693,6 +6697,7 @@ skills["TriggeredLivingLightningAttackPlayerTwo"] = {
 	minionList = {
 		"LivingLightningTwo",
 	},
+	supportContext = "attack",
 	description = "Summons a Living Lightning which uses the Matching Living Bolt skill.",
 	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Lightning] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Limit] = true, [SkillType.Duration] = true, [SkillType.Cooldown] = true, },
 	castTime = 0,
@@ -6748,6 +6753,14 @@ skills["TriggeredLivingLightningAttackPlayerTwo"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_living_lightning",
 			statMap = {
+				["minion_1%_damage_+%_per_X_player_strength"] = {
+					mod("MinionModifier", "LIST", { mod = mod("Damage", "INC", nil, 0, 0, { type = "PerStat", stat = "Str", actor = "parent", div = 5 }) }),
+					div = 5,
+				},
+				["active_skill_minion_1%_attack_speed_+%_per_X_player_dexterity"] = {
+					mod("MinionModifier", "LIST", { mod = mod("Speed", "INC", nil, ModFlag.Attack, 0, { type = "PerStat", stat = "Dex", actor = "parent", div = 10 }) }),
+					div = 10,
+				},
 				["living_lightning_maximum_number_of_attacks"] = {
 				mod("MinionModifier", "LIST", { mod = mod("RepeatCount", "BASE", nil), }),
 				},
@@ -6817,8 +6830,9 @@ skills["TriggeredLivingLightningSpellPlayerTwo"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/LivingLightningSkill.dds",
 	minionList = {
-		"LivingLightning",
+		"LivingLightningSpellTwo",
 	},
+	supportContext = "spell",
 	description = "Summons a Living Lightning which uses the Matching Living Bolt skill.",
 	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Lightning] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Limit] = true, [SkillType.Duration] = true, [SkillType.Cooldown] = true, },
 	castTime = 0,
@@ -6874,6 +6888,14 @@ skills["TriggeredLivingLightningSpellPlayerTwo"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_living_lightning",
 			statMap = {
+				["minion_1%_damage_+%_per_X_player_strength"] = {
+					mod("MinionModifier", "LIST", { mod = mod("Damage", "INC", nil, 0, 0, { type = "PerStat", stat = "Str", actor = "parent", div = 5 }) }),
+					div = 5,
+				},
+				["active_skill_minion_1%_attack_speed_+%_per_X_player_dexterity"] = {
+					mod("MinionModifier", "LIST", { mod = mod("Speed", "INC", nil, ModFlag.Attack, 0, { type = "PerStat", stat = "Dex", actor = "parent", div = 10 }) }),
+					div = 10,
+				},
 				["living_lightning_maximum_number_of_attacks"] = {
 				mod("MinionModifier", "LIST", { mod = mod("RepeatCount", "BASE", nil), }),
 				},
@@ -7101,9 +7123,10 @@ skills["SupportManaFlarePlayer"] = {
 	}
 }
 skills["TriggeredManaFlarePlayer"] = {
-	name = "Mana Flare (<<support_context_spell>>)",
+	name = "Mana Flare",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
+	supportContext = "spell",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Triggerable] = true, [SkillType.Cooldown] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.UseGlobalStats] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -7115,7 +7138,7 @@ skills["TriggeredManaFlarePlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Mana Flare ()",
+			label = "Mana Flare",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_mana_flare",
 			statMap = {
@@ -8428,7 +8451,7 @@ skills["SupportStaticShocksPlayer"] = {
 	}
 }
 skills["TriggeredStaticShocksPlayer"] = {
-	name = "Static Shocks (<<support_context_spell>>)",
+	name = "Static Shocks",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Support/GroundingShocksSupport.dds",
 	supportContext = "spell",
@@ -8483,7 +8506,7 @@ skills["TriggeredStaticShocksPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Static Shocks ()",
+			label = "Static Shocks",
 			baseEffectiveness = 0.60000002384186,
 			incrementalEffectiveness = 0.12999999523163,
 			damageIncrementalEffectiveness = 0.008899999782443,
@@ -9392,9 +9415,10 @@ skills["SupportAdditionalRemnantTwoPlayer"] = {
 	}
 }
 skills["TriggeredExplosiveGrowthAttackPlayer"] = {
-	name = "Accelerated Growth (<<support_context_attack>>)",
+	name = "Accelerated Growth",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ExplosiveGrowthSkillIcon.dds",
+	supportContext = "attack",
 	description = "Spawn a verdant flower that grows and explodes for Attack damage.",
 	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.AttackInPlace] = true, [SkillType.Attack] = true, [SkillType.NonWeaponAttack] = true, [SkillType.UseGlobalStats] = true, },
 	castTime = 0,
@@ -9446,10 +9470,12 @@ skills["TriggeredExplosiveGrowthAttackPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Accelerated Growth ()",
+			label = "Accelerated Growth",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_explosive_growth",
 			baseFlags = {
+				attack = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 18 },
@@ -9600,9 +9626,10 @@ skills["SupportCalculatedTrapsPlayer"] = {
 	}
 }
 skills["TriggeredCatalysingDischargeAttackPlayer"] = {
-	name = "Catalysing Discharge (<<support_context_attack>>)",
+	name = "Catalysing Discharge",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ElementalDischargeSkillIcon.dds",
+	supportContext = "attack",
 	description = "Triggered when supported skill is boosted by an Elemental Ground Surface to deal Attack damage which is not based on your Weapon's damage of the matching Element.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Triggerable] = true, [SkillType.Cooldown] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.Cold] = true, [SkillType.Fire] = true, [SkillType.Lightning] = true, [SkillType.NonWeaponAttack] = true, [SkillType.UseGlobalStats] = true, },
 	castTime = 0,
@@ -9654,10 +9681,12 @@ skills["TriggeredCatalysingDischargeAttackPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Catalysing Discharge ()",
+			label = "Catalysing Discharge",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_elemental_discharge",
 			baseFlags = {
+				attack = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
@@ -9718,6 +9747,8 @@ skills["TriggeredCatalysingDischargeAttackPlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "triggered_elemental_discharge",
 			baseFlags = {
+				attack = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
@@ -9780,6 +9811,8 @@ skills["TriggeredCatalysingDischargeAttackPlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "triggered_elemental_discharge",
 			baseFlags = {
+				attack = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
@@ -9842,6 +9875,8 @@ skills["TriggeredCatalysingDischargeAttackPlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "triggered_elemental_discharge",
 			baseFlags = {
+				attack = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
@@ -9932,9 +9967,10 @@ skills["SupportColdInhibitionPlayer"] = {
 	}
 }
 skills["TriggeredDeadlyCurrentAttackPlayer"] = {
-	name = "Coursing Current (<<support_context_attack>>)",
+	name = "Coursing Current",
 	hidden = true,
 	icon = "Art/2DItems/Gems/New/NewSupport/DeadlyCurrentSupportGem.dds",
+	supportContext = "attack",
 	description = "Sends a Chaining Lightning Projectile from the Shocked enemy towards a nearby Drenched enemy, dealing Attack damage.",
 	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Hit] = true, [SkillType.Lightning] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.AttackInPlace] = true, [SkillType.Attack] = true, [SkillType.Projectile] = true, [SkillType.ProjectilesNotFromUser] = true, [SkillType.Chains] = true, [SkillType.NonWeaponAttack] = true, [SkillType.Cooldown] = true, [SkillType.UseGlobalStats] = true, },
 	castTime = 0,
@@ -9986,10 +10022,13 @@ skills["TriggeredDeadlyCurrentAttackPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Coursing Current ()",
+			label = "Coursing Current",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_deadly_current",
 			baseFlags = {
+				attack = true,
+				projectile = true,
+				chaining = true,
 			},
 			constantStats = {
 				{ "number_of_chains", 6 },
@@ -10139,6 +10178,8 @@ skills["TriggeredBoneSpirePlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "triggered_bone_spire",
 			baseFlags = {
+				spell = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 10 },
@@ -10230,9 +10271,10 @@ skills["SupportDecayPlayer"] = {
 	}
 }
 skills["TriggeredShockingRiftAttackPlayer"] = {
-	name = "Shocking Rift (<<support_context_attack>>)",
+	name = "Shocking Rift",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
+	supportContext = "attack",
 	description = "Pull enemies in and pulse Lightning damage, Hindering enemies Hit. Each pulse increases in damage, with the final pulse dealing additional damage.",
 	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Area] = true, [SkillType.Sustained] = true, [SkillType.Lightning] = true, [SkillType.AttackInPlace] = true, [SkillType.Hit] = true, [SkillType.Attack] = true, [SkillType.NonWeaponAttack] = true, [SkillType.UseGlobalStats] = true, },
 	castTime = 0,
@@ -10288,6 +10330,8 @@ skills["TriggeredShockingRiftAttackPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_shocking_rift",
 			baseFlags = {
+				attack = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
@@ -10355,6 +10399,8 @@ skills["TriggeredShockingRiftAttackPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_shocking_rift",
 			baseFlags = {
+				attack = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
@@ -10565,6 +10611,8 @@ skills["TriggeredLightningBurstPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_lightning_burst",
 			baseFlags = {
+				attack = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
@@ -10746,6 +10794,8 @@ skills["DoomBlastPlayerTwo"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "doom_blast",
 			baseFlags = {
+				spell = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
@@ -10925,6 +10975,8 @@ skills["TriggeredLunarBombardmentPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_empowered_moonbeam",
 			baseFlags = {
+				attack = true,
+				area = true,
 			},
 			constantStats = {
 				{ "wolf_lunar_blessing_beam_attack_delay_ms", 950 },
@@ -11080,6 +11132,10 @@ skills["TriggeredLundarasGalePlayer"] = {
 			damageIncrementalEffectiveness = 0.0068999999202788,
 			statDescriptionScope = "hurricane",
 			baseFlags = {
+				spell = true,
+				projectile = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 2000 },
@@ -11150,9 +11206,10 @@ skills["TriggeredLundarasGalePlayer"] = {
 	}
 }
 skills["TriggeredExplosiveGrowthAttackPlayerTwo"] = {
-	name = "Accelerated Growth (<<support_context_attack>>)",
+	name = "Accelerated Growth",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ExplosiveGrowthSkillIcon.dds",
+	supportContext = "attack",
 	description = "Spawn a verdant flower that grows and explodes for Attack damage.",
 	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.AttackInPlace] = true, [SkillType.Attack] = true, [SkillType.NonWeaponAttack] = true, [SkillType.UseGlobalStats] = true, },
 	castTime = 0,
@@ -11208,6 +11265,8 @@ skills["TriggeredExplosiveGrowthAttackPlayerTwo"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_explosive_growth",
 			baseFlags = {
+				attack = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 25 },
@@ -11296,9 +11355,10 @@ skills["SupportManaFlareTwoPlayer"] = {
 	}
 }
 skills["TriggeredManaFlareTwoPlayer"] = {
-	name = "Mana Flare (<<support_context_spell>>)",
+	name = "Mana Flare",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
+	supportContext = "spell",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Triggerable] = true, [SkillType.Cooldown] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.UseGlobalStats] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -11310,10 +11370,19 @@ skills["TriggeredManaFlareTwoPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Mana Flare ()",
+			label = "Mana Flare",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_mana_flare",
+			statMap = {
+				["support_mana_flare_%_of_current_mana_consumed"] = {
+					mod("FireMin", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Mana", percentVar = "CurrentManaPercentage" }),
+					mod("FireMax", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Mana", percentVar = "CurrentManaPercentage" }),
+					div = 100,
+				},
+			},
 			baseFlags = {
+				spell = true,
+				area = true,
 			},
 			constantStats = {
 				{ "support_mana_flare_%_of_current_mana_consumed", 25 },
@@ -11329,9 +11398,10 @@ skills["TriggeredManaFlareTwoPlayer"] = {
 	}
 }
 skills["TriggeredManaFlareTwoAttackPlayer"] = {
-	name = "Mana Flare(<<support_context_attack>>)",
+	name = "Mana Flare",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
+	supportContext = "attack",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Triggerable] = true, [SkillType.Cooldown] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.UseGlobalStats] = true, [SkillType.NonWeaponAttack] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -11343,10 +11413,19 @@ skills["TriggeredManaFlareTwoAttackPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Mana Flare()",
+			label = "Mana Flare",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_mana_flare",
+			statMap = {
+				["support_mana_flare_%_of_current_mana_consumed"] = {
+					mod("FireMin", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Mana", percentVar = "CurrentManaPercentage" }),
+					mod("FireMax", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Mana", percentVar = "CurrentManaPercentage" }),
+					div = 100,
+				},
+			},
 			baseFlags = {
+				attack = true,
+				area = true,
 			},
 			constantStats = {
 				{ "support_mana_flare_%_of_current_mana_consumed", 25 },
@@ -11364,9 +11443,10 @@ skills["TriggeredManaFlareTwoAttackPlayer"] = {
 	}
 }
 skills["TriggeredManaFlareAttackPlayer"] = {
-	name = "Mana Flare(<<support_context_attack>>)",
+	name = "Mana Flare",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
+	supportContext = "attack",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Triggerable] = true, [SkillType.Cooldown] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.UseGlobalStats] = true, [SkillType.NonWeaponAttack] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -11378,10 +11458,23 @@ skills["TriggeredManaFlareAttackPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Mana Flare()",
+			label = "Mana Flare",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_mana_flare",
+			statMap = {
+				["support_mana_flare_%_of_current_mana_consumed"] = {
+					mod("FireMin", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Mana", percentVar = "CurrentManaPercentage" }),
+					mod("FireMax", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Mana", percentVar = "CurrentManaPercentage" }),
+					div = 100,
+				},
+			},
 			baseFlags = {
+				attack = true,
+				area = true,
+			},
+			baseMods = {
+				skill("triggerOnCrit", true),
+				skill("chanceToTriggerOnCrit", 100),
 			},
 			constantStats = {
 				{ "support_mana_flare_%_of_current_mana_consumed", 25 },
@@ -11567,6 +11660,8 @@ skills["TriggeredReprievePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_slow_reprieve",
 			baseFlags = {
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 35 },
@@ -11778,9 +11873,10 @@ skills["SupportSplinteringIcePlayer"] = {
 	}
 }
 skills["TriggeredSupportSplinteringIceIceFragmentSpellPlayer"] = {
-	name = "Ice Fragments (<<support_context_spell>>)",
+	name = "Ice Fragments",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/IceFragmentsSkillIcon.dds",
+	supportContext = "spell",
 	description = "Projectiles which explode to deal Spell Cold Damage in an area after a short delay.",
 	skillTypes = { [SkillType.InbuiltTrigger] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.Hit] = true, [SkillType.Projectile] = true, [SkillType.ProjectileNoCollision] = true, [SkillType.DetonatesAfterTime] = true, [SkillType.Area] = true, [SkillType.Cold] = true, [SkillType.AttackInPlace] = true, [SkillType.Fragment] = true, [SkillType.IceFragment] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Spell] = true, [SkillType.Cooldown] = true, },
 	castTime = 0,
@@ -11832,12 +11928,15 @@ skills["TriggeredSupportSplinteringIceIceFragmentSpellPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Ice Fragments ()",
+			label = "Ice Fragments",
 			baseEffectiveness = 1.3999999761581,
 			incrementalEffectiveness = 0.12999999523163,
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "ice_fragments",
 			baseFlags = {
+				spell = true,
+				projectile = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 18 },
@@ -11909,9 +12008,10 @@ skills["TriggeredSupportSplinteringIceIceFragmentSpellPlayer"] = {
 	}
 }
 skills["TriggeredSupportSplinteringIceIceFragmentAttackPlayer"] = {
-	name = "Ice Fragments (<<support_context_attack>>)",
+	name = "Ice Fragments",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/IceFragmentsSkillIcon.dds",
+	supportContext = "attack",
 	description = "Projectiles which explode to deal Attack Cold Damage in an area after a short delay.",
 	skillTypes = { [SkillType.InbuiltTrigger] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.Hit] = true, [SkillType.Projectile] = true, [SkillType.ProjectileNoCollision] = true, [SkillType.DetonatesAfterTime] = true, [SkillType.Area] = true, [SkillType.Cold] = true, [SkillType.AttackInPlace] = true, [SkillType.Fragment] = true, [SkillType.IceFragment] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Attack] = true, [SkillType.RangedAttack] = true, [SkillType.Cooldown] = true, },
 	castTime = 0,
@@ -11963,10 +12063,13 @@ skills["TriggeredSupportSplinteringIceIceFragmentAttackPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Ice Fragments ()",
+			label = "Ice Fragments",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "ice_fragments",
 			baseFlags = {
+				attack = true,
+				projectile = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 18 },
@@ -12033,9 +12136,10 @@ skills["TriggeredSupportSplinteringIceIceFragmentAttackPlayer"] = {
 	}
 }
 skills["TriggeredStaticShocksAttackPlayer"] = {
-	name = "Static Shocks (<<support_context_attack>>)",
+	name = "Static Shocks",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Support/GroundingShocksSupport.dds",
+	supportContext = "attack",
 	description = "Attaches a Static Shock to a target that pulses Lightning Attack damage which is not based on your Weapon's damage to the attached target and nearby enemies. Targets can have a maximum of one Static Shock attached to them.",
 	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Lightning] = true, [SkillType.AttackInPlace] = true, [SkillType.Cooldown] = true, [SkillType.Sustained] = true, [SkillType.Attack] = true, [SkillType.Duration] = true, [SkillType.NonWeaponAttack] = true, [SkillType.UseGlobalStats] = true, },
 	castTime = 0,
@@ -12087,12 +12191,15 @@ skills["TriggeredStaticShocksAttackPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Static Shocks ()",
+			label = "Static Shocks",
 			baseEffectiveness = 0.60000002384186,
 			incrementalEffectiveness = 0.12999999523163,
 			damageIncrementalEffectiveness = 0.008899999782443,
 			statDescriptionScope = "triggered_grounding_shocks",
 			baseFlags = {
+				attack = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 4000 },
@@ -12243,6 +12350,8 @@ skills["TriggeredVolatileShadesExplosionPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_volatile_shades_explosion",
 			baseFlags = {
+				attack = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 16 },
@@ -12387,6 +12496,8 @@ skills["TriggeredWastingHexPlayer"] = {
 			damageIncrementalEffectiveness = 0.010599999688566,
 			statDescriptionScope = "triggered_wasting_hex",
 			baseFlags = {
+				spell = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 8000 },

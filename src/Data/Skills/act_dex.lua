@@ -11569,6 +11569,7 @@ skills["BonespearFieldPlayer"] = {
 		["Spear"] = true,
 		["Staff"] = true,
 		["Talisman"] = true,
+		["TrapTool"] = true,
 		["Two Hand Axe"] = true,
 		["Two Hand Mace"] = true,
 		["Two Hand Sword"] = true,
@@ -11627,6 +11628,10 @@ skills["BonespearFieldPlayer"] = {
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "bonespear_field_statset_0",
 			baseFlags = {
+				attack = true,
+				melee = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "bonespear_field_maximum_active_spears", 60 },
@@ -11689,7 +11694,16 @@ skills["BonespearFieldPlayer"] = {
 			label = "Explosion",
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "bonespear_field_statset_1",
+			statMap = {
+				["active_skill_impale_magnitude_+%_final"] = {
+					mod("ImpaleEffect", "MORE", nil),
+				},
+			},
 			baseFlags = {
+				attack = true,
+				melee = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "bonespear_field_maximum_active_spears", 60 },
@@ -11926,6 +11940,7 @@ skills["SerpentBearerNovaPlayer"] = {
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "serpent_bearer_nova",
 			baseFlags = {
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 15 },
@@ -12052,6 +12067,9 @@ skills["BlazingVortexPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "blazing_vortex_statset_0",
 			baseFlags = {
+				attack = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 10 },
@@ -12123,6 +12141,9 @@ skills["BlazingVortexPlayer"] = {
 			damageIncrementalEffectiveness = 0.010599999688566,
 			statDescriptionScope = "blazing_vortex_statset_1",
 			baseFlags = {
+				attack = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 10 },

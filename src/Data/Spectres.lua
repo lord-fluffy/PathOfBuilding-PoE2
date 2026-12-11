@@ -23800,7 +23800,6 @@ minions["Metadata/Monsters/Quadrilla/IcyQuadrillaBossMinion2"] = {
 	monsterTags = { "beast", "fast_movement", "mammal_beast", "MonsterBlunt_onhit_audio", "not_dex", "not_int", "red_blood", "very_fast_movement", },
 	extraFlags = {
 		recommendedBeast = true,
-		recommendedBeast = true,
 	},
 	life = 2.5,
 	baseDamageIgnoresAttackSpeed = true,
@@ -24393,7 +24392,6 @@ minions["Metadata/Monsters/Goblins/Beast/FireBeastBoss/FireBeastBossMinion2"] = 
 	name = "Morvak, the Infernal",
 	monsterTags = { "beast", "fast_movement", "fire", "mammal_beast", "not_dex", "not_int", "Slice1HMetal_onhit_audio", },
 	extraFlags = {
-		recommendedBeast = true,
 		recommendedBeast = true,
 	},
 	life = 3.13,

@@ -5958,6 +5958,7 @@ skills["TriggeredBladePillarOnHitPlayer"] = {
 	name = "Buried Blade",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/BuriedBladeSkillIcon.dds",
+	fromItem = true,
 	description = "A blade erupts from the ground, damaging nearby enemies and persisting for a duration. Blades can be charged by Chaining Lightning beams, causing them to fire their own Chain Lightning at nearby targets.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.AttackInPlace] = true, [SkillType.Limit] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Sustained] = true, [SkillType.Duration] = true, [SkillType.BuriedBlade] = true, [SkillType.SkillGrantedBySupport] = true, },
 	weaponTypes = {
@@ -6027,6 +6028,10 @@ skills["TriggeredBladePillarOnHitPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_blade_pillar_statset_0",
 			baseFlags = {
+				attack = true,
+				melee = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 8000 },
@@ -6089,6 +6094,9 @@ skills["TriggeredBladePillarOnHitPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_blade_pillar_statset_1",
 			baseFlags = {
+				attack = true,
+				melee = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 8000 },
@@ -6270,9 +6278,10 @@ skills["SupportCloudOfVipersPlayer"] = {
 	}
 }
 skills["CloudOfVipersAttackPlayer"] = {
-	name = "Cloud of Vipers (<<support_context_attack>>)",
+	name = "Cloud of Vipers",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
+	supportContext = "attack",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Physical] = true, [SkillType.Unleashable] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.Sustained] = true, [SkillType.Hit] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Totemable] = true, [SkillType.Nature] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -6323,10 +6332,13 @@ skills["CloudOfVipersAttackPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Cloud of Vipers ()",
+			label = "Cloud of Vipers",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "cloud_of_vipers",
 			baseFlags = {
+				attack = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "cloud_of_vipers_maximum_number_of_vipers_allowed", 2 },
@@ -6385,9 +6397,10 @@ skills["CloudOfVipersAttackPlayer"] = {
 	}
 }
 skills["CloudOfVipersSpellPlayer"] = {
-	name = "Cloud of Vipers (<<support_context_spell>>)",
+	name = "Cloud of Vipers",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
+	supportContext = "spell",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Physical] = true, [SkillType.Unleashable] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.Sustained] = true, [SkillType.Hit] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Totemable] = true, [SkillType.Nature] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -6438,12 +6451,15 @@ skills["CloudOfVipersSpellPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Cloud of Vipers ()",
+			label = "Cloud of Vipers",
 			baseEffectiveness = 0.47999998927116,
 			incrementalEffectiveness = 0.12999999523163,
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "cloud_of_vipers",
 			baseFlags = {
+				spell = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "cloud_of_vipers_maximum_number_of_vipers_allowed", 2 },
@@ -6690,6 +6706,9 @@ skills["TriggeredSupportDismemberPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "ballistic_flesh_chunks",
 			baseFlags = {
+				attack = true,
+				projectile = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 15 },
@@ -6932,6 +6951,9 @@ skills["TriggeredExplosiveRetreatPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "cluster_trap",
 			baseFlags = {
+				attack = true,
+				projectile = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 15 },
@@ -7112,6 +7134,16 @@ skills["SupportHyrrisDrawPlayer"] = {
 			label = "Hyrri's Draw",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_scattershot_skill_speed_+%_final"] = {
+					mod("Speed", "MORE", nil),
+					mod("WarcrySpeed", "MORE", nil, 0, KeywordFlag.Warcry),
+					mod("TotemPlacementSpeed", "MORE", nil),
+				},
+				["support_multiple_arrows_projectile_speed_+%_final"] = {
+					mod("ProjectileSpeed", "MORE", nil),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -7216,6 +7248,9 @@ skills["TriggeredImpalingBladePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_impaling_blade",
 			baseFlags = {
+				attack = true,
+				melee = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 40 },
@@ -7359,6 +7394,9 @@ skills["TriggeredImpalingBladePlayerTwo"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_impaling_blade",
 			baseFlags = {
+				attack = true,
+				melee = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 40 },
@@ -7503,6 +7541,9 @@ skills["TriggeredImpalingBladePlayerThree"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_impaling_blade",
 			baseFlags = {
+				attack = true,
+				melee = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 45 },
@@ -8008,6 +8049,11 @@ skills["SupportSittingDuckPlayer"] = {
 			label = "Sitting Duck",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["pinned_enemies_have_physical_damage_taken_+%"] = {
+					mod("PhysicalDamageTaken", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Sitting Duck" }, { type = "Condition", var = "Pinned" }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -8189,3 +8235,69 @@ skills["SupportWindBladesPlayer"] = {
 	}
 }
 			end
+
+-- Added in 1.0 (exilebuild: skills PoB's 1.0 export doesn't have)
+
+skills["SupportDazedBreakPlayer"] = {
+	name = "Break Posture",
+	description = "Supports Attacks that Hit, causing them to Daze targets when they fully Break Armour.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.Attack, SkillType.Hit, SkillType.AND, },
+	addSkillTypes = { },
+	excludeSkillTypes = { },
+	gemFamily = { "BreakPosture",},
+	levels = {
+		[1] = { levelRequirement = 0, },
+	},
+	statSets = {
+		[1] = {
+			label = "Break Posture",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "support_daze_break_duration_ms", 8000 },
+			},
+			stats = {
+				"support_apply_daze_on_armour_break",
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["SupportDreamersKnellPlayer"] = {
+	name = "Dreamer's Knell",
+	description = "DNT-UNUSED Ezomyte Four",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.ComboStacking, },
+	addSkillTypes = { },
+	excludeSkillTypes = { },
+	gemFamily = { "DreamersKnell",},
+	isLineage = true,
+	flavourText = {"Each initiate hears a bell tolling in their dreams. It is the", "clarion call of the Benevolent Dreamer. From then on,", "they dedicate their lives to a singular purpose.", },
+	levels = {
+		[1] = { levelRequirement = 0, },
+	},
+	statSets = {
+		[1] = {
+			label = "Dreamer's Knell",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "create_mini_bell_on_expending_combo_per_X_combo_expended", 2 },
+			},
+			stats = {
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}

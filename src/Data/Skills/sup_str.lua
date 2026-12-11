@@ -385,7 +385,7 @@ skills["SupportArmourExplosionPlayer"] = {
 	}
 }
 skills["TriggeredArmourExplosionPlayer"] = {
-	name = "Fiery Explosion",
+	name = "Armour Explosion",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Triggerable] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.NoAttackOrCastTime] = true, [SkillType.AttackInPlace] = true, [SkillType.Fire] = true, },
@@ -447,7 +447,7 @@ skills["TriggeredArmourExplosionPlayer"] = {
 			end,
 	statSets = {
 		[1] = {
-			label = "Fiery Explosion",
+			label = "Armour Explosion",
 			statDescriptionScope = "armour_explosion",
 			baseFlags = {
 				attack = true,
@@ -3691,9 +3691,10 @@ skills["SupportFanTheFlamesPlayer"] = {
 	}
 }
 skills["TriggeredFanTheFlamesPlayer"] = {
-	name = "Fan the Flames (<<support_context_attack>>)",
+	name = "Fan the Flames",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Support/FanTheFlames.dds",
+	supportContext = "attack",
 	description = "Causes a fiery explosion in a cone behind the target, dealing Attack damage which is not based on your Weapon.",
 	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Fire] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.AttackInPlace] = true, [SkillType.Attack] = true, [SkillType.UseGlobalStats] = true, [SkillType.Cooldown] = true, [SkillType.NonWeaponAttack] = true, [SkillType.UseGlobalStats] = true, },
 	castTime = 0,
@@ -3745,7 +3746,7 @@ skills["TriggeredFanTheFlamesPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Fan the Flames ()",
+			label = "Fan the Flames",
 			baseEffectiveness = 2.2999999523163,
 			incrementalEffectiveness = 0.27349999547005,
 			statDescriptionScope = "triggered_fan_the_flames",
@@ -3843,9 +3844,10 @@ skills["SupportFanTheFlamesPlayerTwo"] = {
 	}
 }
 skills["TriggeredFanTheFlamesPlayerTwo"] = {
-	name = "Fan the Flames (<<support_context_attack>>)",
+	name = "Fan the Flames",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Support/FanTheFlames.dds",
+	supportContext = "attack",
 	description = "Causes a fiery explosion in a cone behind the target, dealing Attack damage which is not based on your Weapon.",
 	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Fire] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.AttackInPlace] = true, [SkillType.Attack] = true, [SkillType.UseGlobalStats] = true, [SkillType.Cooldown] = true, [SkillType.NonWeaponAttack] = true, [SkillType.UseGlobalStats] = true, },
 	castTime = 0,
@@ -3897,7 +3899,7 @@ skills["TriggeredFanTheFlamesPlayerTwo"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Fan the Flames ()",
+			label = "Fan the Flames",
 			baseEffectiveness = 2.2999999523163,
 			incrementalEffectiveness = 0.27349999547005,
 			statDescriptionScope = "triggered_fan_the_flames",
@@ -4354,7 +4356,7 @@ skills["SupportFreshClipPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
-				["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_6_seconds"] = {
+				["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_8_seconds"] = {
 					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "BoltsReloadedPastSixSeconds" } ),
 				},
 			},
@@ -4389,7 +4391,7 @@ skills["SupportFreshClipPlayerTwo"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
-				["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_8_seconds"] = {
+				["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_4_seconds"] = {
 					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "BoltsReloadedPastEightSeconds" } ),
 				},
 			},
@@ -9216,7 +9218,14 @@ skills["TriggeredArmourImplosionPlayer"] = {
 		[1] = {
 			label = "Implosion",
 			statDescriptionScope = "armour_implosion",
+			statMap = {
+				["active_skill_damage_+%_final_vs_unique_enemies"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Unique" }),
+				},
+			},
 			baseFlags = {
+				attack = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 12 },
@@ -9615,9 +9624,10 @@ skills["SupportEscalatingTotemsPlayer"] = {
 	}
 }
 skills["TriggeredFanTheFlamesSpellPlayer"] = {
-	name = "Fan the Flames (<<support_context_spell>>)",
+	name = "Fan the Flames",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Support/FanTheFlames.dds",
+	supportContext = "spell",
 	description = "Causes a fiery explosion in a cone behind the target.",
 	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Fire] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.AttackInPlace] = true, [SkillType.UseGlobalStats] = true, [SkillType.Cooldown] = true, [SkillType.Spell] = true, },
 	castTime = 0,
@@ -9669,11 +9679,16 @@ skills["TriggeredFanTheFlamesSpellPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Fan the Flames ()",
+			label = "Fan the Flames",
 			baseEffectiveness = 2.2999999523163,
 			incrementalEffectiveness = 0.27349999547005,
 			statDescriptionScope = "triggered_fan_the_flames",
 			baseFlags = {
+				spell = true,
+				area = true,
+			},
+			baseMods = {
+				mod("TriggerChance", "BASE", 100, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }),
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 35 },
@@ -9736,9 +9751,10 @@ skills["TriggeredFanTheFlamesSpellPlayer"] = {
 	}
 }
 skills["TriggeredFanTheFlamesSpellPlayerTwo"] = {
-	name = "Fan the Flames (<<support_context_spell>>)",
+	name = "Fan the Flames",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Support/FanTheFlames.dds",
+	supportContext = "spell",
 	description = "Causes a fiery explosion in a cone behind the target.",
 	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Fire] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.AttackInPlace] = true, [SkillType.UseGlobalStats] = true, [SkillType.Cooldown] = true, [SkillType.Spell] = true, },
 	castTime = 0,
@@ -9790,11 +9806,16 @@ skills["TriggeredFanTheFlamesSpellPlayerTwo"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Fan the Flames ()",
+			label = "Fan the Flames",
 			baseEffectiveness = 2.2999999523163,
 			incrementalEffectiveness = 0.27349999547005,
 			statDescriptionScope = "triggered_fan_the_flames",
 			baseFlags = {
+				spell = true,
+				area = true,
+			},
+			baseMods = {
+				mod("TriggerChance", "BASE", 100, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }),
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 35 },
@@ -10039,6 +10060,9 @@ skills["TriggeredSupportGougePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "ballistic_flesh_chunks",
 			baseFlags = {
+				attack = true,
+				projectile = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 15 },
@@ -10190,6 +10214,8 @@ skills["TriggeredSevirasWrathBeamPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_seviras_wrath_beam",
 			baseFlags = {
+				attack = true,
+				area = true,
 			},
 			constantStats = {
 				{ "wolf_lunar_blessing_beam_attack_delay_ms", 950 },
@@ -10339,6 +10365,8 @@ skills["TriggeredInfernalEmpowermentExplosionPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_empowered_fire_explosion",
 			baseFlags = {
+				attack = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 16 },
@@ -10450,6 +10478,11 @@ skills["SupportMeginordsPridePlayer"] = {
 			label = "Meginord's Pride",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_meginord_damage_+%_final"] = {
+					mod("Damage", "MORE", nil),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -10515,6 +10548,11 @@ skills["SupportOpenWoundPlayerTwo"] = {
 			label = "Open Wound II",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_physical_damage_taken_while_bleeding_+%"] = {
+					mod("PhysicalDamageTaken", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Open Wound" }, { type = "Condition", var = "Bleeding" }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -10546,6 +10584,11 @@ skills["SupportOpenWoundPlayer"] = {
 			label = "Open Wound",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_physical_damage_taken_while_bleeding_+%"] = {
+					mod("PhysicalDamageTaken", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Open Wound" }, { type = "Condition", var = "Bleeding" }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -10609,6 +10652,12 @@ skills["SupportPlannedFusePlayer"] = {
 			label = "Planned Fuse",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_long_fuse_detonation_damage_+%_final"] = {
+					-- "Detonations from Supported Skills deal X% more Damage": a grenade's damage is its detonation
+					mod("Damage", "MORE", nil),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -10641,6 +10690,14 @@ skills["SupportDeadlyIgnitesPlayerThree"] = {
 			label = "Searing Flame III",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_stronger_ignites_hit_damage_+%_final"] = {
+					mod("Damage", "MORE", nil, ModFlag.Hit),
+				},
+				["support_stronger_ignites_ignite_effect_+%_final"] = {
+					mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Ignite),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -10745,6 +10802,9 @@ skills["TriggeredBloodNovaPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_blood_nova_statset_0",
 			baseFlags = {
+				attack = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "support_blood_nova_%_of_current_life_consumed", 25 },
@@ -10809,6 +10869,9 @@ skills["TriggeredBloodNovaPlayer"] = {
 			damageIncrementalEffectiveness = 0.012600000016391,
 			statDescriptionScope = "triggered_blood_nova_statset_1",
 			baseFlags = {
+				attack = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 4000 },
@@ -10880,6 +10943,11 @@ skills["SupportJaggedGroundThreePlayer"] = {
 			label = "Unstable Ground",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["jagged_ground_enemy_damage_taken_+%"] = {
+					mod("DamageTaken", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Jagged Ground" }, { type = "Condition", var = "OnJaggedGround" }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -10893,3 +10961,36 @@ skills["SupportJaggedGroundThreePlayer"] = {
 		},
 	}
 }			end
+
+-- Added in 1.0 (exilebuild: skills PoB's 1.0 export doesn't have)
+
+skills["SupportEnduranceChargeOnArmourBreak"] = {
+	name = "Break Endurance",
+	description = "Supports Skills that Hit, causing the Skill to have a chance based on the target's Power to grant an Endurance Charge when Fully Breaking target Armour.",
+	color = 1,
+	support = true,
+	requireSkillTypes = { SkillType.Hit, },
+	addSkillTypes = { SkillType.GeneratesCharges, },
+	excludeSkillTypes = { },
+	gemFamily = { "BreakEndurance",},
+	levels = {
+		[1] = { levelRequirement = 0, },
+	},
+	statSets = {
+		[1] = {
+			label = "Break Endurance",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "surpassing_chance_%_to_gain_endurance_charge_per_monster_power_on_full_armour_break", 10 },
+			},
+			stats = {
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}

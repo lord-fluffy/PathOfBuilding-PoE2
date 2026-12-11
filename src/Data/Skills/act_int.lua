@@ -24378,6 +24378,10 @@ skills["ArohonguiBloodMoonPlayer"] = {
 			damageIncrementalEffectiveness = 0.008899999782443,
 			statDescriptionScope = "arohongui_blood_moon",
 			baseFlags = {
+				spell = true,
+				projectile = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 1300 },
@@ -24515,6 +24519,9 @@ skills["ArohonguiBloodMoonFragmentsPlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "ice_fragments",
 			baseFlags = {
+				spell = true,
+				projectile = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 18 },
@@ -24651,6 +24658,9 @@ skills["BladeVortexPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "blade_vortex_statset_0",
 			baseFlags = {
+				attack = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -24725,6 +24735,9 @@ skills["BladeVortexPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "blade_vortex_statset_1",
 			baseFlags = {
+				attack = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -24811,6 +24824,9 @@ skills["BladeVortexPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "blade_vortex_statset_2",
 			baseFlags = {
+				attack = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -24958,6 +24974,9 @@ skills["BladeOfNightPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				attack = true,
+				melee = true,
+				area = true,
 			},
 			constantStats = {
 				{ "base_melee_dash_range", 78 },
@@ -25017,6 +25036,9 @@ skills["BladeOfNightPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				attack = true,
+				melee = true,
+				area = true,
 			},
 			constantStats = {
 				{ "base_melee_dash_range", 78 },
@@ -25094,6 +25116,7 @@ skills["EngulfedInDarknessPlayer"] = {
 		["Spear"] = true,
 		["Staff"] = true,
 		["Talisman"] = true,
+		["TrapTool"] = true,
 		["Two Hand Axe"] = true,
 		["Two Hand Mace"] = true,
 		["Two Hand Sword"] = true,
@@ -25153,6 +25176,9 @@ skills["EngulfedInDarknessPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "engulfed_in_darkness",
 			baseFlags = {
+				attack = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 6000 },
@@ -25269,6 +25295,8 @@ skills["FlameEffigyPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				totem = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "base_totem_duration", 8000 },
@@ -25392,6 +25420,9 @@ skills["FlameEffigyProjectilePlayer"] = {
 			damageIncrementalEffectiveness = 0.008899999782443,
 			statDescriptionScope = "flame_effigy_projectile",
 			baseFlags = {
+				spell = true,
+				projectile = true,
+				area = true,
 			},
 			constantStats = {
 				{ "skill_disabled_unless_cloned", 2 },
@@ -25517,7 +25548,22 @@ skills["CandlemakersIncineratePlayer"] = {
 			incrementalEffectiveness = 0.12999999523163,
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "candlemakers_incinerate_player_statset_0",
+			statMap = {
+				["incinerate_damage_+%_final_per_stage"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "IncinerateStage" }),
+				},
+				["incinerate_gain_stage_every_x_ms"] = {
+					skill("channelTimeOverride", nil),
+					div = 1000,
+				},
+				["incinerate_maximum_stages"] = {
+					mod("Multiplier:IncinerateMaxStages", "BASE", nil),
+				},
+			},
 			baseFlags = {
+				spell = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "active_skill_cone_angle", 20 },
@@ -25715,6 +25761,9 @@ skills["ClusterTrapThrowPlayer"] = {
 	color = 3,
 	description = "Throw a Trap that fires a mass of small bomb Projectiles when Triggered. The bombs explode after a delay, or when Detonated. Both the Trap and the bombs Impale enemies with shrapnel when they explode.",
 	skillTypes = { [SkillType.ThrowsTrap] = true, [SkillType.Hazard] = true, [SkillType.Attack] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Limit] = true, [SkillType.Cooldown] = true, },
+	weaponTypes = {
+		["TrapTool"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 	},
@@ -25768,6 +25817,7 @@ skills["ClusterTrapThrowPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "trap_throw",
 			baseFlags = {
+				attack = true,
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -25829,6 +25879,9 @@ skills["ClusterTrapPlayer"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ShadowClusterTrap.dds",
 	skillTypes = { [SkillType.TriggeredByTrap] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.Area] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Physical] = true, [SkillType.Projectile] = true, [SkillType.ProjectilesNumberModifiersNotApplied] = true, [SkillType.ProjectilesNotFromUser] = true, [SkillType.GroundTargetedProjectile] = true, [SkillType.DetonatesAfterTime] = true, },
+	weaponTypes = {
+		["TrapTool"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 		{ "active_skill_impale_magnitude_+%_final", 2.5, {  } },
@@ -25884,7 +25937,15 @@ skills["ClusterTrapPlayer"] = {
 			label = "Trap",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "cluster_trap",
+			statMap = {
+				["active_skill_impale_magnitude_+%_final"] = {
+					mod("ImpaleEffect", "MORE", nil),
+				},
+			},
 			baseFlags = {
+				attack = true,
+				projectile = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 24 },
@@ -25944,6 +26005,9 @@ skills["ClusterTrapPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "cluster_trap",
 			baseFlags = {
+				attack = true,
+				projectile = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_impale_magnitude_+%_final", 200 },
@@ -26080,6 +26144,8 @@ skills["CobraLashPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "cobra_lash",
 			baseFlags = {
+				attack = true,
+				projectile = true,
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -26151,6 +26217,9 @@ skills["ConcussiveTrapThrowPlayer"] = {
 	color = 3,
 	description = "Throw a Trap that emits a forceful blast wave when Triggered, causing significant Heavy Stun buildup. Frozen targets Hit have their icy coating shattered into an explosion, Ignited targets release a cone of embers that Spread the Ignite as Ignited Ground, and any gas clouds in the area are expanded.",
 	skillTypes = { [SkillType.ThrowsTrap] = true, [SkillType.Hazard] = true, [SkillType.Attack] = true, [SkillType.Duration] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Limit] = true, [SkillType.Cooldown] = true, },
+	weaponTypes = {
+		["TrapTool"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 		{ "dummy_stat_display_nothing", 0, {  } },
@@ -26206,6 +26275,8 @@ skills["ConcussiveTrapThrowPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "trap_throw",
 			baseFlags = {
+				attack = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -26268,6 +26339,9 @@ skills["ConcussiveTrapPlayer"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ShadowConcussiveTrap.dds",
 	skillTypes = { [SkillType.TriggeredByTrap] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Wind] = true, [SkillType.CreatesGroundEffect] = true, [SkillType.SkillConsumesFreeze] = true, },
+	weaponTypes = {
+		["TrapTool"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 		{ "base_skill_area_of_effect_+%", 1, {  } },
@@ -26322,6 +26396,9 @@ skills["ConcussiveTrapPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "concussive_trap_statset_0",
 			baseFlags = {
+				attack = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 32 },
@@ -26390,6 +26467,9 @@ skills["ConcussiveTrapPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "concussive_trap_statset_1",
 			baseFlags = {
+				attack = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "base_knockback_speed_+%", 300 },
@@ -26452,6 +26532,9 @@ skills["ConcussiveTrapPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "concussive_trap_statset_2",
 			baseFlags = {
+				attack = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "base_knockback_speed_+%", 300 },
@@ -26518,6 +26601,9 @@ skills["ContingencyPlanPlayer"] = {
 	color = 3,
 	description = "Dip into your emergency reserves, gaining a temporary Buff that lets you throw more Traps. Each Trap thrown spends a Cooldown use.",
 	skillTypes = { [SkillType.Cooldown] = true, [SkillType.Buff] = true, [SkillType.DoesNotBreakStealth] = true, [SkillType.Duration] = true, },
+	weaponTypes = {
+		["TrapTool"] = true,
+	},
 	castTime = 0.5,
 	qualityStats = {
 		{ "base_cooldown_speed_+%", 1, {  } },
@@ -26573,6 +26659,7 @@ skills["ContingencyPlanPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "contingency_plan",
 			baseFlags = {
+				duration = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 6000 },
@@ -26836,6 +26923,8 @@ skills["DeadRingerPlayer"] = {
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				spell = true,
+				minion = true,
 			},
 			constantStats = {
 				{ "number_of_dead_ringers_allowed", 1 },
@@ -27075,7 +27164,21 @@ skills["DuplicityPlayer"] = {
 			label = "Duplicity",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "duplicity",
+			statMap = {
+				["base_maximum_active_block_distance_for_non_projectiles"] = {
+					skill("parryRangeNonProj", nil),
+					div = 10,
+				},
+				["base_maximum_active_block_distance_for_projectiles"] = {
+					skill("parryRangeProj", nil),
+					div = 10,
+				},
+			},
 			baseFlags = {
+				attack = true,
+				melee = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -50 },
@@ -27163,6 +27266,7 @@ skills["EclipsePlayer"] = {
 		["Spear"] = true,
 		["Staff"] = true,
 		["Talisman"] = true,
+		["TrapTool"] = true,
 		["Two Hand Axe"] = true,
 		["Two Hand Mace"] = true,
 		["Two Hand Sword"] = true,
@@ -27223,6 +27327,7 @@ skills["EclipsePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				spell = true,
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -27292,6 +27397,9 @@ skills["ElectrocutionTrapThrowPlayer"] = {
 	color = 3,
 	description = "Throw a Trap that discharges a blast of electricity when Triggered, Electrocuting targets caught in the blast. Any Impale on targets Hit is Electrified, causing it to deal extra Lightning damage and also Electrocute when Extracted.",
 	skillTypes = { [SkillType.ThrowsTrap] = true, [SkillType.Hazard] = true, [SkillType.Attack] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Lightning] = true, [SkillType.Limit] = true, [SkillType.Cooldown] = true, },
+	weaponTypes = {
+		["TrapTool"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 		{ "dummy_stat_display_nothing", 0, {  } },
@@ -27347,6 +27455,7 @@ skills["ElectrocutionTrapThrowPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "trap_throw",
 			baseFlags = {
+				attack = true,
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -27408,6 +27517,9 @@ skills["ElectrocutionTrapPlayer"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ShadowParalysisTrap.dds",
 	skillTypes = { [SkillType.TriggeredByTrap] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.Area] = true, [SkillType.Lightning] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, },
+	weaponTypes = {
+		["TrapTool"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 		{ "active_skill_electrocutes_as_though_dealt_damage_+%_final", 2.5, {  } },
@@ -27462,6 +27574,8 @@ skills["ElectrocutionTrapPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "electrocution_trap",
 			baseFlags = {
+				attack = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_physical_damage_%_to_convert_to_lightning", 100 },
@@ -27585,7 +27699,14 @@ skills["EtherealKnivesPlayer"] = {
 			label = "Standard",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "ethereal_knives_statset_0",
+			statMap = {
+				["active_skill_impale_magnitude_+%_final"] = {
+					mod("ImpaleEffect", "MORE", nil),
+				},
+			},
 			baseFlags = {
+				attack = true,
+				projectile = true,
 			},
 			constantStats = {
 				{ "active_skill_projectile_speed_+%_variation_final", 110 },
@@ -27659,6 +27780,8 @@ skills["EtherealKnivesPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "ethereal_knives_statset_1",
 			baseFlags = {
+				attack = true,
+				projectile = true,
 			},
 			constantStats = {
 				{ "active_skill_projectile_speed_+%_variation_final", 110 },
@@ -27737,6 +27860,9 @@ skills["FireTrapThrowPlayer"] = {
 	color = 3,
 	description = "Throw a Trap that deals Fire damage when Triggered and is particularly effective at Igniting targets.",
 	skillTypes = { [SkillType.ThrowsTrap] = true, [SkillType.Hazard] = true, [SkillType.Attack] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Fire] = true, [SkillType.Limit] = true, [SkillType.Cooldown] = true, },
+	weaponTypes = {
+		["TrapTool"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 	},
@@ -27790,6 +27916,7 @@ skills["FireTrapThrowPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "trap_throw",
 			baseFlags = {
+				attack = true,
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -27851,6 +27978,9 @@ skills["FireTrapPlayer"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ShadowFireTrap.dds",
 	skillTypes = { [SkillType.TriggeredByTrap] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Fire] = true, [SkillType.Detonator] = true, },
+	weaponTypes = {
+		["TrapTool"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 		{ "active_skill_ignite_effect_+%_final", 2, {  } },
@@ -27906,6 +28036,8 @@ skills["FireTrapPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "fire_trap",
 			baseFlags = {
+				attack = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 24 },
@@ -27970,6 +28102,9 @@ skills["FreezingTrapThrowPlayer"] = {
 	color = 3,
 	description = "Throw a Trap that emits an icy burst followed by a series of smaller explosions when Triggered, with very high potential to Freeze targets. Extracting Impale from a target Triggers Ice Fragments.",
 	skillTypes = { [SkillType.ThrowsTrap] = true, [SkillType.Hazard] = true, [SkillType.Attack] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Cold] = true, [SkillType.Limit] = true, [SkillType.Cooldown] = true, },
+	weaponTypes = {
+		["TrapTool"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 	},
@@ -28023,6 +28158,7 @@ skills["FreezingTrapThrowPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "trap_throw",
 			baseFlags = {
+				attack = true,
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -28084,6 +28220,9 @@ skills["FreezingTrapPlayer"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ShadowFreezingTrap.dds",
 	skillTypes = { [SkillType.TriggeredByTrap] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.Area] = true, [SkillType.Cold] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, },
+	weaponTypes = {
+		["TrapTool"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 		{ "freezing_trap_number_of_secondary_explosions", 0.1, { 0 } },
@@ -28139,6 +28278,8 @@ skills["FreezingTrapPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "freezing_trap",
 			baseFlags = {
+				attack = true,
+				area = true,
 			},
 			constantStats = {
 				{ "freezing_trap_secondary_explosion_interval_ms", 150 },
@@ -28200,6 +28341,8 @@ skills["FreezingTrapPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "freezing_trap",
 			baseFlags = {
+				attack = true,
+				area = true,
 			},
 			constantStats = {
 				{ "freezing_trap_secondary_explosion_interval_ms", 150 },
@@ -28317,6 +28460,9 @@ skills["IceFragmentsFreezingTrapPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "ice_fragments",
 			baseFlags = {
+				attack = true,
+				projectile = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 18 },
@@ -28641,7 +28787,16 @@ skills["GeyserPlayer"] = {
 			incrementalEffectiveness = 0.12999999523163,
 			damageIncrementalEffectiveness = 0.008899999782443,
 			statDescriptionScope = "geyser",
+			statMap = {
+				["solar_orb_base_pulse_frequency_ms"] = {
+					skill("hitTimeOverride", nil),
+					div = 1000,
+				},
+			},
 			baseFlags = {
+				spell = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 6000 },
@@ -28898,6 +29053,7 @@ skills["JaggedEdgePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "jagged_edge",
 			baseFlags = {
+				duration = true,
 			},
 			constantStats = {
 				{ "skill_buff_grants_jagged_edge_base_buff_duration_ms", 8000 },
@@ -29013,6 +29169,7 @@ skills["EternalManaTempestPlayer"] = {
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "mana_tempest",
 			baseFlags = {
+				spell = true,
 			},
 			constantStats = {
 				{ "mana_tempest_mana_cost_%_to_add_to_cost_per_second", 30 },
@@ -29137,6 +29294,9 @@ skills["NightmarePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "nightmare",
 			baseFlags = {
+				attack = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -29256,6 +29416,9 @@ skills["NightmareStrikePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				attack = true,
+				melee = true,
+				area = true,
 			},
 			constantStats = {
 				{ "skill_disabled_unless_cloned", 2 },
@@ -29318,6 +29481,9 @@ skills["NullTrapThrowPlayer"] = {
 	color = 3,
 	description = "Throws a Trap that rips a hole in space when Triggered, dealing chaos damage and Triggering Grasp of Darkness on each target Hit.",
 	skillTypes = { [SkillType.ThrowsTrap] = true, [SkillType.Hazard] = true, [SkillType.Attack] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Chaos] = true, [SkillType.Limit] = true, [SkillType.Cooldown] = true, },
+	weaponTypes = {
+		["TrapTool"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 	},
@@ -29371,6 +29537,7 @@ skills["NullTrapThrowPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "trap_throw",
 			baseFlags = {
+				attack = true,
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -29432,6 +29599,9 @@ skills["NullTrapPlayer"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ShadowNullTrap.dds",
 	skillTypes = { [SkillType.TriggeredByTrap] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.Area] = true, [SkillType.Chaos] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, },
+	weaponTypes = {
+		["TrapTool"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 		{ "active_skill_base_all_damage_%_to_gain_as_chaos", 1, {  } },
@@ -29486,6 +29656,8 @@ skills["NullTrapPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "null_trap",
 			baseFlags = {
+				attack = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 32 },
@@ -29606,6 +29778,9 @@ skills["PestilentVolleyPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "pestilent_volley_statset_0",
 			baseFlags = {
+				attack = true,
+				projectile = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "base_number_of_projectiles", 6 },
@@ -29675,6 +29850,10 @@ skills["PestilentVolleyPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "pestilent_volley_statset_1",
 			baseFlags = {
+				attack = true,
+				projectile = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "total_projectile_spread_angle_override", 45 },
@@ -29747,6 +29926,10 @@ skills["PestilentVolleyPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "pestilent_volley_statset_2",
 			baseFlags = {
+				attack = true,
+				projectile = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "total_projectile_spread_angle_override", 45 },
@@ -29819,6 +30002,9 @@ skills["PoisonTrapThrowPlayer"] = {
 	color = 3,
 	description = "Throw a Trap that spews Poisonous gas when Triggered. The cloud will explode if hit by a Detonator Skill, creating a fiery blast.",
 	skillTypes = { [SkillType.ThrowsTrap] = true, [SkillType.Hazard] = true, [SkillType.Attack] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Limit] = true, [SkillType.Cooldown] = true, [SkillType.Chaos] = true, [SkillType.Fire] = true, },
+	weaponTypes = {
+		["TrapTool"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 	},
@@ -29872,6 +30058,7 @@ skills["PoisonTrapThrowPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "trap_throw",
 			baseFlags = {
+				attack = true,
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -29933,6 +30120,9 @@ skills["PoisonTrapPlayer"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ShadowNoxiousTrap.dds",
 	skillTypes = { [SkillType.TriggeredByTrap] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Duration] = true, [SkillType.Chaos] = true, [SkillType.Fire] = true, [SkillType.CreatesGroundEffect] = true, [SkillType.Limit] = true, [SkillType.CreatesGasCloud] = true, },
+	weaponTypes = {
+		["TrapTool"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 		{ "active_skill_poison_effect_+%_final", 1, { 0 } },
@@ -29988,6 +30178,9 @@ skills["PoisonTrapPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "poison_trap",
 			baseFlags = {
+				attack = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 16 },
@@ -30052,6 +30245,9 @@ skills["PoisonTrapPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "poison_trap",
 			baseFlags = {
+				attack = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "ground_caustic_art_variation", 7 },
@@ -30170,6 +30366,9 @@ skills["RaiseHuskPlayer"] = {
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "raise_husk",
 			baseFlags = {
+				spell = true,
+				minion = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "display_minion_monster_type", 1 },
@@ -30412,6 +30611,10 @@ skills["ShadowAssaultPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				attack = true,
+				melee = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "melee_conditional_step_distance", 10 },
@@ -30534,6 +30737,9 @@ skills["ShadowAssaultShadeStabPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				attack = true,
+				melee = true,
+				area = true,
 			},
 			constantStats = {
 				{ "melee_conditional_step_distance", 10 },
@@ -30656,6 +30862,10 @@ skills["ShadowExtractionPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				attack = true,
+				melee = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "display_hits_X_additional_times_while_dual_wielding", 1 },
@@ -30769,6 +30979,9 @@ skills["ShadowExtractionBackstabPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				attack = true,
+				melee = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_damage_+%_final_while_dual_wielding", -35 },
@@ -30887,6 +31100,10 @@ skills["ShardOfWinterPlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "shard_of_winter",
 			baseFlags = {
+				spell = true,
+				projectile = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 1300 },
@@ -31022,6 +31239,9 @@ skills["ShardOfWinterFragmentsPlayer"] = {
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "ice_fragments",
 			baseFlags = {
+				spell = true,
+				projectile = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 18 },
@@ -31157,6 +31377,10 @@ skills["ShroudPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "shroud",
 			baseFlags = {
+				attack = true,
+				melee = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 25 },
@@ -31410,6 +31634,9 @@ skills["SoulExtractionPlayer"] = {
 			damageIncrementalEffectiveness = 0.012600000016391,
 			statDescriptionScope = "blight",
 			baseFlags = {
+				spell = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "active_skill_cone_angle", 100 },
@@ -31539,6 +31766,7 @@ skills["TransiencePlayer"] = {
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "transience",
 			baseFlags = {
+				aura = true,
 			},
 			constantStats = {
 				{ "skill_desired_amount_override", 1 },
@@ -31658,6 +31886,9 @@ skills["ViperStrikePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				attack = true,
+				melee = true,
+				area = true,
 			},
 			constantStats = {
 				{ "melee_conditional_step_distance", 10 },
@@ -31779,6 +32010,8 @@ skills["TriggeredViperStrikeNovaPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_viper_strike_nova",
 			baseFlags = {
+				attack = true,
+				area = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 15 },
@@ -31901,6 +32134,9 @@ skills["VipersBitePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "vipers_bite",
 			baseFlags = {
+				attack = true,
+				melee = true,
+				area = true,
 			},
 			constantStats = {
 				{ "melee_conditional_step_distance", 10 },
@@ -31962,6 +32198,9 @@ skills["VipersBitePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "vipers_bite",
 			baseFlags = {
+				attack = true,
+				melee = true,
+				area = true,
 			},
 			constantStats = {
 				{ "melee_conditional_step_distance", 10 },
@@ -32032,6 +32271,9 @@ skills["WeaverTrapThrowPlayer"] = {
 	color = 3,
 	description = "Throws all Socketed Traps at once, expending their cooldowns. Traps that Trigger immediately on arming do so in the order they are Socketed, from left to right. If a Socketed Skill has no Cooldowns available or this Skill throws more Traps than the number of Socketed Skills, the next Trap in order is thrown.",
 	skillTypes = { [SkillType.ThrowsTrap] = true, [SkillType.Hazard] = true, [SkillType.Attack] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Meta] = true, },
+	weaponTypes = {
+		["TrapTool"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 	},
@@ -32085,6 +32327,7 @@ skills["WeaverTrapThrowPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
+				attack = true,
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
@@ -32320,7 +32563,14 @@ skills["WhirlingBladesPlayer"] = {
 			label = "Dash",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
+			statMap = {
+				["active_skill_impale_magnitude_+%_final"] = {
+					mod("ImpaleEffect", "MORE", nil),
+				},
+			},
 			baseFlags = {
+				attack = true,
+				projectile = true,
 			},
 			constantStats = {
 				{ "base_number_of_projectiles", 20 },
@@ -32444,6 +32694,9 @@ skills["WhispersOfTheDamnedPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "whispers_of_the_damned",
 			baseFlags = {
+				warcry = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "dark_whispers_cry_share_%_damage", 25 },
@@ -32518,6 +32771,9 @@ skills["DetonatePlayer"] = {
 	color = 3,
 	description = "Trigger all of your placed Traps, causing them to detonate in the order in which you placed them. If you use this Skill from Stealth, all of the detonations count as Ambushing, and gain damage from your Darkness. ",
 	skillTypes = { [SkillType.Detonator] = true, },
+	weaponTypes = {
+		["TrapTool"] = true,
+	},
 	castTime = 0.5,
 	qualityStats = {
 		{ "machinations_area_of_effect_+%_final", 0.5, {  } },
@@ -32694,6 +32950,8 @@ skills["SpiritsOfSoleraiPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "spirits_of_solerai",
 			baseFlags = {
+				spell = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 12000 },
@@ -32812,6 +33070,9 @@ skills["SpiritsOfSoleraiSpell"] = {
 			damageIncrementalEffectiveness = 0.0074000000022352,
 			statDescriptionScope = "spirits_of_solerai_spell",
 			baseFlags = {
+				spell = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 18 },

@@ -1376,6 +1376,7 @@ skills["LivingLightningZapAttack"] = {
 	name = "Living Bolt (Attack)",
 	hidden = true,
 	icon = "",
+	supportContext = "attack",
 	description = "Teleports through a target by becoming a Chaining beam that deals Lightning Attack Damage.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Lightning] = true, [SkillType.Chains] = true, [SkillType.Melee] = true, [SkillType.CannotTerrainChain] = true, [SkillType.AttackInPlace] = true, [SkillType.UsedByProxy] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Cooldown] = true, },
 	castTime = 1,
@@ -1430,6 +1431,12 @@ skills["LivingLightningZapAttack"] = {
 			label = "Living Bolt (Attack)",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
+			statMap = {
+				["living_lightning_damage_+%_final_per_additional_hit"] = {
+					mod("Damage", "MORE", nil),
+					div = 3/2, --Average over 3 hits
+				},
+			},
 			baseFlags = {
 				attack = true,
 				melee = true,
@@ -1495,6 +1502,7 @@ skills["LivingLightningZapSpell"] = {
 	name = "Living Bolt (Spell)",
 	hidden = true,
 	icon = "",
+	supportContext = "spell",
 	description = "Teleports through a target by becoming a Chaining beam that deals Lightning Spell Damage.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Lightning] = true, [SkillType.Chains] = true, [SkillType.CannotTerrainChain] = true, [SkillType.UsedByProxy] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Cooldown] = true, },
 	castTime = 2.5,
@@ -1551,6 +1559,12 @@ skills["LivingLightningZapSpell"] = {
 			incrementalEffectiveness = 0.12999999523163,
 			damageIncrementalEffectiveness = 0.0068999999202788,
 			statDescriptionScope = "skill_stat_descriptions",
+			statMap = {
+				["living_lightning_damage_+%_final_per_additional_hit"] = {
+					mod("Damage", "MORE", nil),
+					div = 3/2, --Average over 3 hits
+				},
+			},
 			baseFlags = {
 				spell = true,
 				chaining = true,
@@ -1620,6 +1634,7 @@ skills["LivingLightningZapAttackTwo"] = {
 	name = "Living Bolt (Attack)",
 	hidden = true,
 	icon = "",
+	supportContext = "attack",
 	description = "Teleports through a target by becoming a Chaining beam that deals Lightning Attack Damage.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Lightning] = true, [SkillType.Chains] = true, [SkillType.Melee] = true, [SkillType.CannotTerrainChain] = true, [SkillType.AttackInPlace] = true, [SkillType.UsedByProxy] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Cooldown] = true, },
 	castTime = 1,
@@ -1674,6 +1689,12 @@ skills["LivingLightningZapAttackTwo"] = {
 			label = "Living Bolt (Attack)",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
+			statMap = {
+				["living_lightning_damage_+%_final_per_additional_hit"] = {
+					mod("Damage", "MORE", nil),
+					div = 3/2, --Average over 3 hits
+				},
+			},
 			baseFlags = {
 				attack = true,
 				melee = true,
@@ -1739,6 +1760,7 @@ skills["LivingLightningZapSpellTwo"] = {
 	name = "Living Bolt (Spell)",
 	hidden = true,
 	icon = "",
+	supportContext = "spell",
 	description = "Teleports through a target by becoming a Chaining beam that deals Lightning Spell Damage.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Lightning] = true, [SkillType.Chains] = true, [SkillType.CannotTerrainChain] = true, [SkillType.UsedByProxy] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Cooldown] = true, },
 	castTime = 2.5,
@@ -1795,6 +1817,12 @@ skills["LivingLightningZapSpellTwo"] = {
 			incrementalEffectiveness = 0.12999999523163,
 			damageIncrementalEffectiveness = 0.0068999999202788,
 			statDescriptionScope = "skill_stat_descriptions",
+			statMap = {
+				["living_lightning_damage_+%_final_per_additional_hit"] = {
+					mod("Damage", "MORE", nil),
+					div = 3/2, --Average over 3 hits
+				},
+			},
 			baseFlags = {
 				spell = true,
 				chaining = true,
