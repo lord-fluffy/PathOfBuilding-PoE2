@@ -2144,7 +2144,6 @@ statMap = {
 },
 #mods
 #skillEnd
-end
 
 -- Added in 1.0 (exilebuild: skills PoB's 1.0 export doesn't have)
 
@@ -2152,3 +2151,4 @@ end
 #set SupportEnduranceChargeOnArmourBreak
 #mods
 #skillEnd
+end

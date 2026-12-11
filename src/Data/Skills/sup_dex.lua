@@ -8234,7 +8234,6 @@ skills["SupportWindBladesPlayer"] = {
 		},
 	}
 }
-			end
 
 -- Added in 1.0 (exilebuild: skills PoB's 1.0 export doesn't have)
 
@@ -8300,4 +8299,4 @@ skills["SupportDreamersKnellPlayer"] = {
 			},
 		},
 	}
-}
+}			end

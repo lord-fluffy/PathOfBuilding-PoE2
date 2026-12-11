@@ -10960,8 +10960,7 @@ skills["SupportJaggedGroundThreePlayer"] = {
 			},
 		},
 	}
-}			end
-
+}
 -- Added in 1.0 (exilebuild: skills PoB's 1.0 export doesn't have)
 
 skills["SupportEnduranceChargeOnArmourBreak"] = {
@@ -10993,4 +10992,4 @@ skills["SupportEnduranceChargeOnArmourBreak"] = {
 			},
 		},
 	}
-}
+}			end
