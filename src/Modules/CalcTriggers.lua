@@ -1138,7 +1138,7 @@ end
 function calcs.livingLightningRate(env)
 	local skill = env.player.mainSkill
 	local minionSkill = env.minion and env.minion.mainSkill
-	if not (skill and minionSkill and skill.activeEffect.grantedEffect.id:match("^TriggeredLivingLightningPlayer")) then
+	if not (skill and minionSkill and skill.activeEffect.grantedEffect.id:match("^TriggeredLivingLightning%a*Player")) then
 		return
 	end
 	local output = env.player.output

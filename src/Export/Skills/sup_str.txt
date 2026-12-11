@@ -75,7 +75,7 @@ statMap = {
 #mods
 #skillEnd
 
-#skill ArmourExplosionPlayer Armour Explosion
+#skill TriggeredArmourExplosionPlayer Armour Explosion
 preDamageFunc = function(activeSkill, output)
 	-- The game's keyword text: Armour brought to 0 is Fully Broken for 12 seconds (non-player targets; longer with
 	-- Armour Break Duration), and Armour still Fully Broken can't be brought to 0 again, so on one target the explosion
@@ -85,7 +85,7 @@ preDamageFunc = function(activeSkill, output)
 	output.FullyBrokenArmourDuration = 12 * (1 + activeSkill.skillModList:Sum("INC", nil, "ArmourBreakDuration") / 100)
 	activeSkill.skillData.hitTimeOverride = every > 0 and math.max(every, output.FullyBrokenArmourDuration) or math.huge
 end,
-#set ArmourExplosion
+#set TriggeredArmourExplosionPlayer
 #flags attack area
 #mods
 #skillEnd
