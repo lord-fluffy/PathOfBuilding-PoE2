@@ -71,15 +71,19 @@ describe("TestTriggerSupports", function()
 
 	it("Battershout deals 40% of the target's Armour as Physical damage, once per Full Break", function()
 		-- "Deals Physical Damage equal to 40% Broken Armour of the target"; Fully Broken, so the target's Armour is 0
-		-- when the hit lands and the base doubles with the Armour
+		-- when the hit lands. 1.0 added a flat 215-322 Physical at level 20, so the Armour part is what grows with it:
+		-- the same step in Armour adds the same damage
 		local gems = "Infernal Cry 20/0  1\nBattershout 20/0  1"
 		newBuild()
 		local a, envA = run(gems, "Battershout", nil, bare { enemyArmour = 5000, conditionEnemyArmourBroken = true, fullyBreakArmourEvery = 12 })
 		newBuild()
 		local b = run(gems, "Battershout", nil, bare { enemyArmour = 10000, conditionEnemyArmourBroken = true, fullyBreakArmourEvery = 12 })
+		newBuild()
+		local c = run(gems, "Battershout", nil, bare { enemyArmour = 15000, conditionEnemyArmourBroken = true, fullyBreakArmourEvery = 12 })
 		assert.is_true(near(a.BattershoutBrokenArmour, 5000))
-		assert.is_true(a.AverageDamage > 0)
-		assert.is_true(near(b.AverageDamage / a.AverageDamage, 2, 0.01), "ratio " .. b.AverageDamage / a.AverageDamage)
+		assert.is_true(a.AverageDamage > 0 and b.AverageDamage > a.AverageDamage)
+		assert.is_true(near(c.AverageDamage - b.AverageDamage, b.AverageDamage - a.AverageDamage, 0.01),
+			"steps " .. (b.AverageDamage - a.AverageDamage) .. " " .. (c.AverageDamage - b.AverageDamage))
 		assert.is_true(a.HitTime >= 12)
 		newBuild()
 		local unset = run(gems, "Battershout", nil, bare { enemyArmour = 5000 })
@@ -88,7 +92,7 @@ describe("TestTriggerSupports", function()
 
 	it("Living Lightning attacks 3 times per Lightning Hit of its skill, at most one minion per cooldown", function()
 		-- "Trigger Living Lightning on dealing Lightning Damage", "Minions disperse after 3 Attacks", 0.2 s cooldown
-		local gems = "Spark 20/0  1\nLiving Lightning 20/0  1"
+		local gems = "Spark 20/0  1\nLiving Lightning I 20/0  1"
 		newBuild()
 		local out, env = run(gems, "Living Lightning", "+200 to Spirit", bare {})
 		assert.is_true(out.LivingLightningSourceRate > 0, "no Lightning source")
