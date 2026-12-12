@@ -1,6 +1,7 @@
 describe("TestPlagueBearer", function()
-	-- Plague Bearer's buff stores 4% of the Poison damage you deal, up to its cap; using the skill releases it as a nova
-	-- dealing Physical damage equal to what's stored. Counted when released at full storage.
+	-- Plague Bearer's buff (1.0) "Stores 6% of damage per second of Poisons", from the Poisons affecting their targets, up
+	-- to its cap (22886 at level 20); using the skill releases it as a nova dealing unscalable Physical damage equal to
+	-- what's stored. Counted when released at full storage.
 	local function setup(withSpark, inFullDPS, releaseEvery, extraMods)
 		newBuild()
 		build.itemsTab:CreateDisplayItemFromRaw("New Item\nHunting Spear")
@@ -31,9 +32,16 @@ describe("TestPlagueBearer", function()
 
 	it("deals the stored cap as Physical damage, per use when nothing says how fast it fills", function()
 		local out = setup(false, false)
-		assert.are.equals(15257, out.PlagueBearerStored)
+		assert.are.equals(22886, out.PlagueBearerStored)
 		assert.is_true(out.AverageDamage > 0)
 		assert.is_nil(out.PlagueBearerFillTime)
+	end)
+
+	it("deals unscalable damage: modifiers to damage don't change the nova's hit", function()
+		local plain = setup(false, false).AverageDamage
+		local boosted = setup(false, false, nil, "\n300% increased Physical Damage\n50% more Damage").AverageDamage
+		assert.is_true(plain > 0)
+		assert.is_true(math.abs(boosted - plain) < 0.001 * plain, boosted .. " vs " .. plain)
 	end)
 
 	-- Spark's own Poison figures, read with it as the main skill
@@ -54,26 +62,23 @@ describe("TestPlagueBearer", function()
 		local nova = entry(with, "Plague Bearer")
 		assert.is_not_nil(nova)
 		local dps, potential = sparkPoison()
-		local fill = math.max(15257 / (dps * math.max(1, potential) * 0.04), 1)
+		local fill = math.max(22886 / (dps * 0.06), 1)
 		assert.is_true(math.abs(nova.dps - perUse / fill) < 0.01 * nova.dps, nova.dps .. " vs " .. perUse / fill)
 		assert.is_true(with.FullDPS > without.FullDPS)
 	end)
 
-	it("stores from every Poison inflicted, also those past the Poison limit", function()
-		-- "Stores 4% of Expected Poison damage" (plague_bearer_gains_%_of_damage_from_inflicted_poisons): each Poison's
-		-- whole expected damage when it's inflicted. With a limit of 1 and more Poisons inflicted than that, only one
-		-- deals damage at a time, but every one fills the store (Dec 6: counting the damage dealt read a build hitting
-		-- 9 times a second into a limit of 1 as filling in 12.9 s, not 0.65 s)
+	it("stores from the Poisons affecting the target, not those past the Poison limit", function()
+		-- 1.0: "stores Poison over time based on the magnitudes of the Poisons you have inflicted which are affecting their
+		-- targets" (0.5 stored from every Poison inflicted). With a limit of 1 and more Poisons inflicted than that, only
+		-- the one dealing damage fills the store
 		local faster = "\n200% increased Cast Speed"
 		local dps, potential, limit = sparkPoison(faster)
 		assert.are.equals(1, limit)
 		assert.is_true(potential > 1.5, "stack potential " .. potential)
 		local perUse = setup(false, false, nil, faster).AverageDamage
 		local nova = entry(setup(true, true, nil, faster), "Plague Bearer")
-		local inflicted = math.max(15257 / (dps * potential * 0.04), 1)
-		local dealt = math.max(15257 / (dps * 0.04), 1)
-		assert.is_true(dealt > inflicted * 1.4, "fill dealt " .. dealt .. " vs inflicted " .. inflicted)
-		assert.is_true(math.abs(nova.dps - perUse / inflicted) < 0.01 * nova.dps, nova.dps .. " vs " .. perUse / inflicted)
+		local dealt = math.max(22886 / (dps * 0.06), 1)
+		assert.is_true(math.abs(nova.dps - perUse / dealt) < 0.01 * nova.dps, nova.dps .. " vs " .. perUse / dealt)
 	end)
 
 	it("has no Incubating / Infecting state in Configuration (the game has none: nothing read it)", function()
@@ -122,7 +127,8 @@ describe("TestPlagueBearer", function()
 		-- the nova's own Poison, one at a time (read with it as the main skill), up for its duration after each release
 		local novaPoison, duration = with.PoisonDPS, with.PoisonDuration
 		assert.is_true(novaPoison > 0 and duration > 0)
-		local fill = math.max(with.PlagueBearerStored / (stackingBefore.dps * 0.04), 1)
+		local best = entry(without, "Best Poison DPS")
+		local fill = math.max(with.PlagueBearerStored / ((stackingBefore.dps + (best and best.dps or 0)) * 0.06), 1)
 		local counted = novaPoison * math.min(1, duration / fill)
 		local added = stackingAfter.dps - stackingBefore.dps
 		assert.is_true(math.abs(added - counted) < 0.02 * counted, added .. " added vs " .. counted .. " (fill " .. fill .. " s)")
@@ -140,7 +146,7 @@ describe("TestPlagueBearer", function()
 		local fastNova, slowNova = entry(fast, "Plague Bearer"), entry(slow, "Plague Bearer")
 		assert.is_not_nil(slowNova)
 		local poison = entry(slow, "Best Poison DPS")
-		local fill = 15257 / (poison.dps * 0.04)
+		local fill = 22886 / (poison.dps * 0.06)
 		assert.is_true(fill < 5, "fill " .. fill)
 		assert.is_true(math.abs(slowNova.dps - perUse / 5) < 0.01 * slowNova.dps, slowNova.dps .. " vs " .. perUse / 5)
 		assert.is_true(fastNova.dps > slowNova.dps)

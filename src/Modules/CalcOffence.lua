@@ -232,6 +232,10 @@ local function calcDamage(activeSkill, output, cfg, breakdown, damageType, typeF
 	local more = skillModList:More(cfg, unpack(modNames))
 	local moreMinDamage = skillModList:More(cfg, "Min"..damageType.."Damage")
 	local moreMaxDamage = skillModList:More(cfg, "Max"..damageType.."Damage")
+	if activeSkill.skillData.unscalableHitDamage then
+		-- "unscalable" damage (Plague Bearer's nova, 1.0): no modifier to damage changes it; the enemy's mitigation still does
+		inc, more, moreMinDamage, moreMaxDamage = 1, 1, 1, 1
+	end
 
 	if breakdown then
 		t_insert(breakdown.damageTypes, {

@@ -5663,6 +5663,8 @@ skills["PlagueBearerNovaPlayer"] = {
 					return
 				end
 				output.PlagueBearerStored = cap
+				-- 1.0: "Deals unscalable Physical damage equal to the stored Poison": the Poisons were scaled once already
+				activeSkill.skillData.unscalableHitDamage = true
 				if not activeSkill.skillModList.plagueBearerBase then   -- once per mod list: a reused list would add it again
 
 					activeSkill.skillModList.plagueBearerBase = true

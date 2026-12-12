@@ -452,12 +452,12 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 		end
 	end
 
-	-- Plague Bearer's nova: the buff stores its % of the Poison the other skills inflict (every Poison's expected damage,
-	-- also those the limit keeps from acting: mergeFullDPSPass; the nova's own Poison isn't stored), and the nova is
-	-- released each time storage is full (the buff's store % is read in the nova's own calculation, once buffs are
-	-- applied: preDamageFunc). Dec 6: was the Poison damage dealt (the best one plus those that stack), which read a
-	-- build hitting 9 times a second into a Poison limit of 1 as filling in 12.9 s; inflicted, 0.65 s.
-	local storingPoison = fullDPS.inflictedPoisonDPS
+	-- Plague Bearer's nova: the buff stores its % of the Poison damage a second of the Poisons the other skills inflicted
+	-- "which are affecting their targets" (1.0's patch notes; the gem: "Stores 6% of damage per second of Poisons"): the
+	-- Poisons the limit lets act (the best one) plus those that stack, not every Poison inflicted as in 0.5. The nova's
+	-- own Poison isn't stored. It is released each time storage is full (the buff's store % is read in the nova's own
+	-- calculation, once buffs are applied: preDamageFunc).
+	local storingPoison = (fullDPS.poisonDPS or 0) + (fullDPS.stackingPoisonDPS or 0)
 	if storingPoison > 0 then
 		for _, sourceSkill in ipairs(plagueBearerNovas) do
 			local novaEnv = calcs.initEnv(build, mode, getSocketGroupOverride(build, override, sourceSkill.socketGroup))
