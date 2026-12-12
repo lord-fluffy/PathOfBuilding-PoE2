@@ -197,6 +197,7 @@ statMap = {
 #skill TriggeredBoneShrapnelPlayer
 #set TriggeredBoneShrapnelPlayer
 #flags spell area hit
+-- 1.0 removed its life percentage stat: no damage counted until the game gives one (PoB dev guesses 25% of corpse Life)
 #mods
 #skillEnd
 
@@ -1224,15 +1225,6 @@ statMap = {
 #set TriggeredManaFlarePlayer
 #flags spell area
 #baseMod skill("currentManaPercentage", true)
-statMap = {
-	["support_mana_flare_%_of_current_mana_consumed"] = {
-		mod("FireMin", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Mana", percentVar = "CurrentManaPercentage" }),
-		mod("FireMax", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Mana", percentVar = "CurrentManaPercentage" }),
-		div = 100,
-	},
-},
-#baseMod skill("triggerOnCrit", true)
-#baseMod skill("chanceToTriggerOnCrit", 100)
 #mods
 #skillEnd
 
@@ -1835,7 +1827,13 @@ statMap = {
 
 #skill TriggeredLundarasGalePlayer
 #set TriggeredLundarasGalePlayer
-#flags spell projectile area duration
+#flags spell area duration projectile
+statMap = {
+	["twister_hit_interval_ms"] = {
+		skill("hitTimeOverride", nil),
+		div = 1000,
+	},
+},
 #mods
 #skillEnd
 
@@ -1878,16 +1876,8 @@ statMap = {
 
 #skill TriggeredManaFlareAttackPlayer
 #set TriggeredManaFlareAttackPlayer
-#flags attack area
-statMap = {
-	["support_mana_flare_%_of_current_mana_consumed"] = {
-		mod("FireMin", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Mana", percentVar = "CurrentManaPercentage" }),
-		mod("FireMax", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Mana", percentVar = "CurrentManaPercentage" }),
-		div = 100,
-	},
-},
-#baseMod skill("triggerOnCrit", true)
-#baseMod skill("chanceToTriggerOnCrit", 100)
+#flags nonWeaponAttack area
+#baseMod skill("currentManaPercentage", true)
 #mods
 #skillEnd
 

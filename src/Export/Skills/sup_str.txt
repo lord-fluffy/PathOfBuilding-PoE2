@@ -1988,14 +1988,12 @@ statMap = {
 #skill TriggeredFanTheFlamesSpellPlayer
 #set TriggeredFanTheFlamesSpellPlayer
 #flags spell area
-#baseMod mod("TriggerChance", "BASE", 100, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" })
 #mods
 #skillEnd
 
 #skill TriggeredFanTheFlamesSpellPlayerTwo
 #set TriggeredFanTheFlamesSpellPlayerTwo
 #flags spell area
-#baseMod mod("TriggerChance", "BASE", 100, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" })
 #mods
 #skillEnd
 

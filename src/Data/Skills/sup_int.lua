@@ -1026,10 +1026,16 @@ skills["TriggeredBoneShrapnelPlayer"] = {
 			label = "Bone Shrapnel Explosion",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_bone_shrapnel",
+-- 1.0 removed the life percentage stat, and it doesn't seem to exist elsewhere.
+-- Do replace this if it returns later
 			baseFlags = {
 				spell = true,
 				area = true,
 				hit = true,
+			},
+			baseMods = {
+				skill("explodeCorpse", true),
+				skill("corpseExplosionLifeMultiplier", 0.25),
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
@@ -7141,13 +7147,6 @@ skills["TriggeredManaFlarePlayer"] = {
 			label = "Mana Flare",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_mana_flare",
-			statMap = {
-				["support_mana_flare_%_of_current_mana_consumed"] = {
-					mod("FireMin", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Mana", percentVar = "CurrentManaPercentage" }),
-					mod("FireMax", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Mana", percentVar = "CurrentManaPercentage" }),
-					div = 100,
-				},
-			},
 			baseFlags = {
 				spell = true,
 				area = true,
@@ -11131,11 +11130,17 @@ skills["TriggeredLundarasGalePlayer"] = {
 			incrementalEffectiveness = 0.12999999523163,
 			damageIncrementalEffectiveness = 0.0068999999202788,
 			statDescriptionScope = "hurricane",
+			statMap = {
+				["twister_hit_interval_ms"] = {
+					skill("hitTimeOverride", nil),
+					div = 1000,
+				},
+			},
 			baseFlags = {
 				spell = true,
-				projectile = true,
 				area = true,
 				duration = true,
+				projectile = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 2000 },
@@ -11469,12 +11474,11 @@ skills["TriggeredManaFlareAttackPlayer"] = {
 				},
 			},
 			baseFlags = {
-				attack = true,
+				nonWeaponAttack = true,
 				area = true,
 			},
 			baseMods = {
-				skill("triggerOnCrit", true),
-				skill("chanceToTriggerOnCrit", 100),
+				skill("currentManaPercentage", true),
 			},
 			constantStats = {
 				{ "support_mana_flare_%_of_current_mana_consumed", 25 },
