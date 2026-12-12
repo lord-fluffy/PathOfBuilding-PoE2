@@ -1232,8 +1232,18 @@ describe("TestTriggers", function()
 			end)
 		end
 
-		it("Impending Doom triggers Doom Blast when the supported Curse expires or is replaced", function()
+		-- 1.0: Impending Doom triggers when the Cursed target is killed; Imminent Doom (new) when the Curse is removed
+		it("Impending Doom triggers Doom Blast when the Cursed enemy dies, as often as Configuration says enemies die", function()
 			setupSupport("Despair", "Impending Doom")
+			assert.are.equals("Doom Blast's Trigger: Despair", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
+			assert.are.equals(0, build.calcsTab.mainOutput.SkillTriggerRate)
+			setConfig("enemiesKilledPerSecond", 0.5)
+			assert.is_true(build.calcsTab.mainOutput.SkillTriggerRate > 0)
+			assert.is_true(build.calcsTab.mainOutput.SkillTriggerRate <= 0.5 + 1e-9)
+		end)
+
+		it("Imminent Doom triggers Doom Blast when the supported Curse expires or is replaced", function()
+			setupSupport("Despair", "Imminent Doom")
 			assert.are.equals("Doom Blast's Trigger: Despair", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
 			assert.is_truthy(build.configTab.varControls.doomBlastSource.shown())
 			local cached = triggerSourceData()
@@ -1244,12 +1254,12 @@ describe("TestTriggers", function()
 			assert.is_true(output.TotalDPS > 0)
 		end)
 
-		it("Impending Doom triggers Doom Blast once for each Cursed Ground area", function()
-			build.skillsTab:PasteSocketGroup("Despair 20/0  1\nDoedre's Undoing 1/0  1\nImpending Doom 20/0  1\nSpell Cascade 20/0  1")
+		it("Imminent Doom triggers Doom Blast once for each Cursed Ground area", function()
+			build.skillsTab:PasteSocketGroup("Despair 20/0  1\nDoedre's Undoing 1/0  1\nImminent Doom 20/0  1\nSpell Cascade 20/0  1")
 			runCallback("OnFrame")
 			local index = groupIndex("Despair")
 			for i, skill in ipairs(build.skillsTab.socketGroupList[index].displaySkillList) do
-				if skill.activeEffect.grantedEffect.id == "DoomBlastPlayer" then
+				if skill.activeEffect.grantedEffect.id == "DoomBlastPlayerTwo" then
 					selectSkill(index, i)
 				end
 			end
@@ -1261,10 +1271,10 @@ describe("TestTriggers", function()
 			assert.is_true(output.TotalDPS > 0)
 		end)
 
-		it("Impending Doom triggers Doom Blast when Hexblast detonates a half expired Curse", function()
+		it("Imminent Doom triggers Doom Blast when Hexblast detonates a half expired Curse", function()
 			build.skillsTab:PasteSocketGroup("Hexblast 20/0  1")
 			runCallback("OnFrame")
-			setupSupport("Despair", "Impending Doom")
+			setupSupport("Despair", "Imminent Doom")
 			setConfig("doomBlastSource", "hexblast")
 			local cached = triggerSourceData()
 			local curseOutput = cached.Env.player.output
