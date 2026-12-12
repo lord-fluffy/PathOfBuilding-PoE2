@@ -12,6 +12,12 @@ return function(mod, flag, skill)
 	skill("duration", nil),
 	div = 1000,
 },
+["poisons_you_inflict_can_stack_infintely"] = {
+	-- "Poison inflicted is Necrotic" (1.0: Plague Bearer's nova, Cobra Lash, Viper's Bite...): Necrotic Poison doesn't
+	-- count towards the Poison limit (the game's keyword text), so any number of the skill's Poisons affect the target
+	flag("PoisonCanStack"),
+	mod("PoisonStacks", "OVERRIDE", math.huge),
+},
 ["skill_unscalable_fall_time_ms"] = {
 	-- a fixed delay before the skill lands (Hammer of the Gods' 2.5 s "Hammerfall delay", 1.0): not its Duration, and no
 	-- modifier changes it
