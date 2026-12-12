@@ -24,15 +24,15 @@ describe("TestSkillBlindSpots", function()
 		return math.abs(a - b) < (tol or 0.001) * math.max(1, math.abs(b))
 	end
 
-	it("Sundered Armour: an additional 20% Physical damage taken from Hits on Fully Broken Armour, for every skill", function()
-		-- "increases the Physical damage they take from Hits by an additional 20%. This effect stacks with the target's
-		-- normal Fully Broken Armour" (keyword SunderedArmour)
+	it("Sundered Armour: an additional 25% Physical damage taken from Hits on Fully Broken Armour, for every skill", function()
+		-- "increases the Physical damage they take from Hits by an additional 25%. This effect stacks with the target's
+		-- normal Fully Broken Armour" (keyword SunderedArmour, 1.0; Fully Broken Armour is 25% too)
 		withWeapon("Marauding Mace")
 		local alone = run({ "Leap Slam 20/0  1" }, nil, { conditionEnemyArmourBroken = true })
 		withWeapon("Marauding Mace")
 		local beside = run({ "Leap Slam 20/0  1", "Sunder 20/0  1" }, nil, { conditionEnemyArmourBroken = true })
 		assert.is_true(alone.TotalDPS > 0)
-		assert.is_true(near(beside.TotalDPS / alone.TotalDPS, 1.4 / 1.2))
+		assert.is_true(near(beside.TotalDPS / alone.TotalDPS, 1.5 / 1.25))
 		-- nothing without Fully Broken Armour
 		withWeapon("Marauding Mace")
 		local unbroken = run({ "Leap Slam 20/0  1" })

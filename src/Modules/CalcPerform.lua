@@ -954,8 +954,7 @@ local function doActorMisc(env, actor)
 					sundered = m_max(sundered, activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "SunderedArmourMagnitude"))
 				end
 			end
-			-- Fully Broken Armour is 20% on the live game (0.5.5.10's keyword text: "take 20% increased Physical damage from
-			-- Hits"). PoB went to 25% ahead of 1.0 (#2662): change it here when 1.0 is out and its text says so.
+			-- Fully Broken Armour: "take 25% increased Physical damage from Hits" (1.0's keyword text)
 			for _, debuff in ipairs({ { "Fully Broken Armour", 25 }, { "Sundered Armour", sundered } }) do
 				local name, effect = debuff[1], debuff[2] * (1 + modDB:Sum("INC", nil, "FullyBrokenArmourEffect") / 100)
 				if effect > 0 then
