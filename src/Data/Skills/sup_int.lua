@@ -1026,16 +1026,11 @@ skills["TriggeredBoneShrapnelPlayer"] = {
 			label = "Bone Shrapnel Explosion",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_bone_shrapnel",
--- 1.0 removed the life percentage stat, and it doesn't seem to exist elsewhere.
--- Do replace this if it returns later
+-- 1.0 removed its life percentage stat: no damage counted until the game gives one (PoB dev guesses 25% of corpse Life)
 			baseFlags = {
 				spell = true,
 				area = true,
 				hit = true,
-			},
-			baseMods = {
-				skill("explodeCorpse", true),
-				skill("corpseExplosionLifeMultiplier", 0.25),
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
@@ -7153,8 +7148,6 @@ skills["TriggeredManaFlarePlayer"] = {
 			},
 			baseMods = {
 				skill("currentManaPercentage", true),
-				skill("triggerOnCrit", true),
-				skill("chanceToTriggerOnCrit", 100),
 			},
 			constantStats = {
 				{ "support_mana_flare_%_of_current_mana_consumed", 25 },
@@ -11466,13 +11459,6 @@ skills["TriggeredManaFlareAttackPlayer"] = {
 			label = "Mana Flare",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_mana_flare",
-			statMap = {
-				["support_mana_flare_%_of_current_mana_consumed"] = {
-					mod("FireMin", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Mana", percentVar = "CurrentManaPercentage" }),
-					mod("FireMax", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Mana", percentVar = "CurrentManaPercentage" }),
-					div = 100,
-				},
-			},
 			baseFlags = {
 				nonWeaponAttack = true,
 				area = true,
