@@ -94,6 +94,17 @@ function calcs.doActorLifeManaSpirit(actor, skipBreakdown)
 		local override = modDB:Override(nil, res)
 		output[res.."HasOverride"] = override ~= nil
 		output[res] = override or m_max(round((base * (1 - conv/100) + extra) * (1 + inc/100) * more + total), 1)
+		if res == "Mana" then
+			-- Pyromantic Pact (1.0) counts current Mana in hundreds, and High Mana is 65% of maximum or more (the game's
+			-- keyword): both from the Current Mana % box, shown with the skill
+			local pct = modDB:GetMultiplier("CurrentManaPercentage", nil)
+			if pct > 0 then
+				modDB:NewMod("Multiplier:PyromanticPactManaHundreds", "BASE", m_floor(output.Mana * pct / 100 / 100 + 0.0001), "Current Mana %")
+				if pct >= 65 then
+					modDB:NewMod("Condition:HighMana", "FLAG", true, "Current Mana %")
+				end
+			end
+		end
 		if res == "Mana" and modDB:Flag(nil, "ManaReplacedByInfernalFlame") then
 			-- Pyromantic Pact: maximum Mana is replaced by twice as much maximum Infernal Flame
 			output.MaximumInfernalFlame = output.Mana * 2

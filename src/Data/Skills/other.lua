@@ -33102,6 +33102,23 @@ skills["PyromanticPactPlayer"] = {
 			label = "Pyromantic Pact",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "pyromantic_pact",
+			statMap = {
+				["pyromantic_pact_all_damage_%_to_gain_as_fire_to_grant_to_non_channelling_spells_per_100_current_mana"] = {
+					-- 1.0: "Non-Channelling Spells gain X% of Damage as extra Fire Damage per 100 current Mana", doubled while you
+					-- have High Mana (65% of maximum or more, the game's keyword). Current Mana is the Current Mana % box
+					mod("DamageGainAsFire", "BASE", nil, ModFlag.Spell, 0, { type = "Multiplier", var = "PyromanticPactManaHundreds" }, { type = "SkillType", skillType = SkillType.Channel, neg = true }, { type = "GlobalEffect", effectType = "Buff", effectName = "Pyromantic Pact" }),
+					mod("DamageGainAsFire", "BASE", nil, ModFlag.Spell, 0, { type = "Multiplier", var = "PyromanticPactManaHundreds" }, { type = "SkillType", skillType = SkillType.Channel, neg = true }, { type = "Condition", var = "HighMana" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Pyromantic Pact" }),
+				},
+				["pyromantic_pact_max_mana_permyriad_to_add_to_non_channelled_spell_mana_cost"] = {
+					-- and they cost that share of maximum Mana more, also doubled on High Mana
+					mod("ManaCostBase", "BASE", nil, ModFlag.Spell, 0, { type = "PerStat", stat = "Mana" }, { type = "SkillType", skillType = SkillType.Channel, neg = true }, { type = "GlobalEffect", effectType = "Buff", effectName = "Pyromantic Pact" }),
+					mod("ManaCostBase", "BASE", nil, ModFlag.Spell, 0, { type = "PerStat", stat = "Mana" }, { type = "SkillType", skillType = SkillType.Channel, neg = true }, { type = "Condition", var = "HighMana" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Pyromantic Pact" }),
+					div = 10000,
+				},
+			},
+			baseMods = {
+				skill("currentManaPercentage", true),
+			},
 			baseFlags = {
 			},
 			constantStats = {
