@@ -16,7 +16,8 @@ describe("TestMetaPartsItemRule", function()
 	end
 
 	it("lets Spellslinger trigger Living Bomb, though both are flagged as from an item", function()
-		local bomb = skill("Spellslinger 20/0  1\nLiving Bomb 20/0  1", "Living Bomb")
+		-- Spellslinger by its skill id, as an item grants it (1.0: no gem of that name to socket)
+		local bomb = skill("skillId:MetaSpellslingerPlayer Spellslinger 20/0  1\nLiving Bomb 20/0  1", "Living Bomb")
 		assert.is_not_nil(bomb)
 		assert.True(bomb.activeEffect.grantedEffect.fromItem)
 		assert.True(bomb.skillTypes[SkillType.Triggered] == true)

@@ -60,7 +60,7 @@ describe("TestPoE2ModLines", function()
 	end)
 
 	it("parses Magnitudes of Non-Curse Auras", function()
-		build.skillsTab:PasteSocketGroup("Discipline 20/0  1")
+		build.skillsTab:PasteSocketGroup("skillId:DisciplinePlayer Discipline 20/0  1")
 		build.mainSocketGroup = 1
 		local base = outputWith("").EnergyShield
 		assert.True(outputWith("50% increased Magnitudes of Non-Curse Auras from your Skills").EnergyShield > base)
