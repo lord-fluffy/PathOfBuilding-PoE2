@@ -1303,6 +1303,8 @@ end
 data.uniques['race'] = LoadModule("Data/Uniques/Special/race")
 LoadModule("Data/Uniques/Special/Generated")
 LoadModule("Data/Uniques/Special/New")
+-- exilebuild: uniques the game has and PoB doesn't yet (skips any PoB holds), from exilebuild's gamedata/uniques.py
+LoadModule("Data/Uniques/Special/Exilebuild")
 
 data.questRewards = LoadModule("Data/QuestRewards")
 
