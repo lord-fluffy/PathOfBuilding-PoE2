@@ -1196,7 +1196,9 @@ describe("TestTriggers", function()
 		for _, case in ipairs({
 			{ "Fiery Death", "Fireball", nil, "conditionEnemyIgnited", 0.6 },
 			{ "Frozen Spite", "Ice Strike", "Wrapped Quarterstaff", "conditionEnemyFrozen", 1 },
-			{ "Bone Shrapnel", "Spark", nil, "conditionEnemyPinned", 1 },
+			-- 1.0: "Physical Area Damage based off of the maximum Life of the Pinned target slain", with no stat for how
+			-- much in the game's files (0.5's percent of monster Life is gone): timed, but no damage to count
+			{ "Bone Shrapnel", "Spark", nil, "conditionEnemyPinned", 1, noDamage = true },
 			{ "Eonyr's Thunder", "Spark", nil, "conditionEnemyElectrocuted", 1 },
 		}) do
 			it(case[1] .. " triggers on kills of an enemy with the right condition, as often as Configuration says enemies die", function()
@@ -1216,7 +1218,7 @@ describe("TestTriggers", function()
 				local cached = triggerSourceData()
 				local hitChance = cached.ActiveSkill.skillTypes[SkillType.Attack] and cached.HitChance / 100 or 1
 				assertNear(math.min(output.TriggerRateCap, (cached.HitSpeed or cached.Speed) * hitChance * case[5]), output.SkillTriggerRate)
-				assert.is_true(output.TotalDPS > 0)
+				assert.is_true(case.noDamage or output.TotalDPS > 0)
 			end)
 		end
 
