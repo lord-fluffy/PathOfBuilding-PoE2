@@ -3754,9 +3754,6 @@ skills["TriggeredFanTheFlamesPlayer"] = {
 				nonWeaponAttack = true,
 				area = true,
 			},
-			baseMods = {
-				mod("TriggerChance", "BASE", 100, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }),
-			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 35 },
 			},
@@ -3906,9 +3903,6 @@ skills["TriggeredFanTheFlamesPlayerTwo"] = {
 			baseFlags = {
 				nonWeaponAttack = true,
 				area = true,
-			},
-			baseMods = {
-				mod("TriggerChance", "BASE", 100, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }),
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 35 },

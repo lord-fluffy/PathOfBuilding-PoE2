@@ -1263,7 +1263,10 @@ function SkillsTabClass:FindSkillGem(nameSpec)
 	for i, pattern in ipairs(patternList) do
 		local foundGemData
 		for gemId, gemData in pairs(self.build.data.gems) do
-			if not gemData.uniqueTriggered and not gemData.grantedEffect.fromItem and not gemData.grantedEffect.fromTree and (" "..gemData.name):match(pattern) then
+			-- A skill an item or the tree grants isn't a gem to socket, unless an uncut gem makes it too (Tier above 0:
+			-- 1.0's Living Bomb carries the item flag and is a tier 3 gem)
+			local itemOrTreeOnly = (gemData.grantedEffect.fromItem or gemData.grantedEffect.fromTree) and (gemData.Tier or 0) == 0
+			if not gemData.uniqueTriggered and not itemOrTreeOnly and (" "..gemData.name):match(pattern) then
 				if foundGemData then
 					return "Ambiguous gem name '" .. nameSpec .. "': matches '" .. foundGemData.name .. "', '" .. gemData.name .. "'"
 				end

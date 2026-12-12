@@ -842,7 +842,6 @@ statMap = {
 #skill TriggeredFanTheFlamesPlayer
 #set TriggeredFanTheFlamesPlayer
 #flags nonWeaponAttack area
-#baseMod mod("TriggerChance", "BASE", 100, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" })
 #mods
 #skillEnd
 
@@ -854,7 +853,6 @@ statMap = {
 #skill TriggeredFanTheFlamesPlayerTwo
 #set TriggeredFanTheFlamesPlayerTwo
 #flags nonWeaponAttack area
-#baseMod mod("TriggerChance", "BASE", 100, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" })
 #mods
 #skillEnd
 
