@@ -12,6 +12,12 @@ return function(mod, flag, skill)
 	skill("duration", nil),
 	div = 1000,
 },
+["skill_unscalable_fall_time_ms"] = {
+	-- a fixed delay before the skill lands (Hammer of the Gods' 2.5 s "Hammerfall delay", 1.0): not its Duration, and no
+	-- modifier changes it
+	skill("unscalableFallTime", nil),
+	div = 1000,
+},
 ["flame_pillar_explosion_delay_ms"] = {
 	skill("duration", nil),
 	div = 1000,

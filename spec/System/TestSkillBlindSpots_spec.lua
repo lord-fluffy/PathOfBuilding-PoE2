@@ -174,15 +174,17 @@ describe("TestSkillBlindSpots", function()
 		assert.is_true(near(gain(true), gain(false)))
 	end)
 
-	it("Hammer of the Gods: used at most once per Duration (no Glory while its hammer falls)", function()
+	it("Hammer of the Gods: used at most once per hammer, 2.5 s whatever the Duration (no Glory while it falls)", function()
+		-- 1.0: "Hammerfall delay is 2.5 seconds" (skill_unscalable_fall_time_ms), no longer its Duration
 		withWeapon("Marauding Mace")
 		local out = run({ "Hammer of the Gods 20/0  1" }, "500% increased Attack Speed")
 		local lock = (out.MainHand or out).GloryLockout
-		assert.is_true(lock and lock > 0)
+		assert.is_true(lock and near(lock, 2.5))
 		assert.is_true(near(out.Speed, 1 / lock))
 		withWeapon("Marauding Mace")
 		local longer = run({ "Hammer of the Gods 20/0  1" }, "500% increased Attack Speed" .. string.char(10) .. "100% increased Skill Effect Duration")
-		assert.is_true(near(longer.TotalDPS * (longer.MainHand or longer).GloryLockout, out.TotalDPS * lock, 0.01))
+		assert.is_true(near((longer.MainHand or longer).GloryLockout, 2.5))
+		assert.is_true(near(longer.TotalDPS, out.TotalDPS, 0.01))
 	end)
 
 	it("Dark Consequences: one explosion per Witchtoad, 4 a second in each Cursed Ground, not faster with Cast Speed", function()

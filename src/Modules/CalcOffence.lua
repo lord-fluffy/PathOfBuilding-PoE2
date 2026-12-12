@@ -3241,7 +3241,8 @@ function calcs.offence(env, actor, activeSkill)
 					output.Speed = m_min(output.Speed, 1 / output.Cooldown * output.Repeats)
 				end
 			end
-			local gloryLockout = skillData.gloryLockedWhileActive and (output.Duration or globalOutput.Duration)
+			-- the instance lasts until the hammer lands: a fixed fall time where the skill has one (1.0), else its Duration
+			local gloryLockout = skillData.gloryLockedWhileActive and (skillData.unscalableFallTime or output.Duration or globalOutput.Duration)
 			if gloryLockout and gloryLockout > 0 then
 				-- Glory: "You cannot gain Glory for a Skill while any instance of that Skill is active" (the game's keyword
 				-- text). A skill whose one use spends all the Glory it needs (Hammer of the Gods: 20, while a Unique
