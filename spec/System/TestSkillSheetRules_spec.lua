@@ -134,9 +134,9 @@ describe("TestSkillSheetRules", function()
 		local crit = mh.CritChance / 100
 		local fire = mh.FireHitAverage * (1 - crit) + mh.FireCritAverage * crit
 		assert.is_true(fire > 0)
-		-- its Oil lasts longer than its cooldown, so the Ignite is always up; the Oil's own Exposure (-20% to Total
-		-- Elemental Resistances) takes the bare enemy's Fire resistance to -20%
-		assert.is_true(near(burning.OilGroundIgniteDPS, fire * 1.5 * 0.2 * 1.2, 0.001))
+		-- its Oil lasts longer than its cooldown, so the Ignite is always up; the Oil's own Exposure (-30% to Total
+		-- Elemental Resistances in 1.0, was 20%) takes the bare enemy's Fire resistance to -30%
+		assert.is_true(near(burning.OilGroundIgniteDPS, fire * 1.5 * 0.2 * 1.3, 0.001))
 		assert.is_true(near(burning.CombinedDPS, burning.OilGroundIgniteDPS, 0.001))
 		-- unscalable: Ignite magnitude doesn't move it; more Fire damage on the Attack does
 		newBuild()
