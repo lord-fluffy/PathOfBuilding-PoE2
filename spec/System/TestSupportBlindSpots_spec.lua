@@ -34,15 +34,18 @@ describe("TestSupportBlindSpots", function()
 		local one = slam("Combo Finisher I")
 		local two = slam("Combo Finisher II")
 		assert.is_true(one.TotalDPS > 0)
-		assert.is_true(near(one.TotalDPS, slam(nil, "25% more Damage").TotalDPS))
-		assert.is_true(near(two.TotalDPS, slam(nil, "40% more Damage").TotalDPS))
+		-- 1.0: 40% and 50% (were 25% and 40%)
+		assert.is_true(near(one.TotalDPS, slam(nil, "40% more Damage").TotalDPS))
+		assert.is_true(near(two.TotalDPS, slam(nil, "50% more Damage").TotalDPS))
 	end)
 
-	it("Elemental Armament III: 12% more Attack Damage for each Elemental Ailment on the enemy", function()
-		assert.is_true(near(slam("Elemental Armament III").TotalDPS, slam(nil).TotalDPS))
+	it("Elemental Confluence: 5% more Attack Damage for each Elemental Ailment on the enemy", function()
+		-- 1.0 renamed Elemental Armament III and made it 5% per ailment (was 12%); its 20% more Elemental Attack damage
+		-- doesn't touch a Physical slam
+		assert.is_true(near(slam("Elemental Confluence").TotalDPS, slam(nil).TotalDPS))
 		local both = { conditionEnemyIgnited = true, conditionEnemyChilled = true }
-		-- additive within the one stat: 1 + 2 x 12%
-		assert.is_true(near(slam("Elemental Armament III", nil, both).TotalDPS, slam(nil, "24% more Attack Damage", both).TotalDPS))
+		-- additive within the one stat: 1 + 2 x 5%
+		assert.is_true(near(slam("Elemental Confluence", nil, both).TotalDPS, slam(nil, "10% more Attack Damage", both).TotalDPS))
 	end)
 
 	it("Uruk's Smelting: 5% increased Physical Damage taken per Full Break, up to 20%", function()
@@ -56,13 +59,13 @@ describe("TestSupportBlindSpots", function()
 		assert.is_true(near(slam(nil, nil, { uruksSmeltingFullBreaks = 4 }).TotalDPS, slam(nil).TotalDPS))
 	end)
 
-	it("Tectonic Slams: 45% less Aftershock damage and 15% less Attack Speed", function()
+	it("Tectonic Slams: 35% less Aftershock damage and 15% less Attack Speed", function()
 		local chance = "100% chance for Slam Skills you use yourself to cause an additional Aftershock"
 		local slower = slam(nil, chance .. "\n15% less Attack Speed")
 		local tectonic = slam("Tectonic Slams", chance)
 		assert.is_true(near(tectonic.Speed, slower.Speed))
-		-- per use: the Slam plus one Aftershock at 55%, against the Slam plus a full one
-		assert.is_true(near(tectonic.TotalDPS / slower.TotalDPS, 1.55 / 2), "ratio " .. (tectonic.TotalDPS / slower.TotalDPS))
+		-- per use: the Slam plus one Aftershock at 65% (1.0; was 45% less), against the Slam plus a full one
+		assert.is_true(near(tectonic.TotalDPS / slower.TotalDPS, 1.65 / 2), "ratio " .. (tectonic.TotalDPS / slower.TotalDPS))
 	end)
 
 	it("Thrill of the Kill: Attacks Gain 25% of Damage as Lightning while the buff is up", function()
@@ -120,23 +123,23 @@ describe("TestSupportBlindSpots", function()
 		newBuild()
 		local alone = run({ "Chaos Bolt 20/0  1" })
 		newBuild()
-		local none = run({ "Chaos Bolt 20/0  1\nProfanity II 20/0  1" })
+		local none = run({ "Chaos Bolt 20/0  1\nPervasive Profanity 20/0  1" })
 		assert.is_true(alone.TotalDPS > 0)
 		assert.is_true(near(none.TotalDPS, alone.TotalDPS))
 		newBuild()
-		local four = run({ "Chaos Bolt 20/0  1\nProfanity II 20/0  1" }, nil, { profanityCorpsesConsumed = 4 })
+		local four = run({ "Chaos Bolt 20/0  1\nPervasive Profanity 20/0  1" }, nil, { profanityCorpsesConsumed = 4 })
 		newBuild()
 		local plain = run({ "Chaos Bolt 20/0  1" }, "20% more Chaos Damage")
 		assert.is_true(near(four.TotalDPS, plain.TotalDPS), "four " .. four.TotalDPS .. " plain " .. plain.TotalDPS)
 		-- at most 10 Corpses a use
 		newBuild()
-		local many = run({ "Chaos Bolt 20/0  1\nProfanity II 20/0  1" }, nil, { profanityCorpsesConsumed = 30 })
+		local many = run({ "Chaos Bolt 20/0  1\nPervasive Profanity 20/0  1" }, nil, { profanityCorpsesConsumed = 30 })
 		newBuild()
 		local ten = run({ "Chaos Bolt 20/0  1" }, "50% more Chaos Damage")
 		assert.is_true(near(many.TotalDPS, ten.TotalDPS))
-		-- Profanity I: one Corpse is enough
+		-- Profanity (Profanity I before 1.0): one Corpse is enough
 		newBuild()
-		local one = run({ "Chaos Bolt 20/0  1\nProfanity I 20/0  1" }, nil, { profanityCorpsesConsumed = 1 })
+		local one = run({ "Chaos Bolt 20/0  1\nProfanity 20/0  1" }, nil, { profanityCorpsesConsumed = 1 })
 		newBuild()
 		local thirty = run({ "Chaos Bolt 20/0  1" }, "30% more Chaos Damage")
 		assert.is_true(near(one.TotalDPS, thirty.TotalDPS))
